@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771087987436
+    "date": 1771150080460
   },
   "package": "@fluxerjs/core",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -19,12 +19,14 @@
   "classes": [
     {
       "name": "AttachmentBuilder",
+      "description": "Builder for attachment metadata (filename, description, spoiler). Actual file data is passed separately when sending.",
       "constructor": {
         "params": [
           {
             "name": "id",
             "type": "number",
-            "optional": false
+            "optional": false,
+            "description": "Index of the attachment (0-based). Must match the FormData part order."
           },
           {
             "name": "filename",
@@ -75,10 +77,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the attachment description (alt text).",
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 35
+            "line": 40
           }
         },
         {
@@ -91,10 +94,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the displayed filename.",
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 30
+            "line": 34
           }
         },
         {
@@ -107,26 +111,28 @@
             }
           ],
           "returns": "this",
+          "description": "Mark the attachment as a spoiler (blurred until clicked).",
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 40
+            "line": 46
           }
         },
         {
           "name": "toJSON",
           "params": [],
           "returns": "APIAttachmentPayload",
+          "description": "Convert to API format for MessagePayload.",
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 47
+            "line": 54
           }
         }
       ],
       "source": {
         "file": "AttachmentBuilder.ts",
-        "line": 17,
+        "line": 19,
         "path": "packages/builders/src/messages/AttachmentBuilder.ts"
       },
       "package": "@fluxerjs/builders"
@@ -326,13 +332,14 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 84,
+        "line": 106,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
     },
     {
       "name": "Channel",
+      "description": "Base class for all channel types.",
       "extends": "Base",
       "constructor": {
         "params": [
@@ -344,7 +351,8 @@
           {
             "name": "data",
             "type": "APIChannelPartial",
-            "optional": false
+            "optional": false,
+            "description": "API channel from GET /channels/{id} or GET /guilds/{id}/channels"
           }
         ]
       },
@@ -370,7 +378,7 @@
       ],
       "methods": [
         {
-          "name": "from",
+          "name": "createDM",
           "params": [
             {
               "name": "client",
@@ -379,34 +387,61 @@
             },
             {
               "name": "data",
-              "type": "APIChannelPartial | APIChannel",
+              "type": "APIChannelPartial",
               "optional": false
             }
           ],
-          "returns": "GuildChannel | TextChannel | null",
+          "returns": "DMChannel",
+          "description": "Create a DM channel from API data (type DM or GroupDM).",
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 19
+            "line": 10
+          }
+        },
+        {
+          "name": "from",
+          "params": [
+            {
+              "name": "client",
+              "type": "Client",
+              "optional": false,
+              "description": "The client instance"
+            },
+            {
+              "name": "data",
+              "type": "APIChannelPartial | APIChannel",
+              "optional": false,
+              "description": "Channel data from the API"
+            }
+          ],
+          "returns": "GuildChannel | TextChannel | null",
+          "description": "Create the appropriate channel subclass from API data.",
+          "async": false,
+          "source": {
+            "file": "Channel.ts",
+            "line": 30
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 7,
+        "line": 8,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
     },
     {
       "name": "Client",
+      "description": "Main Fluxer bot client. Connects to the gateway, emits events, and provides REST access.",
       "extends": "EventEmitter",
       "constructor": {
         "params": [
           {
             "name": "options",
             "type": "ClientOptions",
-            "optional": false
+            "optional": false,
+            "description": "Token, REST config, WebSocket, presence, etc."
           }
         ]
       },
@@ -453,10 +488,11 @@
           "name": "destroy",
           "params": [],
           "returns": "Promise<void>",
+          "description": "Disconnect from the gateway and clear cached data.",
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 277
+            "line": 289
           }
         },
         {
@@ -472,17 +508,18 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 78
+            "line": 85
           }
         },
         {
           "name": "isReady",
           "params": [],
           "returns": "boolean",
+          "description": "Returns true if the client has received Ready and `user` is set.",
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 290
+            "line": 303
           }
         },
         {
@@ -491,14 +528,16 @@
             {
               "name": "token",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "Bot token (e.g. from FLUXER_BOT_TOKEN)"
             }
           ],
           "returns": "Promise<string>",
+          "description": "Connect to the Fluxer gateway and authenticate.",
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 226
+            "line": 237
           }
         },
         {
@@ -507,26 +546,28 @@
             {
               "name": "shardId",
               "type": "number",
-              "optional": false
+              "optional": false,
+              "description": "Shard ID (use 0 for single-shard)"
             },
             {
               "name": "payload",
               "type": "GatewaySendPayload",
-              "optional": false
+              "optional": false,
+              "description": "Gateway payload to send"
             }
           ],
           "returns": "void",
-          "description": "Send a payload to the gateway (e.g. Voice State Update). Uses shard 0 when single-shard.",
+          "description": "Send a payload to the gateway (e.g. Voice State Update).",
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 74
+            "line": 81
           }
         }
       ],
       "source": {
         "file": "Client.ts",
-        "line": 50,
+        "line": 51,
         "path": "packages/fluxer-core/src/client/Client.ts"
       },
       "package": "@fluxerjs/core"
@@ -933,7 +974,61 @@
       "package": "@fluxerjs/collection"
     },
     {
+      "name": "DMChannel",
+      "description": "DM channel (direct message between bot and a user).",
+      "extends": "Channel",
+      "constructor": {
+        "params": [
+          {
+            "name": "client",
+            "type": "Client",
+            "optional": false
+          },
+          {
+            "name": "data",
+            "type": "APIChannelPartial",
+            "optional": false
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "lastMessageId",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "send",
+          "params": [
+            {
+              "name": "options",
+              "type": "string | { content?: string; embeds?: unknown[]; }",
+              "optional": false,
+              "description": "Text content or object with `content` and/or `embeds`"
+            }
+          ],
+          "returns": "Promise<Message>",
+          "description": "Send a message to this DM channel.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 141
+          }
+        }
+      ],
+      "source": {
+        "file": "Channel.ts",
+        "line": 129,
+        "path": "packages/fluxer-core/src/structures/Channel.ts"
+      },
+      "package": "@fluxerjs/core"
+    },
+    {
       "name": "EmbedBuilder",
+      "description": "Builder for creating rich embeds. Use `toJSON()` when passing to `reply`, `send`, or `edit`.",
       "properties": [
         {
           "name": "data",
@@ -953,10 +1048,11 @@
             }
           ],
           "returns": "this",
+          "description": "Add one or more fields. Max 25 fields.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 111
+            "line": 125
           }
         },
         {
@@ -969,10 +1065,11 @@
             }
           ],
           "returns": "EmbedBuilder",
+          "description": "Create an EmbedBuilder from an existing API embed.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 143
+            "line": 159
           }
         },
         {
@@ -985,10 +1082,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed author (name, optional icon URL and link).",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 71
+            "line": 81
           }
         },
         {
@@ -1001,10 +1099,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed color. Number (hex), hex string, or `[r,g,b]` array.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 52
+            "line": 60
           }
         },
         {
@@ -1017,10 +1116,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed description. Max 4096 characters.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 41
+            "line": 47
           }
         },
         {
@@ -1033,10 +1133,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed footer (text, optional icon URL).",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 84
+            "line": 95
           }
         },
         {
@@ -1049,10 +1150,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed image URL.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 96
+            "line": 108
           }
         },
         {
@@ -1065,10 +1167,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed thumbnail URL.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 101
+            "line": 114
           }
         },
         {
@@ -1081,10 +1184,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed timestamp. Omit for current time.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 61
+            "line": 70
           }
         },
         {
@@ -1097,10 +1201,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed title. Max 256 characters.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 35
+            "line": 40
           }
         },
         {
@@ -1113,10 +1218,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set the embed URL (title becomes a link).",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 47
+            "line": 54
           }
         },
         {
@@ -1132,7 +1238,7 @@
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 106
+            "line": 119
           }
         },
         {
@@ -1158,23 +1264,24 @@
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 125
+            "line": 139
           }
         },
         {
           "name": "toJSON",
           "params": [],
           "returns": "APIEmbed",
+          "description": "Convert to API embed format for `reply`, `send`, or `edit`.",
           "async": false,
           "source": {
             "file": "EmbedBuilder.ts",
-            "line": 137
+            "line": 152
           }
         }
       ],
       "source": {
         "file": "EmbedBuilder.ts",
-        "line": 32,
+        "line": 36,
         "path": "packages/builders/src/messages/EmbedBuilder.ts"
       },
       "package": "@fluxerjs/builders"
@@ -1247,6 +1354,7 @@
     },
     {
       "name": "Guild",
+      "description": "Represents a Fluxer guild (server).",
       "extends": "Base",
       "constructor": {
         "params": [
@@ -1258,7 +1366,8 @@
           {
             "name": "data",
             "type": "APIGuild",
-            "optional": false
+            "optional": false,
+            "description": "API guild from GET /guilds/{id} or gateway GUILD_CREATE"
           }
         ]
       },
@@ -1323,10 +1432,29 @@
             }
           ],
           "returns": "string | null",
+          "description": "Get the guild banner URL, or null if no banner.",
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 37
+            "line": 41
+          }
+        },
+        {
+          "name": "fetchMember",
+          "params": [
+            {
+              "name": "userId",
+              "type": "string",
+              "optional": false,
+              "description": "The user ID of the member to fetch"
+            }
+          ],
+          "returns": "Promise<GuildMember | null>",
+          "description": "Fetch a guild member by user ID.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 52
           }
         },
         {
@@ -1337,7 +1465,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 44
+            "line": 64
           }
         },
         {
@@ -1350,16 +1478,17 @@
             }
           ],
           "returns": "string | null",
+          "description": "Get the guild icon URL, or null if no icon.",
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 31
+            "line": 34
           }
         }
       ],
       "source": {
         "file": "Guild.ts",
-        "line": 11,
+        "line": 12,
         "path": "packages/fluxer-core/src/structures/Guild.ts"
       },
       "package": "@fluxerjs/core"
@@ -1414,38 +1543,40 @@
             {
               "name": "options",
               "type": "{ name: string; avatar?: string | null; }",
-              "optional": false
+              "optional": false,
+              "description": "Webhook name and optional avatar URL"
             }
           ],
           "returns": "Promise<Webhook>",
-          "description": "Create a webhook in this channel. Returns the webhook with token (required for send()).",
+          "description": "Create a webhook in this channel.",
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 44
+            "line": 59
           }
         },
         {
           "name": "fetchWebhooks",
           "params": [],
           "returns": "Promise<Webhook[]>",
-          "description": "Fetch all webhooks in this channel. Returned webhooks do not include the token (cannot send).",
+          "description": "Fetch all webhooks in this channel.",
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 54
+            "line": 72
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 29,
+        "line": 40,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
     },
     {
       "name": "GuildMember",
+      "description": "Represents a member of a guild.",
       "extends": "Base",
       "constructor": {
         "params": [
@@ -1457,7 +1588,8 @@
           {
             "name": "data",
             "type": "APIGuildMember & { guild_id?: string; }",
-            "optional": false
+            "optional": false,
+            "description": "API guild member from GET /guilds/{id}/members or GET /guilds/{id}/members/{user_id}"
           },
           {
             "name": "guild",
@@ -1516,10 +1648,47 @@
           "optional": false
         }
       ],
-      "methods": [],
+      "methods": [
+        {
+          "name": "addRole",
+          "params": [
+            {
+              "name": "roleId",
+              "type": "string",
+              "optional": false,
+              "description": "The role ID to add\nRequires Manage Roles permission."
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Add a role to this member.",
+          "async": true,
+          "source": {
+            "file": "GuildMember.ts",
+            "line": 42
+          }
+        },
+        {
+          "name": "removeRole",
+          "params": [
+            {
+              "name": "roleId",
+              "type": "string",
+              "optional": false,
+              "description": "The role ID to remove\nRequires Manage Roles permission."
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Remove a role from this member.",
+          "async": true,
+          "source": {
+            "file": "GuildMember.ts",
+            "line": 51
+          }
+        }
+      ],
       "source": {
         "file": "GuildMember.ts",
-        "line": 7,
+        "line": 9,
         "path": "packages/fluxer-core/src/structures/GuildMember.ts"
       },
       "package": "@fluxerjs/core"
@@ -1591,30 +1760,34 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 98,
+        "line": 120,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
     },
     {
       "name": "LiveKitRtcConnection",
+      "description": "Voice connection using LiveKit RTC. Used when Fluxer routes voice to LiveKit.\n\nSupports both audio playback ({@link play}) and video streaming ({@link playVideo}) to voice channels.\nVideo uses node-webcodecs for decoding (no ffmpeg subprocess). Audio uses prism-media WebM demuxer.",
       "extends": "EventEmitter",
       "constructor": {
         "params": [
           {
             "name": "client",
             "type": "Client",
-            "optional": false
+            "optional": false,
+            "description": "The Fluxer client instance"
           },
           {
             "name": "channel",
             "type": "VoiceChannel",
-            "optional": false
+            "optional": false,
+            "description": "The voice channel to connect to"
           },
           {
             "name": "_userId",
             "type": "string",
-            "optional": false
+            "optional": false,
+            "description": "The user ID (reserved for future use)"
           }
         ]
       },
@@ -1650,6 +1823,12 @@
           "optional": false
         },
         {
+          "name": "currentVideoStream",
+          "type": "{ destroy?: () => void; } | null",
+          "readonly": false,
+          "optional": false
+        },
+        {
           "name": "guildId",
           "type": "string",
           "readonly": true,
@@ -1670,6 +1849,18 @@
         {
           "name": "room",
           "type": "Room | null",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "videoSource",
+          "type": "VideoSource | null",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "videoTrack",
+          "type": "LocalVideoTrack | null",
           "readonly": false,
           "optional": false
         }
@@ -1693,7 +1884,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 58
+            "line": 235
           }
         },
         {
@@ -1702,19 +1893,22 @@
             {
               "name": "server",
               "type": "GatewayVoiceServerUpdateDispatchData",
-              "optional": false
+              "optional": false,
+              "description": "Voice server update data (endpoint, token)"
             },
             {
               "name": "_state",
               "type": "GatewayVoiceStateUpdateDispatchData",
-              "optional": false
+              "optional": false,
+              "description": "Voice state update data (session, channel)"
             }
           ],
           "returns": "Promise<void>",
+          "description": "Connect to the LiveKit room using voice server and state from the gateway.\nCalled internally by VoiceManager; typically not used directly.",
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 86
+            "line": 274
           }
         },
         {
@@ -1735,27 +1929,29 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 54
+            "line": 231
           }
         },
         {
           "name": "destroy",
           "params": [],
           "returns": "void",
+          "description": "Disconnect from the room and remove all event listeners.",
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 332
+            "line": 1335
           }
         },
         {
           "name": "disconnect",
           "params": [],
           "returns": "void",
+          "description": "Disconnect from the LiveKit room and stop all playback.",
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 320
+            "line": 1322
           }
         },
         {
@@ -1771,7 +1967,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 64
+            "line": 241
           }
         },
         {
@@ -1782,7 +1978,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 72
+            "line": 249
           }
         },
         {
@@ -1791,12 +1987,14 @@
             {
               "name": "endpoint",
               "type": "string | null",
-              "optional": false
+              "optional": false,
+              "description": "Voice server endpoint from the gateway"
             },
             {
               "name": "token",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "Voice server token"
             }
           ],
           "returns": "boolean",
@@ -1804,7 +2002,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 77
+            "line": 258
           }
         },
         {
@@ -1813,14 +2011,16 @@
             {
               "name": "urlOrStream",
               "type": "string | NodeJS.ReadableStream",
-              "optional": false
+              "optional": false,
+              "description": "Audio source: HTTP(S) URL to a WebM/Opus file, or a Node.js ReadableStream"
             }
           ],
           "returns": "Promise<void>",
+          "description": "Play audio from a WebM/Opus URL or readable stream. Publishes to the LiveKit room as an audio track.",
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 130
+            "line": 1123
           }
         },
         {
@@ -1836,29 +2036,88 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 82
+            "line": 263
+          }
+        },
+        {
+          "name": "playVideo",
+          "params": [
+            {
+              "name": "urlOrBuffer",
+              "type": "string | ArrayBuffer | Uint8Array<ArrayBufferLike>",
+              "optional": false,
+              "description": "Video source: HTTP(S) URL to an MP4 file, or raw ArrayBuffer/Uint8Array of MP4 data"
+            },
+            {
+              "name": "options",
+              "type": "VideoPlayOptions",
+              "optional": true,
+              "description": "Optional playback options (see {@link VideoPlayOptions})"
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Play video from an MP4 URL or buffer. Streams decoded frames to the LiveKit room as a video track.\nUses node-webcodecs for decoding (no ffmpeg). Supports H.264 (avc1) and H.265 (hvc1/hev1) codecs.",
+          "async": true,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 339
+          }
+        },
+        {
+          "name": "playVideoFFmpeg",
+          "params": [
+            {
+              "name": "url",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "options",
+              "type": "VideoPlayOptions",
+              "optional": true
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "FFmpeg-based video playback. Bypasses node-webcodecs to avoid libc++abi crashes on macOS.\nRequires ffmpeg and ffprobe in PATH. URL input only.",
+          "async": true,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 801
           }
         },
         {
           "name": "stop",
           "params": [],
           "returns": "void",
+          "description": "Stop playback and clear both audio and video tracks.",
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 306
+            "line": 1306
+          }
+        },
+        {
+          "name": "stopVideo",
+          "params": [],
+          "returns": "void",
+          "description": "Stop video playback and unpublish the video track from the LiveKit room.\nSafe to call even when no video is playing.",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 1286
           }
         }
       ],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 29,
+        "line": 195,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
     },
     {
       "name": "Message",
+      "description": "Represents a message in a channel.",
       "extends": "Base",
       "constructor": {
         "params": [
@@ -1870,7 +2129,8 @@
           {
             "name": "data",
             "type": "APIMessage",
-            "optional": false
+            "optional": false,
+            "description": "API message from POST/PATCH /channels/{id}/messages or gateway MESSAGE_CREATE"
           }
         ]
       },
@@ -1947,10 +2207,11 @@
           "name": "delete",
           "params": [],
           "returns": "Promise<void>",
+          "description": "Delete this message.",
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 62
+            "line": 75
           }
         },
         {
@@ -1959,14 +2220,105 @@
             {
               "name": "options",
               "type": "MessageEditOptions",
-              "optional": false
+              "optional": false,
+              "description": "New content and/or embeds"
             }
           ],
           "returns": "Promise<Message>",
+          "description": "Edit this message. Only the author (or admins) can edit.",
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 52
+            "line": 64
+          }
+        },
+        {
+          "name": "formatEmoji",
+          "params": [
+            {
+              "name": "emoji",
+              "type": "string | { name: string; id: string; }",
+              "optional": false,
+              "description": "Unicode emoji (e.g. \"👍\") or custom { name, id } or \"name:id\" string"
+            }
+          ],
+          "returns": "string",
+          "description": "Format emoji for reaction API: unicode string or \"name:id\" for custom.",
+          "async": false,
+          "source": {
+            "file": "Message.ts",
+            "line": 83
+          }
+        },
+        {
+          "name": "react",
+          "params": [
+            {
+              "name": "emoji",
+              "type": "string | { name: string; id: string; }",
+              "optional": false,
+              "description": "Unicode emoji (e.g. `👍`) or custom emoji `{ name, id }`"
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Add a reaction to this message (as the bot).",
+          "async": true,
+          "source": {
+            "file": "Message.ts",
+            "line": 92
+          }
+        },
+        {
+          "name": "removeAllReactions",
+          "params": [],
+          "returns": "Promise<void>",
+          "description": "Remove all reactions from this message.\nRequires moderator permissions.",
+          "async": true,
+          "source": {
+            "file": "Message.ts",
+            "line": 113
+          }
+        },
+        {
+          "name": "removeReaction",
+          "params": [
+            {
+              "name": "emoji",
+              "type": "string | { name: string; id: string; }",
+              "optional": false,
+              "description": "Unicode emoji or custom `{ name, id }`"
+            },
+            {
+              "name": "userId",
+              "type": "string",
+              "optional": true,
+              "description": "If provided, removes that user's reaction (requires moderator permissions)"
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Remove the bot's reaction, or a specific user's reaction if userId is provided.",
+          "async": true,
+          "source": {
+            "file": "Message.ts",
+            "line": 103
+          }
+        },
+        {
+          "name": "removeReactionEmoji",
+          "params": [
+            {
+              "name": "emoji",
+              "type": "string | { name: string; id: string; }",
+              "optional": false,
+              "description": "Unicode emoji or custom `{ name, id }`. Requires moderator permissions."
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Remove all reactions of a specific emoji from this message.",
+          "async": true,
+          "source": {
+            "file": "Message.ts",
+            "line": 121
           }
         },
         {
@@ -1975,20 +2327,22 @@
             {
               "name": "options",
               "type": "string | { content?: string; embeds?: APIEmbed[]; }",
-              "optional": false
+              "optional": false,
+              "description": "Text content or object with content and/or embeds"
             }
           ],
           "returns": "Promise<Message>",
+          "description": "Reply to this message.",
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 44
+            "line": 52
           }
         }
       ],
       "source": {
         "file": "Message.ts",
-        "line": 16,
+        "line": 19,
         "path": "packages/fluxer-core/src/structures/Message.ts"
       },
       "package": "@fluxerjs/core"
@@ -2014,6 +2368,7 @@
     },
     {
       "name": "MessagePayload",
+      "description": "Builder for message payloads. Use with `channel.send()` or `message.reply()`.",
       "properties": [
         {
           "name": "ContentMaxLength",
@@ -2039,10 +2394,11 @@
             }
           ],
           "returns": "this",
+          "description": "Add one embed. Max 10 total.",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 38
+            "line": 43
           }
         },
         {
@@ -2055,10 +2411,11 @@
             }
           ],
           "returns": "MessagePayload",
+          "description": "Create a MessagePayload from a string or options object.",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 82
+            "line": 93
           }
         },
         {
@@ -2071,10 +2428,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set attachment metadata (for files sent with the request).",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 46
+            "line": 52
           }
         },
         {
@@ -2087,10 +2445,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set message text. Max 2000 characters.",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 22
+            "line": 25
           }
         },
         {
@@ -2103,10 +2462,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set embeds. Max 10. Replaces existing.",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 28
+            "line": 32
           }
         },
         {
@@ -2119,10 +2479,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set message flags (e.g. ephemeral, suppress embeds).",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 73
+            "line": 82
           }
         },
         {
@@ -2135,10 +2496,11 @@
             }
           ],
           "returns": "this",
+          "description": "Set reply reference (creates a reply to another message).",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 55
+            "line": 62
           }
         },
         {
@@ -2151,26 +2513,28 @@
             }
           ],
           "returns": "this",
+          "description": "Enable text-to-speech.",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 68
+            "line": 76
           }
         },
         {
           "name": "toJSON",
           "params": [],
           "returns": "MessagePayloadData",
+          "description": "Get the payload as a plain object.",
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 78
+            "line": 88
           }
         }
       ],
       "source": {
         "file": "MessagePayload.ts",
-        "line": 17,
+        "line": 19,
         "path": "packages/builders/src/messages/MessagePayload.ts"
       },
       "package": "@fluxerjs/builders"
@@ -2508,6 +2872,7 @@
     },
     {
       "name": "REST",
+      "description": "HTTP client for the Fluxer API. Used by Client internally.",
       "extends": "EventEmitter",
       "constructor": {
         "params": [
@@ -2542,10 +2907,11 @@
             }
           ],
           "returns": "Promise<T>",
+          "description": "Send a DELETE request.",
           "async": true,
           "source": {
             "file": "REST.ts",
-            "line": 60
+            "line": 69
           }
         },
         {
@@ -2563,10 +2929,11 @@
             }
           ],
           "returns": "Promise<T>",
+          "description": "Send a GET request.",
           "async": true,
           "source": {
             "file": "REST.ts",
-            "line": 40
+            "line": 45
           }
         },
         {
@@ -2584,10 +2951,11 @@
             }
           ],
           "returns": "Promise<T>",
+          "description": "Send a PATCH request.",
           "async": true,
           "source": {
             "file": "REST.ts",
-            "line": 52
+            "line": 59
           }
         },
         {
@@ -2605,10 +2973,11 @@
             }
           ],
           "returns": "Promise<T>",
+          "description": "Send a POST request.",
           "async": true,
           "source": {
             "file": "REST.ts",
-            "line": 44
+            "line": 50
           }
         },
         {
@@ -2626,10 +2995,11 @@
             }
           ],
           "returns": "Promise<T>",
+          "description": "Send a PUT request.",
           "async": true,
           "source": {
             "file": "REST.ts",
-            "line": 56
+            "line": 64
           }
         },
         {
@@ -2642,16 +3012,17 @@
             }
           ],
           "returns": "this",
+          "description": "Set the bot token for authenticated requests.",
           "async": false,
           "source": {
             "file": "REST.ts",
-            "line": 30
+            "line": 33
           }
         }
       ],
       "source": {
         "file": "REST.ts",
-        "line": 14,
+        "line": 16,
         "path": "packages/rest/src/REST.ts"
       },
       "package": "@fluxerjs/rest"
@@ -2811,26 +3182,29 @@
             {
               "name": "options",
               "type": "string | { content?: string; embeds?: unknown[]; }",
-              "optional": false
+              "optional": false,
+              "description": "Text content or object with `content` and/or `embeds`"
             }
           ],
           "returns": "Promise<Message>",
+          "description": "Send a message to this channel.",
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 76
+            "line": 98
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 62,
+        "line": 80,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
     },
     {
       "name": "User",
+      "description": "Represents a user (or bot) on Fluxer.",
       "extends": "Base",
       "constructor": {
         "params": [
@@ -2842,7 +3216,8 @@
           {
             "name": "data",
             "type": "APIUserPartial",
-            "optional": false
+            "optional": false,
+            "description": "API user from message author, GET /users/{id}, or GET /users/@me"
           }
         ]
       },
@@ -2897,14 +3272,27 @@
             {
               "name": "options",
               "type": "{ size?: number; extension?: string; }",
-              "optional": true
+              "optional": true,
+              "description": "Optional `size` and `extension` (default: `png`)"
             }
           ],
           "returns": "string | null",
+          "description": "Get the URL for this user's avatar.",
           "async": false,
           "source": {
             "file": "User.ts",
-            "line": 26
+            "line": 34
+          }
+        },
+        {
+          "name": "createDM",
+          "params": [],
+          "returns": "Promise<DMChannel>",
+          "description": "Create or get a DM channel with this user.\nReturns the DM channel; use {@link DMChannel.send} to send messages.",
+          "async": true,
+          "source": {
+            "file": "User.ts",
+            "line": 55
           }
         },
         {
@@ -2917,26 +3305,45 @@
             }
           ],
           "returns": "string",
+          "description": "Get the avatar URL, or the default avatar if none set.",
           "async": false,
           "source": {
             "file": "User.ts",
-            "line": 33
+            "line": 42
+          }
+        },
+        {
+          "name": "send",
+          "params": [
+            {
+              "name": "options",
+              "type": "string | { content?: string; embeds?: unknown[]; }",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<Message>",
+          "description": "Send a DM to this user.\nConvenience method that creates the DM channel and sends the message.",
+          "async": true,
+          "source": {
+            "file": "User.ts",
+            "line": 68
           }
         },
         {
           "name": "toString",
           "params": [],
           "returns": "string",
+          "description": "Returns a mention string (e.g. `<@123456>`).",
           "async": false,
           "source": {
             "file": "User.ts",
-            "line": 37
+            "line": 47
           }
         }
       ],
       "source": {
         "file": "User.ts",
-        "line": 6,
+        "line": 9,
         "path": "packages/fluxer-core/src/structures/User.ts"
       },
       "package": "@fluxerjs/core"
@@ -3000,13 +3407,14 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 85,
+        "line": 107,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
     },
     {
       "name": "VoiceConnection",
+      "description": "Voice connection using Discord's UDP-based protocol. Emits `ready`, `error`, `disconnect`.",
       "extends": "EventEmitter",
       "constructor": {
         "params": [
@@ -3139,27 +3547,29 @@
           "async": true,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 94
+            "line": 97
           }
         },
         {
           "name": "destroy",
           "params": [],
           "returns": "void",
+          "description": "Disconnect and remove all listeners.",
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 378
+            "line": 384
           }
         },
         {
           "name": "disconnect",
           "params": [],
           "returns": "void",
+          "description": "Disconnect from voice (closes WebSocket and UDP).",
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 360
+            "line": 365
           }
         },
         {
@@ -3169,7 +3579,7 @@
           "async": true,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 183
+            "line": 186
           }
         },
         {
@@ -3186,7 +3596,7 @@
           "async": true,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 271
+            "line": 274
           }
         },
         {
@@ -3203,7 +3613,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 231
+            "line": 234
           }
         },
         {
@@ -3219,7 +3629,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 329
+            "line": 332
           }
         },
         {
@@ -3240,7 +3650,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 192
+            "line": 195
           }
         },
         {
@@ -3266,29 +3676,31 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 197
+            "line": 200
           }
         },
         {
           "name": "stop",
           "params": [],
           "returns": "void",
+          "description": "Stop playback and clear the queue.",
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 347
+            "line": 351
           }
         }
       ],
       "source": {
         "file": "VoiceConnection.ts",
-        "line": 54,
+        "line": 55,
         "path": "packages/voice/src/VoiceConnection.ts"
       },
       "package": "@fluxerjs/voice"
     },
     {
       "name": "VoiceManager",
+      "description": "Manages voice connections. Use `getVoiceManager(client)` to obtain an instance.",
       "extends": "EventEmitter",
       "constructor": {
         "params": [
@@ -3310,6 +3722,13 @@
           "type": "Client",
           "readonly": true,
           "optional": false
+        },
+        {
+          "name": "connectionIds",
+          "type": "Map<string, string>",
+          "readonly": true,
+          "optional": false,
+          "description": "guild_id -> connection_id (from VoiceServerUpdate; required for voice state updates when in channel)"
         },
         {
           "name": "connections",
@@ -3344,14 +3763,16 @@
             {
               "name": "guildId",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "Guild ID to look up"
             }
           ],
           "returns": "VoiceConnection | LiveKitRtcConnection | undefined",
+          "description": "Get the active voice connection for a guild, if any.",
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 206
+            "line": 294
           }
         },
         {
@@ -3360,20 +3781,22 @@
             {
               "name": "guildId",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "Guild ID to look up"
             },
             {
               "name": "userId",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "User ID to look up"
             }
           ],
           "returns": "string | null",
-          "description": "Get the voice channel ID the user is in, or null.",
+          "description": "Get the voice channel ID the user is currently in, or null if not in voice.",
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 58
+            "line": 72
           }
         },
         {
@@ -3389,7 +3812,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 81
+            "line": 101
           }
         },
         {
@@ -3405,7 +3828,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 46
+            "line": 56
           }
         },
         {
@@ -3421,7 +3844,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 64
+            "line": 78
           }
         },
         {
@@ -3430,7 +3853,8 @@
             {
               "name": "channel",
               "type": "VoiceChannel",
-              "optional": false
+              "optional": false,
+              "description": "The voice channel to join"
             }
           ],
           "returns": "Promise<VoiceConnection | LiveKitRtcConnection>",
@@ -3438,7 +3862,7 @@
           "async": true,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 148
+            "line": 222
           }
         },
         {
@@ -3447,15 +3871,16 @@
             {
               "name": "guildId",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "Guild ID to leave"
             }
           ],
           "returns": "void",
-          "description": "Leave a guild's voice channel.",
+          "description": "Leave a guild's voice channel and disconnect.",
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 189
+            "line": 272
           }
         },
         {
@@ -3476,7 +3901,28 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 129
+            "line": 158
+          }
+        },
+        {
+          "name": "storeConnectionId",
+          "params": [
+            {
+              "name": "guildId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "connectionId",
+              "type": "string | null | undefined",
+              "optional": false
+            }
+          ],
+          "returns": "void",
+          "async": false,
+          "source": {
+            "file": "VoiceManager.ts",
+            "line": 152
           }
         },
         {
@@ -3492,13 +3938,59 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 134
+            "line": 187
+          }
+        },
+        {
+          "name": "updateVoiceState",
+          "params": [
+            {
+              "name": "guildId",
+              "type": "string",
+              "optional": false,
+              "description": "Guild ID"
+            },
+            {
+              "name": "partial",
+              "type": "{ self_stream?: boolean; self_video?: boolean; self_mute?: boolean; self_deaf?: boolean; }",
+              "optional": false,
+              "description": "Partial voice state to update (self_stream, self_video, self_mute, self_deaf)"
+            }
+          ],
+          "returns": "void",
+          "description": "Update voice state (e.g. self_stream, self_video) while in a channel.\nSends a VoiceStateUpdate to the gateway so the server and clients see the change.\nRequires connection_id (from VoiceServerUpdate); without it, the gateway would treat\nthe update as a new join and trigger a new VoiceServerUpdate, causing connection loops.",
+          "async": false,
+          "source": {
+            "file": "VoiceManager.ts",
+            "line": 306
+          }
+        },
+        {
+          "name": "uploadStreamPreview",
+          "params": [
+            {
+              "name": "guildId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "conn",
+              "type": "VoiceConnection | LiveKitRtcConnection",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Upload a placeholder stream preview so the preview URL returns 200 instead of 404.",
+          "async": true,
+          "source": {
+            "file": "VoiceManager.ts",
+            "line": 175
           }
         }
       ],
       "source": {
         "file": "VoiceManager.ts",
-        "line": 20,
+        "line": 28,
         "path": "packages/voice/src/VoiceManager.ts"
       },
       "package": "@fluxerjs/voice"
@@ -3517,7 +4009,8 @@
           {
             "name": "data",
             "type": "APIWebhook & { token?: string | null; }",
-            "optional": false
+            "optional": false,
+            "description": "API webhook from POST /channels/{id}/webhooks (has token) or GET /webhooks/{id} (no token)"
           }
         ]
       },
@@ -3575,7 +4068,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 40
+            "line": 47
           }
         },
         {
@@ -3584,20 +4077,22 @@
             {
               "name": "client",
               "type": "Client",
-              "optional": false
+              "optional": false,
+              "description": "The client instance"
             },
             {
               "name": "webhookId",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "The webhook ID"
             }
           ],
           "returns": "Promise<Webhook>",
-          "description": "Fetch a webhook by ID using bot auth. The returned webhook will not have a token (cannot send).",
+          "description": "Fetch a webhook by ID using bot auth.",
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 62
+            "line": 72
           }
         },
         {
@@ -3606,30 +4101,34 @@
             {
               "name": "client",
               "type": "Client",
-              "optional": false
+              "optional": false,
+              "description": "The client instance"
             },
             {
               "name": "webhookId",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "The webhook ID"
             },
             {
               "name": "token",
               "type": "string",
-              "optional": false
+              "optional": false,
+              "description": "The webhook token (from createWebhook or stored)"
             },
             {
               "name": "options",
               "type": "{ channelId?: string; guildId?: string; name?: string; }",
-              "optional": true
+              "optional": true,
+              "description": "Optional channelId, guildId, name for display"
             }
           ],
           "returns": "Webhook",
-          "description": "Create a Webhook instance from an ID and token (e.g. from a stored webhook URL).\nUseful when you have the token from a previous createWebhook() call.",
+          "description": "Create a Webhook instance from an ID and token (e.g. from a stored webhook URL).",
           "async": false,
           "source": {
             "file": "Webhook.ts",
-            "line": 71
+            "line": 84
           }
         },
         {
@@ -3646,13 +4145,13 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 48
+            "line": 55
           }
         }
       ],
       "source": {
         "file": "Webhook.ts",
-        "line": 18,
+        "line": 24,
         "path": "packages/fluxer-core/src/structures/Webhook.ts"
       },
       "package": "@fluxerjs/core"
@@ -4032,6 +4531,7 @@
     },
     {
       "name": "APIAttachmentPayload",
+      "description": "API format for an attachment in a message payload.",
       "properties": [
         {
           "name": "description",
@@ -4054,7 +4554,7 @@
       ],
       "source": {
         "file": "AttachmentBuilder.ts",
-        "line": 11,
+        "line": 12,
         "path": "packages/builders/src/messages/AttachmentBuilder.ts"
       },
       "package": "@fluxerjs/builders"
@@ -4084,6 +4584,7 @@
     },
     {
       "name": "APIChannel",
+      "description": "Channel from GET /channels/{id} or GET /guilds/{id}/channels",
       "properties": [
         {
           "name": "bitrate",
@@ -4185,7 +4686,8 @@
           "name": "url",
           "type": "string | null",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "External URL (link channels, type 998)"
         },
         {
           "name": "user_limit",
@@ -4196,13 +4698,14 @@
       ],
       "source": {
         "file": "channel.ts",
-        "line": 35,
+        "line": 45,
         "path": "packages/types/src/api/channel.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "APIChannelOverwrite",
+      "description": "Permission overwrite from GET /channels/{id} or GET /guilds/{id}/channels",
       "properties": [
         {
           "name": "allow",
@@ -4231,13 +4734,14 @@
       ],
       "source": {
         "file": "channel.ts",
-        "line": 20,
+        "line": 26,
         "path": "packages/types/src/api/channel.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "APIChannelPartial",
+      "description": "Minimal channel (id, type required)",
       "properties": [
         {
           "name": "icon",
@@ -4265,14 +4769,14 @@
         },
         {
           "name": "type",
-          "type": "ChannelType",
+          "type": "number",
           "readonly": false,
           "optional": false
         }
       ],
       "source": {
         "file": "channel.ts",
-        "line": 27,
+        "line": 34,
         "path": "packages/types/src/api/channel.ts"
       },
       "package": "@fluxerjs/types"
@@ -4583,6 +5087,7 @@
     },
     {
       "name": "APIGatewayBotResponse",
+      "description": "Response from GET /gateway/bot\nurl: WebSocket URL, session_start_limit: rate limit info in ms",
       "properties": [
         {
           "name": "session_start_limit",
@@ -4605,13 +5110,14 @@
       ],
       "source": {
         "file": "gateway.ts",
-        "line": 3,
+        "line": 7,
         "path": "packages/types/src/api/gateway.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "APIGuild",
+      "description": "Guild from GET /guilds/{id} or gateway GUILD_CREATE",
       "properties": [
         {
           "name": "afk_channel_id",
@@ -4650,6 +5156,30 @@
           "optional": false
         },
         {
+          "name": "disabled_operations",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "embed_splash",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "embed_splash_height",
+          "type": "number | null",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "embed_splash_width",
+          "type": "number | null",
+          "readonly": false,
+          "optional": true
+        },
+        {
           "name": "explicit_content_filter",
           "type": "GuildExplicitContentFilter",
           "readonly": false,
@@ -4672,6 +5202,12 @@
           "type": "string",
           "readonly": false,
           "optional": false
+        },
+        {
+          "name": "message_history_cutoff",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
         },
         {
           "name": "mfa_level",
@@ -4716,6 +5252,30 @@
           "optional": true
         },
         {
+          "name": "splash_card_alignment",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "splash_height",
+          "type": "number | null",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "splash_width",
+          "type": "number | null",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "system_channel_flags",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
           "name": "system_channel_id",
           "type": "string | null",
           "readonly": false,
@@ -4736,13 +5296,14 @@
       ],
       "source": {
         "file": "guild.ts",
-        "line": 52,
+        "line": 55,
         "path": "packages/types/src/api/guild.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "APIGuildMember",
+      "description": "Guild member from GET /guilds/{guild_id}/members or GET /guilds/{guild_id}/members/{user_id}",
       "properties": [
         {
           "name": "accent_color",
@@ -4813,7 +5374,7 @@
       ],
       "source": {
         "file": "user.ts",
-        "line": 15,
+        "line": 29,
         "path": "packages/types/src/api/user.ts"
       },
       "package": "@fluxerjs/types"
@@ -4926,6 +5487,7 @@
     },
     {
       "name": "APIMessage",
+      "description": "Message from GET /channels/{id}/messages, POST /channels/{id}/messages, PATCH, or gateway MESSAGE_CREATE",
       "properties": [
         {
           "name": "attachments",
@@ -5062,7 +5624,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 68,
+        "line": 72,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -5157,7 +5719,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 43,
+        "line": 44,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -5193,6 +5755,7 @@
     },
     {
       "name": "APIMessageReference",
+      "description": "Reply/forward reference from GET /channels/{id}/messages (type 0 = reply)",
       "properties": [
         {
           "name": "channel_id",
@@ -5221,7 +5784,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 36,
+        "line": 37,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -5262,7 +5825,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 60,
+        "line": 61,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -5298,6 +5861,7 @@
     },
     {
       "name": "APIRole",
+      "description": "Role from GET /guilds/{id}/roles\npermissions is bitfield as string (e.g. \"8933636165185\")",
       "properties": [
         {
           "name": "color",
@@ -5356,7 +5920,7 @@
       ],
       "source": {
         "file": "role.ts",
-        "line": 3,
+        "line": 7,
         "path": "packages/types/src/api/role.ts"
       },
       "package": "@fluxerjs/types"
@@ -5424,13 +5988,14 @@
       "properties": [],
       "source": {
         "file": "user.ts",
-        "line": 13,
+        "line": 24,
         "path": "packages/types/src/api/user.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "APIUserPartial",
+      "description": "Partial user object returned by the API (messages, members, webhooks, etc.).",
       "properties": [
         {
           "name": "avatar",
@@ -5442,13 +6007,28 @@
           "name": "avatar_color",
           "type": "number | null",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "RGB color as number (e.g. 7577782)"
+        },
+        {
+          "name": "bot",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Present when author is a bot"
         },
         {
           "name": "discriminator",
           "type": "string",
           "readonly": false,
           "optional": false
+        },
+        {
+          "name": "flags",
+          "type": "number | null",
+          "readonly": false,
+          "optional": true,
+          "description": "Public/user flags bitfield"
         },
         {
           "name": "global_name",
@@ -5477,13 +6057,14 @@
       ],
       "source": {
         "file": "user.ts",
-        "line": 3,
+        "line": 8,
         "path": "packages/types/src/api/user.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "APIWebhook",
+      "description": "Webhook from GET /channels/{id}/webhooks (includes token) or GET /webhooks/{id} (no token)",
       "properties": [
         {
           "name": "avatar",
@@ -5519,7 +6100,8 @@
           "name": "token",
           "type": "string",
           "readonly": false,
-          "optional": false
+          "optional": true,
+          "description": "Present when listing channel webhooks; not returned when fetching by ID without token"
         },
         {
           "name": "user",
@@ -5530,7 +6112,7 @@
       ],
       "source": {
         "file": "webhook.ts",
-        "line": 9,
+        "line": 12,
         "path": "packages/types/src/api/webhook.ts"
       },
       "package": "@fluxerjs/types"
@@ -5804,6 +6386,7 @@
     },
     {
       "name": "EmbedAuthorOptions",
+      "description": "Author field for an embed.",
       "properties": [
         {
           "name": "iconURL",
@@ -5826,13 +6409,14 @@
       ],
       "source": {
         "file": "EmbedBuilder.ts",
-        "line": 15,
+        "line": 16,
         "path": "packages/builders/src/messages/EmbedBuilder.ts"
       },
       "package": "@fluxerjs/builders"
     },
     {
       "name": "EmbedFieldData",
+      "description": "A single embed field (name, value, optional inline).",
       "properties": [
         {
           "name": "inline",
@@ -5855,13 +6439,14 @@
       ],
       "source": {
         "file": "EmbedBuilder.ts",
-        "line": 26,
+        "line": 29,
         "path": "packages/builders/src/messages/EmbedBuilder.ts"
       },
       "package": "@fluxerjs/builders"
     },
     {
       "name": "EmbedFooterOptions",
+      "description": "Footer field for an embed.",
       "properties": [
         {
           "name": "iconURL",
@@ -5878,7 +6463,7 @@
       ],
       "source": {
         "file": "EmbedBuilder.ts",
-        "line": 21,
+        "line": 23,
         "path": "packages/builders/src/messages/EmbedBuilder.ts"
       },
       "package": "@fluxerjs/builders"
@@ -5898,7 +6483,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 134,
+        "line": 140,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -5908,7 +6493,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 136,
+        "line": 142,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -5918,7 +6503,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 135,
+        "line": 141,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -5968,7 +6553,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 127,
+        "line": 133,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -5991,7 +6576,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 129,
+        "line": 135,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6001,7 +6586,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 138,
+        "line": 144,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6024,7 +6609,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 149,
+        "line": 155,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6083,7 +6668,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 139,
+        "line": 145,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6106,7 +6691,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 154,
+        "line": 160,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6129,7 +6714,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 162,
+        "line": 168,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6152,7 +6737,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 158,
+        "line": 164,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6162,7 +6747,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 128,
+        "line": 134,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6180,7 +6765,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 64,
+        "line": 70,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6244,7 +6829,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 77,
+        "line": 83,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6273,7 +6858,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 85,
+        "line": 91,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6302,7 +6887,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 79,
+        "line": 85,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6343,7 +6928,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 98,
+        "line": 104,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6372,7 +6957,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 121,
+        "line": 127,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6413,7 +6998,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 106,
+        "line": 112,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6448,7 +7033,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 114,
+        "line": 120,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6458,7 +7043,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 78,
+        "line": 84,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6530,7 +7115,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 92,
+        "line": 98,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6577,7 +7162,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 68,
+        "line": 74,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6612,7 +7197,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 189,
+        "line": 201,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6651,7 +7236,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 55,
+        "line": 61,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6660,6 +7245,13 @@
       "name": "GatewayVoiceServerUpdateDispatchData",
       "description": "Incoming voice server update (gateway -> client).",
       "properties": [
+        {
+          "name": "connection_id",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true,
+          "description": "Connection ID for subsequent voice state updates (Fluxer)."
+        },
         {
           "name": "endpoint",
           "type": "string | null",
@@ -6681,7 +7273,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 183,
+        "line": 193,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6694,6 +7286,13 @@
           "type": "string | null",
           "readonly": false,
           "optional": false
+        },
+        {
+          "name": "connection_id",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true,
+          "description": "Connection ID from VoiceServerUpdate; required for updates when already in channel."
         },
         {
           "name": "guild_id",
@@ -6712,6 +7311,20 @@
           "type": "boolean",
           "readonly": false,
           "optional": true
+        },
+        {
+          "name": "self_stream",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Whether the user is screen sharing / streaming."
+        },
+        {
+          "name": "self_video",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Whether the user has video enabled (e.g. camera)."
         }
       ],
       "source": {
@@ -6730,6 +7343,13 @@
           "type": "string | null",
           "readonly": false,
           "optional": false
+        },
+        {
+          "name": "connection_id",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true,
+          "description": "Connection ID for voice session (Fluxer)."
         },
         {
           "name": "deaf",
@@ -6768,6 +7388,13 @@
           "optional": true
         },
         {
+          "name": "self_stream",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Whether the user is screen sharing / streaming."
+        },
+        {
           "name": "self_video",
           "type": "boolean",
           "readonly": false,
@@ -6794,7 +7421,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 168,
+        "line": 174,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -6815,7 +7442,7 @@
       "properties": [],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 27,
+        "line": 146,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -6828,13 +7455,15 @@
           "name": "content",
           "type": "string",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "New text content"
         },
         {
           "name": "embeds",
           "type": "(APIEmbed | EmbedBuilder)[]",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "New embeds (replaces existing)"
         }
       ],
       "source": {
@@ -6866,6 +7495,7 @@
     },
     {
       "name": "MessagePayloadData",
+      "description": "Data for a message payload (content, embeds, reply reference, etc.).",
       "properties": [
         {
           "name": "attachments",
@@ -6906,10 +7536,39 @@
       ],
       "source": {
         "file": "MessagePayload.ts",
-        "line": 5,
+        "line": 6,
         "path": "packages/builders/src/messages/MessagePayload.ts"
       },
       "package": "@fluxerjs/builders"
+    },
+    {
+      "name": "MP4File",
+      "properties": [
+        {
+          "name": "onError",
+          "type": "(e: Error) => void",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "onReady",
+          "type": "(info: { tracks?: Array<{ id: number; type: string; codec: string; video?: { width: number; height: number; }; timescale?: number; }>; }) => void",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "onSamples",
+          "type": "(trackId: number, user: unknown, samples: Array<{ data: ArrayBuffer; is_sync?: boolean; is_rap?: boolean; timescale: number; dts: number; duration: number; }>) => void",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "mp4box.d.ts",
+        "line": 2,
+        "path": "packages/voice/src/mp4box.d.ts"
+      },
+      "package": "@fluxerjs/voice"
     },
     {
       "name": "PermissionResolvable",
@@ -7085,6 +7744,7 @@
     },
     {
       "name": "RESTOptions",
+      "description": "Options for the REST client.",
       "properties": [
         {
           "name": "api",
@@ -7125,7 +7785,7 @@
       ],
       "source": {
         "file": "REST.ts",
-        "line": 5,
+        "line": 6,
         "path": "packages/rest/src/REST.ts"
       },
       "package": "@fluxerjs/rest"
@@ -7162,6 +7822,67 @@
       "package": "@fluxerjs/util"
     },
     {
+      "name": "VideoPlayOptions",
+      "description": "Options for video playback via {@link LiveKitRtcConnection.playVideo}.",
+      "properties": [
+        {
+          "name": "height",
+          "type": "number",
+          "readonly": false,
+          "optional": true,
+          "description": "Output height for resolution override (FFmpeg path)."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Loop video to keep stream continuously live (default: true)."
+        },
+        {
+          "name": "maxFramerate",
+          "type": "number",
+          "readonly": false,
+          "optional": true,
+          "description": "Max framerate for encoding (default: 60)."
+        },
+        {
+          "name": "source",
+          "type": "\"camera\" | \"screenshare\"",
+          "readonly": false,
+          "optional": true,
+          "description": "Track source hint - camera or screenshare (default: camera)."
+        },
+        {
+          "name": "useFFmpeg",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Use FFmpeg for decoding (avoids node-webcodecs; requires ffmpeg in PATH)."
+        },
+        {
+          "name": "videoBitrate",
+          "type": "number",
+          "readonly": false,
+          "optional": true,
+          "description": "Max video bitrate in bps for encoding (default: 2_500_000)."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "readonly": false,
+          "optional": true,
+          "description": "Output width for resolution override (FFmpeg path)."
+        }
+      ],
+      "source": {
+        "file": "LiveKitRtcConnection.ts",
+        "line": 167,
+        "path": "packages/voice/src/LiveKitRtcConnection.ts"
+      },
+      "package": "@fluxerjs/voice"
+    },
+    {
       "name": "VoiceConnectionEvents",
       "properties": [
         {
@@ -7196,13 +7917,14 @@
       "properties": [],
       "source": {
         "file": "index.ts",
-        "line": 10,
+        "line": 14,
         "path": "packages/voice/src/index.ts"
       },
       "package": "@fluxerjs/voice"
     },
     {
       "name": "VoiceManagerOptions",
+      "description": "Options for creating a VoiceManager.",
       "properties": [
         {
           "name": "shardId",
@@ -7214,7 +7936,7 @@
       ],
       "source": {
         "file": "VoiceManager.ts",
-        "line": 15,
+        "line": 22,
         "path": "packages/voice/src/VoiceManager.ts"
       },
       "package": "@fluxerjs/voice"
@@ -7225,48 +7947,54 @@
       "properties": [],
       "source": {
         "file": "VoiceManager.ts",
-        "line": 13,
+        "line": 14,
         "path": "packages/voice/src/VoiceManager.ts"
       },
       "package": "@fluxerjs/voice"
     },
     {
       "name": "WebhookSendOptions",
+      "description": "Options for sending a message via webhook.",
       "properties": [
         {
           "name": "avatar_url",
           "type": "string",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "Override the webhook's default avatar URL"
         },
         {
           "name": "content",
           "type": "string",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "Message text content"
         },
         {
           "name": "embeds",
           "type": "Record<string, unknown>[]",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "Embed objects (use EmbedBuilder.toJSON())"
         },
         {
           "name": "tts",
           "type": "boolean",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "Text-to-speech"
         },
         {
           "name": "username",
           "type": "string",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "Override the webhook's default username"
         }
       ],
       "source": {
         "file": "Webhook.ts",
-        "line": 6,
+        "line": 7,
         "path": "packages/fluxer-core/src/structures/Webhook.ts"
       },
       "package": "@fluxerjs/core"
@@ -7621,7 +8349,7 @@
     },
     {
       "name": "ChannelType",
-      "description": "Channel type enum (Fluxer/Discord compatible)",
+      "description": "Channel type enum (Fluxer/Discord compatible).\nAPI may return additional types (e.g. 998 for link channels with url).",
       "members": [
         {
           "name": "GuildText",
@@ -7646,11 +8374,15 @@
         {
           "name": "GuildLink",
           "value": 5
+        },
+        {
+          "name": "GuildLinkExtended",
+          "value": 998
         }
       ],
       "source": {
         "file": "channel.ts",
-        "line": 5,
+        "line": 8,
         "path": "packages/types/src/api/channel.ts"
       },
       "package": "@fluxerjs/types"
@@ -7892,7 +8624,7 @@
       ],
       "source": {
         "file": "channel.ts",
-        "line": 15,
+        "line": 20,
         "path": "packages/types/src/api/channel.ts"
       },
       "package": "@fluxerjs/types"
