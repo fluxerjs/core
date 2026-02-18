@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771374696633
+    "date": 1771377278378
   },
   "package": "@fluxerjs/core",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -2019,7 +2019,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 126
+            "line": 130
           }
         },
         {
@@ -2043,7 +2043,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 251
+            "line": 256
           }
         },
         {
@@ -2060,7 +2060,7 @@
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 107
+            "line": 111
           }
         },
         {
@@ -2078,7 +2078,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 365
+            "line": 370
           }
         },
         {
@@ -2099,7 +2099,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 148
+            "line": 152
           }
         },
         {
@@ -2117,7 +2117,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 334
+            "line": 339
           }
         },
         {
@@ -2128,7 +2128,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 271
+            "line": 276
           }
         },
         {
@@ -2139,7 +2139,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 392
+            "line": 397
           }
         },
         {
@@ -2157,7 +2157,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 305
+            "line": 310
           }
         },
         {
@@ -2175,7 +2175,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 197
+            "line": 202
           }
         },
         {
@@ -2186,7 +2186,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 177
+            "line": 182
           }
         },
         {
@@ -2197,7 +2197,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 353
+            "line": 358
           }
         },
         {
@@ -2214,7 +2214,7 @@
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 100
+            "line": 104
           }
         },
         {
@@ -2232,7 +2232,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 294
+            "line": 299
           }
         },
         {
@@ -2256,7 +2256,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 136
+            "line": 140
           }
         },
         {
@@ -2274,7 +2274,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 226
+            "line": 231
           }
         },
         {
@@ -2292,7 +2292,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 413
+            "line": 418
           }
         },
         {
@@ -2309,7 +2309,7 @@
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 114
+            "line": 118
           }
         },
         {
@@ -2327,13 +2327,13 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 285
+            "line": 290
           }
         }
       ],
       "source": {
         "file": "Guild.ts",
-        "line": 30,
+        "line": 34,
         "path": "packages/fluxer-core/src/structures/Guild.ts"
       },
       "package": "@fluxerjs/core"
@@ -5325,7 +5325,7 @@
           "async": true,
           "source": {
             "file": "Role.ts",
-            "line": 115
+            "line": 120
           }
         },
         {
@@ -5346,7 +5346,7 @@
           "async": true,
           "source": {
             "file": "Role.ts",
-            "line": 87
+            "line": 91
           }
         },
         {
@@ -5367,7 +5367,7 @@
           "async": false,
           "source": {
             "file": "Role.ts",
-            "line": 65
+            "line": 69
           }
         },
         {
@@ -5378,13 +5378,13 @@
           "async": false,
           "source": {
             "file": "Role.ts",
-            "line": 53
+            "line": 57
           }
         }
       ],
       "source": {
         "file": "Role.ts",
-        "line": 8,
+        "line": 12,
         "path": "packages/fluxer-core/src/structures/Role.ts"
       },
       "package": "@fluxerjs/core"
@@ -5865,7 +5865,7 @@
           "async": true,
           "source": {
             "file": "UsersManager.ts",
-            "line": 47
+            "line": 43
           }
         },
         {
@@ -5892,13 +5892,13 @@
           "async": true,
           "source": {
             "file": "UsersManager.ts",
-            "line": 66
+            "line": 62
           }
         }
       ],
       "source": {
         "file": "UsersManager.ts",
-        "line": 32,
+        "line": 28,
         "path": "packages/fluxer-core/src/client/UsersManager.ts"
       },
       "package": "@fluxerjs/core"
@@ -10000,7 +10000,7 @@
       ],
       "source": {
         "file": "UsersManager.ts",
-        "line": 13,
+        "line": 9,
         "path": "packages/fluxer-core/src/client/UsersManager.ts"
       },
       "package": "@fluxerjs/core"
