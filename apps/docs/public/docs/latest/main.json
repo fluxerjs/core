@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771378154182
+    "date": 1771382243344
   },
   "package": "@fluxerjs/core",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -10029,21 +10029,130 @@
       "package": "@fluxerjs/core"
     },
     {
-      "name": "GatewayChannelCreateDispatchData",
+      "name": "GatewayAuthSessionChangeDispatchData",
+      "description": "AUTH_SESSION_CHANGE — login/logout on another client",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 146,
+        "line": 408,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayCallCreateDispatchData",
+      "description": "CALL_CREATE — call created",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 434,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayCallDeleteDispatchData",
+      "description": "CALL_DELETE — call ended",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 448,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayCallUpdateDispatchData",
+      "description": "CALL_UPDATE — call updated",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 441,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayChannelCreateDispatchData",
+      "description": "CHANNEL_CREATE — full channel",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 165,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayChannelDeleteDispatchData",
+      "description": "CHANNEL_DELETE — full channel",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 148,
+        "line": 173,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayChannelPinsAckDispatchData",
+      "description": "CHANNEL_PINS_ACK — user acknowledged viewing pinned messages",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "last_pin_timestamp",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 350,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10073,17 +10182,84 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 272,
+        "line": 344,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayChannelRecipientAddDispatchData",
+      "description": "CHANNEL_RECIPIENT_ADD — channel_id, user (group DM)",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "user",
+          "type": "APIUserPartial",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 175,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayChannelRecipientRemoveDispatchData",
+      "description": "CHANNEL_RECIPIENT_REMOVE — channel_id, user (group DM)",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "user",
+          "type": "APIUserPartial",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 180,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayChannelUpdateBulkDispatchData",
+      "description": "CHANNEL_UPDATE_BULK — channels[]",
+      "properties": [
+        {
+          "name": "channels",
+          "type": "APIChannel[]",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 169,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayChannelUpdateDispatchData",
+      "description": "CHANNEL_UPDATE — full channel",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 147,
+        "line": 167,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10113,7 +10289,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 36,
+        "line": 37,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10123,13 +10299,47 @@
       "properties": [],
       "source": {
         "file": "events.ts",
-        "line": 47,
+        "line": 188,
         "path": "packages/types/src/gateway/events.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
+      "name": "GatewayFavoriteMemeCreateDispatchData",
+      "description": "FAVORITE_MEME_CREATE — favorite meme/media added",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 454,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayFavoriteMemeDeleteDispatchData",
+      "description": "FAVORITE_MEME_DELETE — favorite meme/media removed",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 460,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayFavoriteMemeUpdateDispatchData",
+      "description": "FAVORITE_MEME_UPDATE — favorite meme/media updated",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 457,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
       "name": "GatewayGuildBanAddDispatchData",
+      "description": "GUILD_BAN_ADD — guild_id, user, reason?",
       "properties": [
         {
           "name": "guild_id",
@@ -10152,13 +10362,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 166,
+        "line": 227,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildBanRemoveDispatchData",
+      "description": "GUILD_BAN_REMOVE — guild_id, user",
       "properties": [
         {
           "name": "guild_id",
@@ -10175,23 +10386,25 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 171,
+        "line": 233,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildCreateDispatchData",
+      "description": "GUILD_CREATE — full guild with channels, members, roles, unavailable?",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 139,
+        "line": 155,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildDeleteDispatchData",
+      "description": "GUILD_DELETE — id, unavailable? (true = temp outage)",
       "properties": [
         {
           "name": "id",
@@ -10208,7 +10421,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 141,
+        "line": 159,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10232,7 +10445,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 237,
+        "line": 309,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10250,23 +10463,73 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 249,
+        "line": 321,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildMemberAddDispatchData",
+      "description": "GUILD_MEMBER_ADD — member + guild_id",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 150,
+        "line": 186,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayGuildMemberListUpdateDispatchData",
+      "description": "GUILD_MEMBER_LIST_UPDATE — lazy member list; guild_id, id (list_id), member_count, online_count, groups, ops",
+      "properties": [
+        {
+          "name": "groups",
+          "type": "{ id: string; count: number; }[]",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "guild_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "member_count",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "online_count",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "ops",
+          "type": "{ op: \"SYNC\" | \"INVALIDATE\"; range?: [number, number]; items?: Array<Record<string, unknown>>; }[]",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 213,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildMemberRemoveDispatchData",
+      "description": "GUILD_MEMBER_REMOVE — guild_id, user",
       "properties": [
         {
           "name": "guild_id",
@@ -10283,13 +10546,62 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 161,
+        "line": 199,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayGuildMembersChunkDispatchData",
+      "description": "GUILD_MEMBERS_CHUNK — from request_guild_members; members[], chunk_index, chunk_count",
+      "properties": [
+        {
+          "name": "chunk_count",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "chunk_index",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "guild_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "members",
+          "type": "(APIGuildMember & { guild_id?: Snowflake; })[]",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "nonce",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "presences",
+          "type": "{ user: { id: Snowflake; }; status?: string; activities?: unknown[]; }[]",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 204,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildMemberUpdateDispatchData",
+      "description": "GUILD_MEMBER_UPDATE — guild_id, roles, user, nick?, avatar?, joined_at?, ...",
       "properties": [
         {
           "name": "avatar",
@@ -10342,13 +10654,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 151,
+        "line": 188,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildRoleCreateDispatchData",
+      "description": "GUILD_ROLE_CREATE — guild_id, role",
       "properties": [
         {
           "name": "guild_id",
@@ -10365,13 +10678,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 195,
+        "line": 260,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildRoleDeleteDispatchData",
+      "description": "GUILD_ROLE_DELETE — guild_id, role_id",
       "properties": [
         {
           "name": "guild_id",
@@ -10388,13 +10702,38 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 203,
+        "line": 270,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayGuildRoleUpdateBulkDispatchData",
+      "description": "GUILD_ROLE_UPDATE_BULK — guild_id, roles[]",
+      "properties": [
+        {
+          "name": "guild_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "roles",
+          "type": "APIRole[]",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 275,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildRoleUpdateDispatchData",
+      "description": "GUILD_ROLE_UPDATE — guild_id, role",
       "properties": [
         {
           "name": "guild_id",
@@ -10411,7 +10750,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 199,
+        "line": 265,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10435,7 +10774,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 254,
+        "line": 326,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10459,7 +10798,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 266,
+        "line": 338,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10483,7 +10822,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 260,
+        "line": 332,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10507,17 +10846,29 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 243,
+        "line": 315,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayGuildSyncDispatchData",
+      "description": "GUILD_SYNC — guild sync state (passive/lazy)",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 414,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayGuildUpdateDispatchData",
+      "description": "GUILD_UPDATE — full guild object",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 140,
+        "line": 157,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10535,7 +10886,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 76,
+        "line": 77,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10589,25 +10940,36 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 15,
+        "line": 16,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayInteractionCreateDispatchData",
+      "description": "INTERACTION_CREATE — slash command or component interaction",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 463,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayInviteCreateDispatchData",
-      "description": "Invite payload for INVITE_CREATE (has full invite data).",
+      "description": "INVITE_CREATE — full invite: code, guild, channel, inviter?, expires_at?, ...",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 177,
+        "line": 239,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayInviteDeleteDispatchData",
-      "description": "Invite payload for INVITE_DELETE (code + channel/guild only).",
+      "description": "INVITE_DELETE — code, channel_id, guild_id?",
       "properties": [
         {
           "name": "channel_id",
@@ -10630,23 +10992,49 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 180,
+        "line": 242,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayMessageAckDispatchData",
+      "description": "MESSAGE_ACK — read receipt; message_id, channel_id",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "message_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 149,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayMessageCreateDispatchData",
+      "description": "MESSAGE_CREATE — full message with author, content, embeds, attachments, member? (guild).",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 89,
+        "line": 92,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayMessageDeleteBulkDispatchData",
+      "description": "MESSAGE_DELETE_BULK — ids[], channel_id, guild_id?",
       "properties": [
         {
           "name": "channel_id",
@@ -10669,13 +11057,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 97,
+        "line": 103,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayMessageDeleteDispatchData",
+      "description": "MESSAGE_DELETE — id, channel_id, guild_id?",
       "properties": [
         {
           "name": "channel_id",
@@ -10698,13 +11087,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 91,
+        "line": 96,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayMessageReactionAddDispatchData",
+      "description": "MESSAGE_REACTION_ADD — message_id, channel_id, user_id, guild_id?, emoji",
       "properties": [
         {
           "name": "channel_id",
@@ -10739,13 +11129,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 110,
+        "line": 117,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayMessageReactionRemoveAllDispatchData",
+      "description": "MESSAGE_REACTION_REMOVE_ALL — message_id, channel_id, guild_id?",
       "properties": [
         {
           "name": "channel_id",
@@ -10768,13 +11159,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 133,
+        "line": 143,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayMessageReactionRemoveDispatchData",
+      "description": "MESSAGE_REACTION_REMOVE — message_id, channel_id, user_id, guild_id?, emoji",
       "properties": [
         {
           "name": "channel_id",
@@ -10802,41 +11194,6 @@
         },
         {
           "name": "user_id",
-          "type": "string",
-          "readonly": false,
-          "optional": false
-        }
-      ],
-      "source": {
-        "file": "payloads.ts",
-        "line": 118,
-        "path": "packages/types/src/gateway/payloads.ts"
-      },
-      "package": "@fluxerjs/types"
-    },
-    {
-      "name": "GatewayMessageReactionRemoveEmojiDispatchData",
-      "properties": [
-        {
-          "name": "channel_id",
-          "type": "string",
-          "readonly": false,
-          "optional": false
-        },
-        {
-          "name": "emoji",
-          "type": "GatewayReactionEmoji",
-          "readonly": false,
-          "optional": false
-        },
-        {
-          "name": "guild_id",
-          "type": "string",
-          "readonly": false,
-          "optional": true
-        },
-        {
-          "name": "message_id",
           "type": "string",
           "readonly": false,
           "optional": false
@@ -10850,11 +11207,59 @@
       "package": "@fluxerjs/types"
     },
     {
+      "name": "GatewayMessageReactionRemoveEmojiDispatchData",
+      "description": "MESSAGE_REACTION_REMOVE_EMOJI — message_id, channel_id, guild_id?, emoji",
+      "properties": [
+        {
+          "name": "channel_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "emoji",
+          "type": "GatewayReactionEmoji",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "guild_id",
+          "type": "string",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "message_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 135,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
       "name": "GatewayMessageUpdateDispatchData",
+      "description": "MESSAGE_UPDATE — partial message (edited fields).",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 90,
+        "line": 94,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayPassiveUpdatesDispatchData",
+      "description": "PASSIVE_UPDATES — lazy-loaded entity updates",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 411,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10896,7 +11301,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 42,
+        "line": 43,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10910,6 +11315,13 @@
           "type": "{ name: string; type: number; url?: string | null; }[]",
           "readonly": false,
           "optional": true
+        },
+        {
+          "name": "custom_status",
+          "type": "GatewayCustomStatus | null",
+          "readonly": false,
+          "optional": true,
+          "description": "Custom status (Fluxer)."
         },
         {
           "name": "guild_id",
@@ -10932,7 +11344,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 279,
+        "line": 356,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10962,13 +11374,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 104,
+        "line": 110,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayReadyDispatchData",
+      "description": "READY — v, user, guilds, session_id, shard?, application",
       "properties": [
         {
           "name": "application",
@@ -11009,7 +11422,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 80,
+        "line": 82,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11044,7 +11457,84 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 292,
+        "line": 465,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayRecentMentionDeleteDispatchData",
+      "description": "RECENT_MENTION_DELETE — recent mention cleared",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 397,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayRelationshipAddDispatchData",
+      "description": "RELATIONSHIP_ADD — relationship (friend, block) added",
+      "properties": [
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "type",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 417,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayRelationshipRemoveDispatchData",
+      "description": "RELATIONSHIP_REMOVE — relationship removed",
+      "properties": [
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 429,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayRelationshipUpdateDispatchData",
+      "description": "RELATIONSHIP_UPDATE — relationship updated",
+      "properties": [
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "type",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 423,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11073,7 +11563,47 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 29,
+        "line": 30,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayResumedDispatchData",
+      "description": "RESUMED — connection resumed; typically no payload.",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 374,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewaySavedMessageCreateDispatchData",
+      "description": "SAVED_MESSAGE_CREATE — message saved (bookmarked)",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 400,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewaySavedMessageDeleteDispatchData",
+      "description": "SAVED_MESSAGE_DELETE — saved message unsaved",
+      "properties": [
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 403,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11083,13 +11613,32 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 64,
+        "line": 65,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewaySessionsReplaceDispatchData",
+      "description": "SESSIONS_REPLACE — user's active sessions list replaced",
+      "properties": [
+        {
+          "name": "sessions",
+          "type": "Record<string, unknown>[]",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 377,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayTypingStartDispatchData",
+      "description": "TYPING_START — channel_id, user_id, timestamp, guild_id?, member?",
       "properties": [
         {
           "name": "channel_id",
@@ -11124,24 +11673,82 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 186,
+        "line": 249,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayUserGuildSettingsUpdateDispatchData",
+      "description": "USER_GUILD_SETTINGS_UPDATE — per-guild settings changed",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 385,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayUserNoteUpdateDispatchData",
+      "description": "USER_NOTE_UPDATE — note on another user changed",
+      "properties": [
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "note",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "payloads.ts",
+        "line": 391,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayUserPinnedDmsUpdateDispatchData",
+      "description": "USER_PINNED_DMS_UPDATE — pinned DM order changed",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 388,
+        "path": "packages/types/src/gateway/payloads.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "GatewayUserSettingsUpdateDispatchData",
+      "description": "USER_SETTINGS_UPDATE — user settings (theme, locale, etc.) changed",
+      "properties": [],
+      "source": {
+        "file": "payloads.ts",
+        "line": 382,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayUserUpdateDispatchData",
+      "description": "USER_UPDATE — full current user (APIUser)",
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 193,
+        "line": 257,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayVoiceServerUpdateDispatchData",
-      "description": "Incoming voice server update (gateway -> client).",
+      "description": "VOICE_SERVER_UPDATE — token, guild_id, endpoint, connection_id?",
       "properties": [
         {
           "name": "connection_id",
@@ -11171,7 +11778,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 228,
+        "line": 300,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11227,14 +11834,14 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 51,
+        "line": 52,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayVoiceStateUpdateDispatchData",
-      "description": "Incoming voice state update (gateway -> client).",
+      "description": "VOICE_STATE_UPDATE — guild_id?, channel_id, user_id, member?, session_id, deaf?, mute?, ...",
       "properties": [
         {
           "name": "channel_id",
@@ -11319,7 +11926,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 209,
+        "line": 281,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11343,7 +11950,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 287,
+        "line": 366,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
