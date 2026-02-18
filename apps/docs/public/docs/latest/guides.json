@@ -901,6 +901,12 @@
         "language": "javascript"
       },
       {
+        "title": "Editing the bot's guild profile (nickname)",
+        "description": "Use guild.members.me.edit({ nick }) to change the bot's nickname in that guild. Pass nick: null to clear and show the username. Requires Change Nickname permission (or bot has Manage Nicknames). See examples/ping-bot.js for a !setnick command.",
+        "code": "const guild = message.guild ?? await client.guilds.fetch(message.guildId);\nconst me = guild?.members.me ?? (guild ? await guild.members.fetchMe() : null);\nif (me) {\n  await me.edit({ nick: 'My Custom Nick' });\n  await message.reply('Nickname updated!');\n}\n// Clear nickname (show username)\nawait me.edit({ nick: null });",
+        "language": "javascript"
+      },
+      {
         "title": "Owner override",
         "description": "The guild owner automatically receives all permissions regardless of roles. No need to give the owner a role with Administrator.",
         "code": "// When the message author is the server owner:\nconst perms = member.permissions;\nperms.has(PermissionFlags.BanMembers);  // true\nperms.has(PermissionFlags.ManageRoles); // true\nperms.has(PermissionFlags.Administrator); // true\n// ... all permission flags return true for the owner",

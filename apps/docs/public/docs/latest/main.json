@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771383262835
+    "date": 1771384701819
   },
   "package": "@fluxerjs/core",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -340,7 +340,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 269,
+        "line": 346,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -692,7 +692,7 @@
         },
         {
           "name": "Routes",
-          "type": "{ readonly channel: (id: Snowflake) => `/channels/${string}`; readonly channelMessages: (id: Snowflake) => `/channels/${string}/messages`; ... 42 more ...; reado...",
+          "type": "{ readonly channel: (id: Snowflake) => `/channels/${string}`; readonly channelMessages: (id: Snowflake) => `/channels/${string}/messages`; ... 55 more ...; reado...",
           "readonly": true,
           "optional": false
         },
@@ -726,7 +726,18 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 369
+            "line": 384
+          }
+        },
+        {
+          "name": "fetchInstance",
+          "params": [],
+          "returns": "Promise<APIInstance>",
+          "description": "Fetch instance info (API URL, gateway URL, features). GET /instance.\nDoes not require authentication.",
+          "async": true,
+          "source": {
+            "file": "Client.ts",
+            "line": 222
           }
         },
         {
@@ -754,7 +765,7 @@
           "deprecated": "Use channel.messages.fetch(messageId). For IDs-only: (await client.channels.fetch(channelId))?.messages?.fetch(messageId)",
           "source": {
             "file": "Client.ts",
-            "line": 222
+            "line": 237
           }
         },
         {
@@ -771,7 +782,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 248
+            "line": 263
           }
         },
         {
@@ -787,7 +798,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 274
+            "line": 289
           }
         },
         {
@@ -798,7 +809,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 383
+            "line": 398
           }
         },
         {
@@ -816,7 +827,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 289
+            "line": 304
           }
         },
         {
@@ -840,7 +851,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 176
+            "line": 183
           }
         },
         {
@@ -862,7 +873,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 237
+            "line": 252
           }
         },
         {
@@ -886,13 +897,13 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 270
+            "line": 285
           }
         }
       ],
       "source": {
         "file": "Client.ts",
-        "line": 132,
+        "line": 139,
         "path": "packages/fluxer-core/src/client/Client.ts"
       },
       "package": "@fluxerjs/core"
@@ -1384,6 +1395,23 @@
       ],
       "methods": [
         {
+          "name": "addRecipient",
+          "params": [
+            {
+              "name": "userId",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Add a recipient to this Group DM. Requires Group DM (type GroupDM).\nPUT /channels/{id}/recipients/{userId}.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 450
+          }
+        },
+        {
           "name": "createMessageCollector",
           "params": [
             {
@@ -1398,7 +1426,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 334
+            "line": 411
           }
         },
         {
@@ -1417,7 +1445,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 361
+            "line": 438
           }
         },
         {
@@ -1428,7 +1456,30 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 342
+            "line": 419
+          }
+        },
+        {
+          "name": "removeRecipient",
+          "params": [
+            {
+              "name": "userId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "options",
+              "type": "{ silent?: boolean; }",
+              "optional": true,
+              "description": "silent: if true, does not send a system message (default false)"
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Remove a recipient from this Group DM. Requires Group DM (type GroupDM).\nDELETE /channels/{id}/recipients/{userId}.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 461
           }
         },
         {
@@ -1446,13 +1497,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 315
+            "line": 392
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 292,
+        "line": 369,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -2019,7 +2070,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 130
+            "line": 131
           }
         },
         {
@@ -2043,7 +2094,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 256
+            "line": 257
           }
         },
         {
@@ -2060,7 +2111,7 @@
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 111
+            "line": 112
           }
         },
         {
@@ -2078,7 +2129,25 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 370
+            "line": 371
+          }
+        },
+        {
+          "name": "createEmojisBulk",
+          "params": [
+            {
+              "name": "emojis",
+              "type": "{ name: string; image: string; }[]",
+              "optional": false,
+              "description": "Array of { name, image } (base64), 1-50 emojis"
+            }
+          ],
+          "returns": "Promise<GuildEmoji[]>",
+          "description": "Bulk create emojis. POST /guilds/{id}/emojis/bulk.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 593
           }
         },
         {
@@ -2099,7 +2168,53 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 152
+            "line": 153
+          }
+        },
+        {
+          "name": "createStickersBulk",
+          "params": [
+            {
+              "name": "stickers",
+              "type": "{ name: string; image: string; description?: string; tags?: string[]; }[]",
+              "optional": false,
+              "description": "Array of { name, image, description?, tags? }, 1-50 stickers"
+            }
+          ],
+          "returns": "Promise<GuildSticker[]>",
+          "description": "Bulk create stickers. POST /guilds/{id}/stickers/bulk.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 612
+          }
+        },
+        {
+          "name": "delete",
+          "params": [],
+          "returns": "Promise<void>",
+          "description": "Delete this guild. POST /guilds/{id}/delete.\nMust be the guild owner.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 459
+          }
+        },
+        {
+          "name": "edit",
+          "params": [
+            {
+              "name": "options",
+              "type": "{ name?: string; icon?: string | null; system_channel_id?: string | null; system_channel_flags?: number; afk_channel_id?: string | null; afk_timeout?: number; default_message_notifications?: DefaultMessageNotifications; ... 7 more ...; features?: GuildFeature[]; }",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<this>",
+          "description": "Edit this guild. PATCH /guilds/{id}.\nRequires guild owner or Administrator.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 418
           }
         },
         {
@@ -2117,7 +2232,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 339
+            "line": 340
           }
         },
         {
@@ -2128,7 +2243,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 276
+            "line": 277
           }
         },
         {
@@ -2139,7 +2254,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 397
+            "line": 398
           }
         },
         {
@@ -2157,7 +2272,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 310
+            "line": 311
           }
         },
         {
@@ -2175,7 +2290,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 202
+            "line": 203
           }
         },
         {
@@ -2186,7 +2301,18 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 182
+            "line": 183
+          }
+        },
+        {
+          "name": "fetchVanityURL",
+          "params": [],
+          "returns": "Promise<APIVanityURL>",
+          "description": "Fetch vanity URL for this guild. GET /guilds/{id}/vanity-url.\nRequires Manage Guild permission.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 468
           }
         },
         {
@@ -2197,7 +2323,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 358
+            "line": 359
           }
         },
         {
@@ -2214,7 +2340,7 @@
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 104
+            "line": 105
           }
         },
         {
@@ -2232,7 +2358,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 299
+            "line": 300
           }
         },
         {
@@ -2256,7 +2382,18 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 140
+            "line": 141
+          }
+        },
+        {
+          "name": "resetRoleHoistPositions",
+          "params": [],
+          "returns": "Promise<APIRole[]>",
+          "description": "Reset role hoist positions. DELETE /guilds/{id}/roles/hoist-positions.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 557
           }
         },
         {
@@ -2274,7 +2411,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 231
+            "line": 232
           }
         },
         {
@@ -2292,7 +2429,93 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 418
+            "line": 574
+          }
+        },
+        {
+          "name": "setDetachedBanner",
+          "params": [
+            {
+              "name": "enabled",
+              "type": "boolean",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<this>",
+          "description": "Set detached banner feature. PATCH /guilds/{id}/detached-banner.",
+          "async": false,
+          "source": {
+            "file": "Guild.ts",
+            "line": 498
+          }
+        },
+        {
+          "name": "setDisallowUnclaimedAccounts",
+          "params": [
+            {
+              "name": "enabled",
+              "type": "boolean",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<this>",
+          "description": "Set disallow unclaimed accounts. PATCH /guilds/{id}/disallow-unclaimed-accounts.",
+          "async": false,
+          "source": {
+            "file": "Guild.ts",
+            "line": 510
+          }
+        },
+        {
+          "name": "setRoleHoistPositions",
+          "params": [
+            {
+              "name": "updates",
+              "type": "{ id: string; hoist_position?: number; }[]",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<APIRole[]>",
+          "description": "Update role hoist positions. PATCH /guilds/{id}/roles/hoist-positions.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 540
+          }
+        },
+        {
+          "name": "setRolePositions",
+          "params": [
+            {
+              "name": "updates",
+              "type": "{ id: string; position?: number; }[]",
+              "optional": false,
+              "description": "Array of { id, position? }"
+            }
+          ],
+          "returns": "Promise<APIRole[]>",
+          "description": "Update role positions. PATCH /guilds/{id}/roles.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 523
+          }
+        },
+        {
+          "name": "setTextChannelFlexibleNames",
+          "params": [
+            {
+              "name": "enabled",
+              "type": "boolean",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<this>",
+          "description": "Set text channel flexible names feature. PATCH /guilds/{id}/text-channel-flexible-names.",
+          "async": false,
+          "source": {
+            "file": "Guild.ts",
+            "line": 486
           }
         },
         {
@@ -2309,7 +2532,29 @@
           "async": false,
           "source": {
             "file": "Guild.ts",
-            "line": 118
+            "line": 119
+          }
+        },
+        {
+          "name": "transferOwnership",
+          "params": [
+            {
+              "name": "newOwnerId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "optional": true
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Transfer guild ownership to another user. POST /guilds/{id}/transfer-ownership.\nMust be the guild owner.",
+          "async": true,
+          "source": {
+            "file": "Guild.ts",
+            "line": 476
           }
         },
         {
@@ -2327,13 +2572,13 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 290
+            "line": 291
           }
         }
       ],
       "source": {
         "file": "Guild.ts",
-        "line": 34,
+        "line": 35,
         "path": "packages/fluxer-core/src/structures/Guild.ts"
       },
       "package": "@fluxerjs/core"
@@ -2503,6 +2748,82 @@
           }
         },
         {
+          "name": "delete",
+          "params": [
+            {
+              "name": "options",
+              "type": "{ silent?: boolean; }",
+              "optional": true,
+              "description": "silent: if true, does not send a system message (default false)"
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Delete this channel. Requires Manage Channel permission.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 259
+          }
+        },
+        {
+          "name": "deletePermission",
+          "params": [
+            {
+              "name": "overwriteId",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Remove a permission overwrite. DELETE /channels/{id}/permissions/{overwriteId}.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 217
+          }
+        },
+        {
+          "name": "edit",
+          "params": [
+            {
+              "name": "options",
+              "type": "{ name?: string | null; topic?: string | null; parent_id?: string | null; bitrate?: number | null; user_limit?: number | null; nsfw?: boolean; rate_limit_per_user?: number; rtc_region?: string | null; permission_overwrites?: Array<{ id: string; type: number; allow?: string; deny?: string; }>; }",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<this>",
+          "description": "Edit this channel. PATCH /channels/{id}.\nRequires Manage Channel permission.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 227
+          }
+        },
+        {
+          "name": "editPermission",
+          "params": [
+            {
+              "name": "overwriteId",
+              "type": "string",
+              "optional": false,
+              "description": "Role or member ID"
+            },
+            {
+              "name": "options",
+              "type": "{ type: 0 | 1; allow?: string; deny?: string; }",
+              "optional": false,
+              "description": "type (0=role, 1=member), allow, deny (permission bitfields)"
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Set or update a permission overwrite. PUT /channels/{id}/permissions/{overwriteId}.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 195
+          }
+        },
+        {
           "name": "fetchInvites",
           "params": [],
           "returns": "Promise<Invite[]>",
@@ -2655,6 +2976,24 @@
       "properties": [],
       "methods": [
         {
+          "name": "create",
+          "params": [
+            {
+              "name": "options",
+              "type": "{ name: string; icon?: string | null; empty_features?: boolean; }",
+              "optional": false,
+              "description": "name (required), icon (base64), empty_features"
+            }
+          ],
+          "returns": "Promise<Guild>",
+          "description": "Create a guild. POST /guilds.",
+          "async": true,
+          "source": {
+            "file": "GuildManager.ts",
+            "line": 20
+          }
+        },
+        {
           "name": "fetch",
           "params": [
             {
@@ -2672,7 +3011,7 @@
           "async": true,
           "source": {
             "file": "GuildManager.ts",
-            "line": 23
+            "line": 43
           }
         }
       ],
@@ -2881,6 +3220,23 @@
           }
         },
         {
+          "name": "edit",
+          "params": [
+            {
+              "name": "options",
+              "type": "{ nick?: string | null; roles?: string[]; avatar?: string | null; banner?: string | null; bio?: string | null; pronouns?: string | null; accent_color?: number | null; profile_flags?: number | null; ... 5 more ...; connection_id?: string | null; }",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<this>",
+          "description": "Edit this guild member. PATCH /guilds/{id}/members/{userId} or /members/@me for the bot.\nFor @me: nick, avatar, banner, bio, pronouns, accent_color, profile_flags, mute, deaf,\ncommunication_disabled_until, timeout_reason, channel_id, connection_id.\nFor other members: same plus roles (array of role IDs).",
+          "async": true,
+          "source": {
+            "file": "GuildMember.ts",
+            "line": 103
+          }
+        },
+        {
           "name": "permissionsIn",
           "params": [
             {
@@ -2898,7 +3254,7 @@
           "async": false,
           "source": {
             "file": "GuildMember.ts",
-            "line": 129
+            "line": 169
           }
         },
         {
@@ -2954,6 +3310,24 @@
       ],
       "methods": [
         {
+          "name": "fetch",
+          "params": [
+            {
+              "name": "options",
+              "type": "{ limit?: number; after?: string; }",
+              "optional": true,
+              "description": "limit (1-1000), after (user ID for pagination)"
+            }
+          ],
+          "returns": "Promise<GuildMember[]>",
+          "description": "Fetch guild members with pagination. GET /guilds/{id}/members.",
+          "async": true,
+          "source": {
+            "file": "GuildMemberManager.ts",
+            "line": 52
+          }
+        },
+        {
           "name": "fetchMe",
           "params": [],
           "returns": "Promise<GuildMember>",
@@ -2964,13 +3338,13 @@
           "async": true,
           "source": {
             "file": "GuildMemberManager.ts",
-            "line": 38
+            "line": 39
           }
         }
       ],
       "source": {
         "file": "GuildMemberManager.ts",
-        "line": 10,
+        "line": 11,
         "path": "packages/fluxer-core/src/client/GuildMemberManager.ts"
       },
       "package": "@fluxerjs/core"
@@ -3297,7 +3671,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 283,
+        "line": 360,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -3891,6 +4265,23 @@
           }
         },
         {
+          "name": "deleteAttachment",
+          "params": [
+            {
+              "name": "attachmentId",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Delete a specific attachment from this message.\nDELETE /channels/{id}/messages/{id}/attachments/{attachmentId}.",
+          "async": true,
+          "source": {
+            "file": "Message.ts",
+            "line": 215
+          }
+        },
+        {
           "name": "edit",
           "params": [
             {
@@ -3943,7 +4334,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 287
+            "line": 299
           }
         },
         {
@@ -3960,7 +4351,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 227
+            "line": 239
           }
         },
         {
@@ -3971,7 +4362,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 212
+            "line": 224
           }
         },
         {
@@ -3989,7 +4380,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 242
+            "line": 254
           }
         },
         {
@@ -4000,7 +4391,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 266
+            "line": 278
           }
         },
         {
@@ -4024,7 +4415,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 253
+            "line": 265
           }
         },
         {
@@ -4042,7 +4433,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 274
+            "line": 286
           }
         },
         {
@@ -4076,7 +4467,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 232
+            "line": 244
           }
         },
         {
@@ -4135,7 +4526,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 218
+            "line": 230
           }
         }
       ],
@@ -5074,7 +5465,7 @@
         },
         {
           "name": "Routes",
-          "type": "{ readonly channel: (id: Snowflake) => `/channels/${string}`; readonly channelMessages: (id: Snowflake) => `/channels/${string}/messages`; ... 42 more ...; reado...",
+          "type": "{ readonly channel: (id: Snowflake) => `/channels/${string}`; readonly channelMessages: (id: Snowflake) => `/channels/${string}/messages`; ... 55 more ...; reado...",
           "readonly": true,
           "optional": false,
           "description": "Route helpers (from @fluxerjs/types) for building paths."
@@ -5563,7 +5954,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 233
+            "line": 310
           }
         },
         {
@@ -5582,7 +5973,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 260
+            "line": 337
           }
         },
         {
@@ -5593,7 +5984,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 241
+            "line": 318
           }
         },
         {
@@ -5611,13 +6002,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 209
+            "line": 286
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 191,
+        "line": 268,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -5943,7 +6334,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 270,
+        "line": 347,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -8141,7 +8532,7 @@
       ],
       "source": {
         "file": "guild.ts",
-        "line": 103,
+        "line": 114,
         "path": "packages/types/src/api/guild.ts"
       },
       "package": "@fluxerjs/types"
@@ -8191,6 +8582,24 @@
       "source": {
         "file": "guild.ts",
         "line": 88,
+        "path": "packages/types/src/api/guild.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "APIGuildFeatureToggle",
+      "description": "Request body for guild feature toggles (text-channel-flexible-names, etc.)",
+      "properties": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "guild.ts",
+        "line": 109,
         "path": "packages/types/src/api/guild.ts"
       },
       "package": "@fluxerjs/types"
@@ -8324,6 +8733,48 @@
         "file": "invite.ts",
         "line": 5,
         "path": "packages/types/src/api/invite.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "APIInstance",
+      "description": "Response from GET /instance (unauthenticated).\nInstance info and API/gateway endpoints.",
+      "properties": [
+        {
+          "name": "api_code_version",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "captcha",
+          "type": "Record<string, unknown>",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "endpoints",
+          "type": "{ api: string; gateway: string; }",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "features",
+          "type": "{ voice_enabled?: boolean; }",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "push",
+          "type": "Record<string, unknown>",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "instance.ts",
+        "line": 5,
+        "path": "packages/types/src/api/instance.ts"
       },
       "package": "@fluxerjs/types"
     },
@@ -9232,6 +9683,30 @@
       "package": "@fluxerjs/types"
     },
     {
+      "name": "APIVanityURL",
+      "description": "Response from GET /guilds/{id}/vanity-url",
+      "properties": [
+        {
+          "name": "code",
+          "type": "string | null",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "uses",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "guild.ts",
+        "line": 103,
+        "path": "packages/types/src/api/guild.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
       "name": "APIWebhook",
       "description": "Webhook from GET /channels/{id}/webhooks (includes token) or GET /webhooks/{id} (no token)",
       "properties": [
@@ -9452,7 +9927,7 @@
       "properties": [],
       "source": {
         "file": "Client.ts",
-        "line": 115,
+        "line": 122,
         "path": "packages/fluxer-core/src/client/Client.ts"
       },
       "package": "@fluxerjs/core"
@@ -9722,7 +10197,7 @@
       ],
       "source": {
         "file": "Client.ts",
-        "line": 42,
+        "line": 49,
         "path": "packages/fluxer-core/src/client/Client.ts"
       },
       "package": "@fluxerjs/core"
