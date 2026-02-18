@@ -291,6 +291,33 @@
     ]
   },
   {
+    "id": "attachments-by-url",
+    "slug": "attachments-by-url",
+    "title": "File Attachments by URL",
+    "description": "Attach files by passing a URL instead of buffer data. The SDK fetches the URL and uploads it as a normal attachment.",
+    "category": "media",
+    "sections": [
+      {
+        "title": "Using a URL",
+        "description": "Pass { name, url } in the files array. The SDK fetches the URL (30s timeout), validates it with URL.canParse(), and uploads the result. Works with channel.send(), message.reply(), message.send(), webhook.send(), and client.channels.send().",
+        "code": "import { Client, Events } from '@fluxerjs/core';\n\nconst client = new Client({ intents: 0 });\n\nclient.on(Events.MessageCreate, async (message) => {\n  if (message.content === '!attachurl') {\n    await message.reply({\n      content: 'Image from URL:',\n      files: [\n        {\n          name: 'image.png',\n          url: 'https://example.com/image.png',\n        },\n      ],\n    });\n  }\n});\n\nawait client.login(process.env.FLUXER_BOT_TOKEN);",
+        "language": "javascript"
+      },
+      {
+        "title": "Mixing buffers and URLs",
+        "description": "You can combine file data and URLs in the same message. Order is preserved; attachments metadata id matches the file index.",
+        "code": "await message.reply({\n  content: 'Two files:',\n  files: [\n    { name: 'local.txt', data: Buffer.from('Hello') },\n    { name: 'remote.png', url: 'https://example.com/logo.png' },\n  ],\n});",
+        "language": "javascript"
+      },
+      {
+        "title": "Optional filename override",
+        "description": "Use filename to control the displayed attachment name independently from the local name used during upload.",
+        "code": "files: [\n  {\n    name: 'fetched-image.png',\n    url: 'https://example.com/image.jpg',\n    filename: 'custom-display.png',\n  },\n]",
+        "language": "javascript"
+      }
+    ]
+  },
+  {
     "id": "profile-urls",
     "slug": "profile-urls",
     "title": "Profile URLs",
@@ -524,10 +551,10 @@
     ]
   },
   {
-    "id": "permissions-moderation",
-    "slug": "permissions-moderation",
-    "title": "Permissions & Moderation",
-    "description": "Check member permissions (including guild owner override), use PermissionFlags, and implement ban/kick/unban commands.",
+    "id": "permissions",
+    "slug": "permissions",
+    "title": "Permissions",
+    "description": "Check member permissions (guild-level and channel-specific), bot permissions via guild.members.me, owner override, and PermissionFlags.",
     "category": "other",
     "sections": [
       {
@@ -537,7 +564,7 @@
       {
         "title": "Guild-level permissions",
         "description": "member.permissions returns an object with has(permission). Use it for server-wide actions like ban, kick, manage roles.",
-        "code": "import { Client, Events, PermissionFlags } from '@fluxerjs/core';\n\nconst client = new Client({ intents: 0 });\n\nasync function getModeratorPerms(message) {\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return null;\n  const member = guild.members.get(message.author.id) ?? await guild.fetchMember(message.author.id);\n  return member?.permissions ?? null;\n}\n\nclient.on(Events.MessageCreate, async (message) => {\n  const perms = await getModeratorPerms(message);\n  if (!perms) return;\n\n  // Server owner always has all permissions\n  if (perms.has(PermissionFlags.BanMembers)) {\n    await message.reply('You can ban members.');\n  }\n  if (perms.has(PermissionFlags.Administrator)) {\n    await message.reply('You have Administrator.');\n  }\n});\n\nawait client.login(process.env.FLUXER_BOT_TOKEN);",
+        "code": "import { Client, Events, PermissionFlags } from '@fluxerjs/core';\n\nconst client = new Client({ intents: 0 });\n\nasync function getMemberPerms(message) {\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return null;\n  const member = guild.members.get(message.author.id) ?? await guild.fetchMember(message.author.id);\n  return member?.permissions ?? null;\n}\n\nclient.on(Events.MessageCreate, async (message) => {\n  const perms = await getMemberPerms(message);\n  if (!perms) return;\n\n  if (perms.has(PermissionFlags.BanMembers)) {\n    await message.reply('You can ban members.');\n  }\n  if (perms.has(PermissionFlags.Administrator)) {\n    await message.reply('You have Administrator.');\n  }\n});\n\nawait client.login(process.env.FLUXER_BOT_TOKEN);",
         "language": "javascript"
       },
       {
@@ -560,8 +587,8 @@
       },
       {
         "title": "Managing roles",
-        "description": "Create, fetch, edit, and delete roles with guild.createRole(), guild.fetchRoles(), guild.fetchRole(roleId), role.edit(), and role.delete(). Use resolvePermissionsToBitfield() for permission bitfields when creating or editing. See the Roles guide for full examples.",
-        "code": "// Create a role with specific permissions\nconst role = await guild.createRole({\n  name: 'Mod',\n  permissions: ['KickMembers', 'BanMembers', 'ManageMessages'],\n});\n\n// Add/remove roles from members (Guild.addRoleToMember / removeRoleFromMember)\nawait guild.addRoleToMember(userId, roleId);\nawait guild.removeRoleFromMember(userId, roleId);",
+        "description": "Create, fetch, edit, and delete roles with guild.createRole(), guild.fetchRoles(), guild.fetchRole(roleId), role.edit(), and role.delete(). Use resolvePermissionsToBitfield() for permission bitfields. See the Roles guide for full examples.",
+        "code": "// Create a role with specific permissions\nconst role = await guild.createRole({\n  name: 'Mod',\n  permissions: ['KickMembers', 'BanMembers', 'ManageMessages'],\n});\n\n// Add/remove roles from members\nawait guild.addRoleToMember(userId, roleId);\nawait guild.removeRoleFromMember(userId, roleId);",
         "language": "javascript"
       },
       {
@@ -569,11 +596,42 @@
         "description": "Common flags: BanMembers, KickMembers, Administrator, ManageRoles, ManageChannels, ManageGuild, ViewAuditLog, ManageMessages, SendMessages, EmbedLinks, AttachFiles, ReadMessageHistory, MentionEveryone, Connect, Speak, MuteMembers, ModerateMembers, CreateExpressions, PinMessages, BypassSlowmode.",
         "code": "import { PermissionFlags } from '@fluxerjs/core';\n\n// Check multiple\nconst canModerate = perms.has(PermissionFlags.BanMembers) || perms.has(PermissionFlags.Administrator);\n\n// List all permissions the user has\nconst names = Object.keys(PermissionFlags).filter((name) =>\n  perms.has(PermissionFlags[name])\n);\nawait message.reply(`Your permissions: ${names.join(', ')}`);",
         "language": "javascript"
+      }
+    ]
+  },
+  {
+    "id": "moderation",
+    "slug": "moderation",
+    "title": "Moderation",
+    "description": "Implement ban, kick, and unban commands. Check permissions first (see Permissions guide).",
+    "category": "other",
+    "sections": [
+      {
+        "title": "Overview",
+        "description": "Use guild.ban(), guild.kick(), and guild.unban() for moderation. Always check member permissions before allowing moderation commands—see the Permissions guide."
       },
       {
-        "title": "Moderation example",
-        "description": "See examples/moderation-bot.js for a full bot with !ban, !kick, !unban, and !perms commands.",
-        "code": "import { Client, Events, PermissionFlags, EmbedBuilder, FluxerError, ErrorCodes } from '@fluxerjs/core';\n\nconst PREFIX = '!';\nconst client = new Client({ intents: 0 });\n\nasync function getModeratorPerms(message) {\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return null;\n  const member = guild.members.get(message.author.id);\n  const resolved = member ?? await guild.fetchMember(message.author.id);\n  return resolved?.permissions ?? null;\n}\n\nclient.on(Events.MessageCreate, async (message) => {\n  if (message.author.bot || !message.content?.startsWith(PREFIX)) return;\n  const [cmd, target, ...rest] = message.content.slice(PREFIX.length).trim().split(/\\s+/);\n  const perms = await getModeratorPerms(message);\n  if (!perms) {\n    await message.reply('Could not load your member data.');\n    return;\n  }\n\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return;\n\n  if (cmd === 'ban' && (perms.has(PermissionFlags.BanMembers) || perms.has(PermissionFlags.Administrator))) {\n    const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\n    if (userId) {\n      await guild.ban(userId, { reason: rest.join(' ') || undefined });\n      await message.reply(`Banned <@${userId}>.`);\n    }\n  }\n  if (cmd === 'kick' && (perms.has(PermissionFlags.KickMembers) || perms.has(PermissionFlags.Administrator))) {\n    const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\n    if (userId) {\n      await guild.kick(userId, { reason: rest.join(' ') || undefined });\n      await message.reply(`Kicked <@${userId}>.`);\n    }\n  }\n});\n\nawait client.login(process.env.FLUXER_BOT_TOKEN);",
+        "title": "Ban a member",
+        "description": "guild.ban(userId, options) bans a user. Pass reason for the audit log. Requires BanMembers permission.",
+        "code": "const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\nif (userId) {\n  await guild.ban(userId, { reason: rest.join(' ') || undefined });\n  await message.reply(`Banned <@${userId}>.`);\n}",
+        "language": "javascript"
+      },
+      {
+        "title": "Kick a member",
+        "description": "guild.kick(userId, options) kicks a user from the guild. Pass reason for the audit log. Requires KickMembers permission.",
+        "code": "const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\nif (userId) {\n  await guild.kick(userId, { reason: rest.join(' ') || undefined });\n  await message.reply(`Kicked <@${userId}>.`);\n}",
+        "language": "javascript"
+      },
+      {
+        "title": "Unban a user",
+        "description": "guild.unban(userId, reason?) removes a ban. Requires BanMembers permission.",
+        "code": "const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\nif (userId) {\n  await guild.unban(userId, rest.join(' ') || undefined);\n  await message.reply(`Unbanned <@${userId}>.`);\n}",
+        "language": "javascript"
+      },
+      {
+        "title": "Full moderation example",
+        "description": "See examples/moderation-bot.js for a complete bot with !ban, !kick, !unban, and !perms commands.",
+        "code": "import { Client, Events, PermissionFlags } from '@fluxerjs/core';\n\nconst PREFIX = '!';\nconst client = new Client({ intents: 0 });\n\nasync function getModeratorPerms(message) {\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return null;\n  const member = guild.members.get(message.author.id);\n  const resolved = member ?? await guild.fetchMember(message.author.id);\n  return resolved?.permissions ?? null;\n}\n\nclient.on(Events.MessageCreate, async (message) => {\n  if (message.author.bot || !message.content?.startsWith(PREFIX)) return;\n  const [cmd, target, ...rest] = message.content.slice(PREFIX.length).trim().split(/\\s+/);\n  const perms = await getModeratorPerms(message);\n  if (!perms) return;\n\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return;\n\n  if (cmd === 'ban' && (perms.has(PermissionFlags.BanMembers) || perms.has(PermissionFlags.Administrator))) {\n    const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\n    if (userId) {\n      await guild.ban(userId, { reason: rest.join(' ') || undefined });\n      await message.reply(`Banned <@${userId}>.`);\n    }\n  }\n  if (cmd === 'kick' && (perms.has(PermissionFlags.KickMembers) || perms.has(PermissionFlags.Administrator))) {\n    const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\n    if (userId) {\n      await guild.kick(userId, { reason: rest.join(' ') || undefined });\n      await message.reply(`Kicked <@${userId}>.`);\n    }\n  }\n});\n\nawait client.login(process.env.FLUXER_BOT_TOKEN);",
         "language": "javascript"
       }
     ]

@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771377278378
+    "date": 1771378154182
   },
   "package": "@fluxerjs/core",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -340,7 +340,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 268,
+        "line": 269,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -1398,7 +1398,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 332
+            "line": 334
           }
         },
         {
@@ -1417,7 +1417,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 359
+            "line": 361
           }
         },
         {
@@ -1428,7 +1428,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 340
+            "line": 342
           }
         },
         {
@@ -1446,13 +1446,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 314
+            "line": 315
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 291,
+        "line": 292,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -3297,7 +3297,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 282,
+        "line": 283,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -3876,7 +3876,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 183
+            "line": 185
           }
         },
         {
@@ -3887,7 +3887,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 201
+            "line": 203
           }
         },
         {
@@ -3905,7 +3905,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 162
+            "line": 164
           }
         },
         {
@@ -3919,7 +3919,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 196
+            "line": 198
           }
         },
         {
@@ -3943,7 +3943,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 281
+            "line": 283
           }
         },
         {
@@ -3960,7 +3960,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 221
+            "line": 223
           }
         },
         {
@@ -3971,7 +3971,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 206
+            "line": 208
           }
         },
         {
@@ -3989,7 +3989,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 236
+            "line": 238
           }
         },
         {
@@ -4000,7 +4000,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 260
+            "line": 262
           }
         },
         {
@@ -4024,7 +4024,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 247
+            "line": 249
           }
         },
         {
@@ -4042,7 +4042,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 268
+            "line": 270
           }
         },
         {
@@ -4060,7 +4060,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 142
+            "line": 143
           }
         },
         {
@@ -4076,7 +4076,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 226
+            "line": 228
           }
         },
         {
@@ -4124,7 +4124,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 134
+            "line": 135
           }
         },
         {
@@ -4135,7 +4135,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 212
+            "line": 214
           }
         }
       ],
@@ -5563,7 +5563,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 232
+            "line": 233
           }
         },
         {
@@ -5582,7 +5582,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 259
+            "line": 260
           }
         },
         {
@@ -5593,7 +5593,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 240
+            "line": 241
           }
         },
         {
@@ -5943,7 +5943,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 269,
+        "line": 270,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -6631,7 +6631,7 @@
           "async": false,
           "source": {
             "file": "Webhook.ts",
-            "line": 84
+            "line": 80
           }
         },
         {
@@ -6642,7 +6642,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 89
+            "line": 85
           }
         },
         {
@@ -6660,7 +6660,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 98
+            "line": 94
           }
         },
         {
@@ -6684,7 +6684,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 178
+            "line": 175
           }
         },
         {
@@ -6720,7 +6720,7 @@
           "async": false,
           "source": {
             "file": "Webhook.ts",
-            "line": 190
+            "line": 187
           }
         },
         {
@@ -6747,13 +6747,13 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 139
+            "line": 135
           }
         }
       ],
       "source": {
         "file": "Webhook.ts",
-        "line": 55,
+        "line": 51,
         "path": "packages/fluxer-core/src/structures/Webhook.ts"
       },
       "package": "@fluxerjs/core"
@@ -11407,7 +11407,7 @@
       ],
       "source": {
         "file": "messageUtils.ts",
-        "line": 12,
+        "line": 56,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -11505,30 +11505,11 @@
     },
     {
       "name": "MessageFileData",
-      "description": "File data for message attachment uploads (Buffer supported in Node.js).",
-      "properties": [
-        {
-          "name": "data",
-          "type": "any",
-          "readonly": false,
-          "optional": false
-        },
-        {
-          "name": "filename",
-          "type": "string",
-          "readonly": false,
-          "optional": true
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "readonly": false,
-          "optional": false
-        }
-      ],
+      "description": "File data for message attachment uploads. Use `data` for buffers or `url` to fetch from a URL.",
+      "properties": [],
       "source": {
         "file": "messageUtils.ts",
-        "line": 5,
+        "line": 12,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -11607,7 +11588,7 @@
       "properties": [],
       "source": {
         "file": "messageUtils.ts",
-        "line": 22,
+        "line": 66,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -11862,6 +11843,36 @@
       "package": "@fluxerjs/rest"
     },
     {
+      "name": "ResolvedMessageFile",
+      "description": "Resolved file data (after URL fetch). Used internally by REST layer.",
+      "properties": [
+        {
+          "name": "data",
+          "type": "any",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "messageUtils.ts",
+        "line": 5,
+        "path": "packages/fluxer-core/src/util/messageUtils.ts"
+      },
+      "package": "@fluxerjs/core"
+    },
+    {
       "name": "RESTCreateRoleBody",
       "description": "Body for POST /guilds/{id}/roles (create role). All fields optional.",
       "properties": [
@@ -12101,7 +12112,7 @@
       ],
       "source": {
         "file": "messageUtils.ts",
-        "line": 34,
+        "line": 78,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -12330,34 +12341,15 @@
       ],
       "source": {
         "file": "Webhook.ts",
-        "line": 24,
+        "line": 20,
         "path": "packages/fluxer-core/src/structures/Webhook.ts"
       },
       "package": "@fluxerjs/core"
     },
     {
       "name": "WebhookFileData",
-      "description": "File data for webhook attachment uploads (Buffer supported in Node.js).",
-      "properties": [
-        {
-          "name": "data",
-          "type": "any",
-          "readonly": false,
-          "optional": false
-        },
-        {
-          "name": "filename",
-          "type": "string",
-          "readonly": false,
-          "optional": true
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "readonly": false,
-          "optional": false
-        }
-      ],
+      "description": "File data for webhook attachment uploads. Use `data` for buffers or `url` to fetch from a URL.",
+      "properties": [],
       "source": {
         "file": "Webhook.ts",
         "line": 17,
@@ -12399,7 +12391,7 @@
         },
         {
           "name": "files",
-          "type": "WebhookFileData[]",
+          "type": "MessageFileData[]",
           "readonly": false,
           "optional": true,
           "description": "File attachments. When present, uses multipart/form-data (same as channel.send)."
@@ -12421,7 +12413,7 @@
       ],
       "source": {
         "file": "Webhook.ts",
-        "line": 34,
+        "line": 30,
         "path": "packages/fluxer-core/src/structures/Webhook.ts"
       },
       "package": "@fluxerjs/core"
