@@ -344,7 +344,7 @@
       },
       {
         "title": "Reaction Roles Example",
-        "description": "See examples/reaction-roles-bot.js for a full bot that assigns roles when users react to a message. Uses (reaction, user), Guild.fetchMember(), and GuildMember.addRole()/removeRole().",
+        "description": "See examples/reaction-roles-bot.js for a full bot that assigns roles when users react to a message. Uses (reaction, user), Guild.fetchMember(), Guild.addRoleToMember()/removeRoleFromMember(), and guild.createRole() if you need to create roles programmatically. See the Roles guide for role CRUD.",
         "code": "// Simplified reaction-roles logic\nclient.on(Events.MessageReactionAdd, async (reaction, user) => {\n  if (!reaction.guildId || reaction.messageId !== rolesMessageId) return;\n  const roleId = ROLE_EMOJI_MAP[reaction.emoji.name];\n  if (!roleId) return;\n  const guild = client.guilds.get(reaction.guildId);\n  const member = await guild?.fetchMember(user.id);\n  if (member && !member.roles.includes(roleId)) await member.addRole(roleId);\n});",
         "language": "javascript"
       }
@@ -541,6 +541,12 @@
         "language": "javascript"
       },
       {
+        "title": "Bot's own permissions (guild.members.me)",
+        "description": "Use guild.members.me to get the bot's GuildMember. Returns null if not cached. Use guild.members.fetchMe() to load it. Discord.js parity.",
+        "code": "// Check if the bot can ban members in this guild\nconst guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\nconst me = guild?.members.me ?? (guild ? await guild.members.fetchMe() : null);\nif (me?.permissions.has(PermissionFlags.BanMembers)) {\n  await message.reply('I have Ban Members permission.');\n}",
+        "language": "javascript"
+      },
+      {
         "title": "Owner override",
         "description": "The guild owner automatically receives all permissions regardless of roles. No need to give the owner a role with Administrator.",
         "code": "// When the message author is the server owner:\nconst perms = member.permissions;\nperms.has(PermissionFlags.BanMembers);  // true\nperms.has(PermissionFlags.ManageRoles); // true\nperms.has(PermissionFlags.Administrator); // true\n// ... all permission flags return true for the owner",
@@ -553,6 +559,12 @@
         "language": "javascript"
       },
       {
+        "title": "Managing roles",
+        "description": "Create, fetch, edit, and delete roles with guild.createRole(), guild.fetchRoles(), guild.fetchRole(roleId), role.edit(), and role.delete(). Use resolvePermissionsToBitfield() for permission bitfields when creating or editing. See the Roles guide for full examples.",
+        "code": "// Create a role with specific permissions\nconst role = await guild.createRole({\n  name: 'Mod',\n  permissions: ['KickMembers', 'BanMembers', 'ManageMessages'],\n});\n\n// Add/remove roles from members (Guild.addRoleToMember / removeRoleFromMember)\nawait guild.addRoleToMember(userId, roleId);\nawait guild.removeRoleFromMember(userId, roleId);",
+        "language": "javascript"
+      },
+      {
         "title": "PermissionFlags reference",
         "description": "Common flags: BanMembers, KickMembers, Administrator, ManageRoles, ManageChannels, ManageGuild, ViewAuditLog, ManageMessages, SendMessages, EmbedLinks, AttachFiles, ReadMessageHistory, MentionEveryone, Connect, Speak, MuteMembers, ModerateMembers, CreateExpressions, PinMessages, BypassSlowmode.",
         "code": "import { PermissionFlags } from '@fluxerjs/core';\n\n// Check multiple\nconst canModerate = perms.has(PermissionFlags.BanMembers) || perms.has(PermissionFlags.Administrator);\n\n// List all permissions the user has\nconst names = Object.keys(PermissionFlags).filter((name) =>\n  perms.has(PermissionFlags[name])\n);\nawait message.reply(`Your permissions: ${names.join(', ')}`);",
@@ -562,6 +574,55 @@
         "title": "Moderation example",
         "description": "See examples/moderation-bot.js for a full bot with !ban, !kick, !unban, and !perms commands.",
         "code": "import { Client, Events, PermissionFlags, EmbedBuilder, FluxerError, ErrorCodes } from '@fluxerjs/core';\n\nconst PREFIX = '!';\nconst client = new Client({ intents: 0 });\n\nasync function getModeratorPerms(message) {\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return null;\n  const member = guild.members.get(message.author.id);\n  const resolved = member ?? await guild.fetchMember(message.author.id);\n  return resolved?.permissions ?? null;\n}\n\nclient.on(Events.MessageCreate, async (message) => {\n  if (message.author.bot || !message.content?.startsWith(PREFIX)) return;\n  const [cmd, target, ...rest] = message.content.slice(PREFIX.length).trim().split(/\\s+/);\n  const perms = await getModeratorPerms(message);\n  if (!perms) {\n    await message.reply('Could not load your member data.');\n    return;\n  }\n\n  const guild = message.guild ?? await message.client.guilds.fetch(message.guildId);\n  if (!guild) return;\n\n  if (cmd === 'ban' && (perms.has(PermissionFlags.BanMembers) || perms.has(PermissionFlags.Administrator))) {\n    const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\n    if (userId) {\n      await guild.ban(userId, { reason: rest.join(' ') || undefined });\n      await message.reply(`Banned <@${userId}>.`);\n    }\n  }\n  if (cmd === 'kick' && (perms.has(PermissionFlags.KickMembers) || perms.has(PermissionFlags.Administrator))) {\n    const userId = target?.match(/^<@!?(\\d+)>$/)?.[1] ?? target;\n    if (userId) {\n      await guild.kick(userId, { reason: rest.join(' ') || undefined });\n      await message.reply(`Kicked <@${userId}>.`);\n    }\n  }\n});\n\nawait client.login(process.env.FLUXER_BOT_TOKEN);",
+        "language": "javascript"
+      }
+    ]
+  },
+  {
+    "id": "roles",
+    "slug": "roles",
+    "title": "Roles",
+    "description": "Create, fetch, edit, and delete guild roles. Use PermissionFlags and resolvePermissionsToBitfield for permission bitfields.",
+    "category": "other",
+    "sections": [
+      {
+        "title": "Overview",
+        "description": "Guild roles can be created, fetched, edited, and deleted. Use guild.createRole(), guild.fetchRoles(), guild.fetchRole(roleId), role.edit(), and role.delete(). Requires Manage Roles permission. For permission bitfields, use resolvePermissionsToBitfield() or role.has() to check a role's permissions."
+      },
+      {
+        "title": "Create a role",
+        "description": "Use guild.createRole() to create a new role. Pass name, permissions, color, hoist, mentionable, unicode_emoji, position, or hoist_position. Permissions accept PermissionResolvable (string, number, array) for convenience.",
+        "code": "import { Client, Events, PermissionFlags, resolvePermissionsToBitfield } from '@fluxerjs/core';\n\nconst client = new Client({ intents: 0 });\n\nclient.on(Events.MessageCreate, async (message) => {\n  if (message.content === '!createrole' && message.guildId) {\n    const guild = client.guilds.get(message.guildId) ?? await client.guilds.fetch(message.guildId);\n    if (!guild) return;\n\n    const role = await guild.createRole({\n      name: 'Moderator',\n      permissions: ['BanMembers', 'KickMembers', 'ManageMessages'],\n      color: 0x5865f2,\n      hoist: true,\n      mentionable: false,\n    });\n    await message.reply(`Created role ${role.name} (${role.id})`);\n  }\n});\n\nawait client.login(process.env.FLUXER_BOT_TOKEN);",
+        "language": "javascript"
+      },
+      {
+        "title": "Fetch roles",
+        "description": "Use guild.fetchRoles() to fetch all roles from the API and cache them. Use guild.fetchRole(roleId) to fetch a single role by ID. Throws FluxerError with ROLE_NOT_FOUND on 404.",
+        "code": "// Fetch all roles (updates guild.roles cache)\nconst roles = await guild.fetchRoles();\n\n// Fetch a single role by ID\nconst role = await guild.fetchRole(roleId);\nconsole.log(role.name, role.color);",
+        "language": "javascript"
+      },
+      {
+        "title": "Edit a role",
+        "description": "Use role.edit() to update a role. Pass any of name, permissions, color, hoist, mentionable, unicode_emoji, position, hoist_position. Permissions accept PermissionResolvable.",
+        "code": "const role = guild.roles.get(roleId) ?? await guild.fetchRole(roleId);\nawait role.edit({\n  name: 'Senior Mod',\n  permissions: ['BanMembers', 'KickMembers', 'ManageMessages', 'ManageRoles'],\n  color: 0x57f287,\n});",
+        "language": "javascript"
+      },
+      {
+        "title": "Delete a role",
+        "description": "Use role.delete() to remove a role. The role is removed from guild.roles cache.",
+        "code": "const role = guild.roles.get(roleId) ?? await guild.fetchRole(roleId);\nawait role.delete();\nawait message.reply('Role deleted.');",
+        "language": "javascript"
+      },
+      {
+        "title": "Check role permissions",
+        "description": "Use role.has(permission) to check if a role has a specific permission. Administrator implies all permissions.",
+        "code": "import { PermissionFlags } from '@fluxerjs/core';\n\nif (role.has(PermissionFlags.BanMembers)) {\n  await message.reply('This role can ban members.');\n}\nif (role.has('ManageChannels')) {\n  await message.reply('This role can manage channels.');\n}",
+        "language": "javascript"
+      },
+      {
+        "title": "Permission bitfields for create/edit",
+        "description": "When creating or editing roles, pass permissions as a string (API format), number, PermissionString, or array. Use resolvePermissionsToBitfield() to combine multiple permissions. Handles high bits (PinMessages, ModerateMembers, etc.) correctly with BigInt.",
+        "code": "import { resolvePermissionsToBitfield, PermissionFlags } from '@fluxerjs/core';\n\n// Single permission by name\nresolvePermissionsToBitfield('SendMessages');  // \"2048\"\n\n// Array of permissions (OR'd together)\nresolvePermissionsToBitfield(['SendMessages', 'ViewChannel', 'ReadMessageHistory']);\n// Returns combined bitfield as string\n\n// From PermissionFlags enum\nresolvePermissionsToBitfield(PermissionFlags.BanMembers);  // \"4\"",
         "language": "javascript"
       }
     ]
