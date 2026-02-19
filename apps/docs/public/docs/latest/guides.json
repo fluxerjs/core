@@ -505,9 +505,15 @@
         "language": "javascript"
       },
       {
+        "title": "Volume Control",
+        "description": "LiveKitRtcConnection supports setVolume(0-200) and getVolume(). 100 = normal, 50 = half, 200 = double. Affects current and future playback.",
+        "code": "import { LiveKitRtcConnection } from '@fluxerjs/voice';\n\nif (connection instanceof LiveKitRtcConnection) {\n  connection.setVolume(80); // 80% volume\n  console.log('Current volume:', connection.getVolume());\n}",
+        "language": "javascript"
+      },
+      {
         "title": "Stop and Leave",
-        "description": "Stop playback and disconnect from the guild's voice channel.",
-        "code": "const connection = voiceManager.getConnection(guildId);\nconnection?.stop();\nif (connection) voiceManager.leave(guildId);",
+        "description": "Stop playback and disconnect. getConnection accepts channel ID or guild ID. leave(guildId) leaves all channels; leaveChannel(channelId) leaves a specific channel.",
+        "code": "// By channel ID (primary) or guild ID\nconst connection = voiceManager.getConnection(channelId) ?? voiceManager.getConnection(guildId);\nconnection?.stop();\nif (connection) voiceManager.leaveChannel(connection.channel.id);\n// Or leave all channels in the guild:\nvoiceManager.leave(guildId);",
         "language": "javascript"
       },
       {
@@ -782,7 +788,7 @@
             ],
             [
               "MESSAGE_DELETE",
-              "{ id, channel_id, guild_id? }"
+              "{ id, channel_id, guild_id?, content?, author_id? }"
             ],
             [
               "MESSAGE_DELETE_BULK",

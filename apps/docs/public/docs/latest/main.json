@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771384701819
+    "date": 1771405375642
   },
   "package": "@fluxerjs/core",
-  "version": "1.1.6",
+  "version": "1.1.8",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -2147,7 +2147,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 593
+            "line": 591
           }
         },
         {
@@ -2186,7 +2186,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 612
+            "line": 610
           }
         },
         {
@@ -2393,7 +2393,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 557
+            "line": 555
           }
         },
         {
@@ -2429,7 +2429,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 574
+            "line": 572
           }
         },
         {
@@ -2480,7 +2480,7 @@
           "async": true,
           "source": {
             "file": "Guild.ts",
-            "line": 540
+            "line": 538
           }
         },
         {
@@ -3254,7 +3254,7 @@
           "async": false,
           "source": {
             "file": "GuildMember.ts",
-            "line": 169
+            "line": 168
           }
         },
         {
@@ -3809,7 +3809,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 246
+            "line": 260
           }
         },
         {
@@ -3833,7 +3833,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 288
+            "line": 312
           }
         },
         {
@@ -3854,7 +3854,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 242
+            "line": 256
           }
         },
         {
@@ -3865,7 +3865,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1511
+            "line": 1540
           }
         },
         {
@@ -3876,7 +3876,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1498
+            "line": 1527
           }
         },
         {
@@ -3892,7 +3892,18 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 252
+            "line": 266
+          }
+        },
+        {
+          "name": "getVolume",
+          "params": [],
+          "returns": "number",
+          "description": "Get current volume (0-200).",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 294
           }
         },
         {
@@ -3903,7 +3914,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 260
+            "line": 274
           }
         },
         {
@@ -3927,7 +3938,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 269
+            "line": 283
           }
         },
         {
@@ -3945,7 +3956,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1290
+            "line": 1316
           }
         },
         {
@@ -3961,7 +3972,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 274
+            "line": 298
           }
         },
         {
@@ -3988,7 +3999,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 356
+            "line": 380
           }
         },
         {
@@ -4010,7 +4021,24 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 931
+            "line": 956
+          }
+        },
+        {
+          "name": "setVolume",
+          "params": [
+            {
+              "name": "volumePercent",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "returns": "void",
+          "description": "Set playback volume (0-200, 100 = normal). Affects current and future playback.",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 289
           }
         },
         {
@@ -4021,7 +4049,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1482
+            "line": 1511
           }
         },
         {
@@ -4031,13 +4059,13 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1455
+            "line": 1484
           }
         }
       ],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 206,
+        "line": 219,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -6120,7 +6148,7 @@
           "async": false,
           "source": {
             "file": "User.ts",
-            "line": 59
+            "line": 60
           }
         },
         {
@@ -6137,7 +6165,7 @@
           "async": false,
           "source": {
             "file": "User.ts",
-            "line": 75
+            "line": 76
           }
         },
         {
@@ -6148,7 +6176,7 @@
           "async": true,
           "source": {
             "file": "User.ts",
-            "line": 91
+            "line": 92
           }
         },
         {
@@ -6161,11 +6189,11 @@
             }
           ],
           "returns": "string",
-          "description": "Get the avatar URL, or the default avatar if none set.",
+          "description": "Get the avatar URL, or the default avatar if none set (Fluxer: fluxerstatic.com).",
           "async": false,
           "source": {
             "file": "User.ts",
-            "line": 67
+            "line": 68
           }
         },
         {
@@ -6182,7 +6210,7 @@
           "async": true,
           "source": {
             "file": "User.ts",
-            "line": 104
+            "line": 105
           }
         },
         {
@@ -6193,13 +6221,13 @@
           "async": false,
           "source": {
             "file": "User.ts",
-            "line": 83
+            "line": 84
           }
         }
       ],
       "source": {
         "file": "User.ts",
-        "line": 10,
+        "line": 11,
         "path": "packages/fluxer-core/src/structures/User.ts"
       },
       "package": "@fluxerjs/core"
@@ -6669,19 +6697,21 @@
           "type": "Map<string, string>",
           "readonly": true,
           "optional": false,
-          "description": "guild_id -> connection_id (from VoiceServerUpdate; required for voice state updates when in channel)"
+          "description": "channel_id -> connection_id (from VoiceServerUpdate; required for voice state updates)"
         },
         {
           "name": "connections",
           "type": "Collection<string, VoiceConnection | LiveKitRtcConnection>",
           "readonly": true,
-          "optional": false
+          "optional": false,
+          "description": "channel_id -> connection (Fluxer multi-channel: allows multiple connections per guild)"
         },
         {
           "name": "pending",
           "type": "Map<string, { channel: VoiceChannel; resolve: (c: VoiceConnection | LiveKitRtcConnection) => void; reject: (e: Error) => void; server?: GatewayVoiceServerUpdateDispatchData | undefined; state?: GatewayVoiceStateUpdateDispatchData | undefined; }>",
           "readonly": true,
-          "optional": false
+          "optional": false,
+          "description": "channel_id -> pending join"
         },
         {
           "name": "shardId",
@@ -6702,18 +6732,18 @@
           "name": "getConnection",
           "params": [
             {
-              "name": "guildId",
+              "name": "channelOrGuildId",
               "type": "string",
               "optional": false,
-              "description": "Guild ID to look up"
+              "description": "Channel ID (primary) or guild ID (returns first connection in that guild)"
             }
           ],
           "returns": "VoiceConnection | LiveKitRtcConnection | undefined",
-          "description": "Get the active voice connection for a guild, if any.",
+          "description": "Get the active voice connection for a channel or guild.",
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 355
+            "line": 422
           }
         },
         {
@@ -6737,7 +6767,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 88
+            "line": 90
           }
         },
         {
@@ -6753,7 +6783,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 123
+            "line": 128
           }
         },
         {
@@ -6769,7 +6799,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 69
+            "line": 71
           }
         },
         {
@@ -6785,7 +6815,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 94
+            "line": 96
           }
         },
         {
@@ -6799,11 +6829,11 @@
             }
           ],
           "returns": "Promise<VoiceConnection | LiveKitRtcConnection>",
-          "description": "Join a voice channel. Resolves when the connection is ready.",
+          "description": "Join a voice channel. Resolves when the connection is ready.\nSupports multiple connections per guild (Fluxer multi-channel).",
           "async": true,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 280
+            "line": 316
           }
         },
         {
@@ -6817,18 +6847,36 @@
             }
           ],
           "returns": "void",
-          "description": "Leave a guild's voice channel and disconnect.",
+          "description": "Leave all voice channels in a guild.\nWith multi-channel support, disconnects from every channel in the guild.",
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 333
+            "line": 370
+          }
+        },
+        {
+          "name": "leaveChannel",
+          "params": [
+            {
+              "name": "channelId",
+              "type": "string",
+              "optional": false,
+              "description": "Channel ID to leave"
+            }
+          ],
+          "returns": "void",
+          "description": "Leave a specific voice channel by channel ID.",
+          "async": false,
+          "source": {
+            "file": "VoiceManager.ts",
+            "line": 397
           }
         },
         {
           "name": "registerConnection",
           "params": [
             {
-              "name": "guildId",
+              "name": "channelId",
               "type": "string",
               "optional": false
             },
@@ -6842,14 +6890,14 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 198
+            "line": 219
           }
         },
         {
           "name": "storeConnectionId",
           "params": [
             {
-              "name": "guildId",
+              "name": "channelId",
               "type": "string",
               "optional": false
             },
@@ -6863,15 +6911,20 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 192
+            "line": 213
           }
         },
         {
           "name": "tryCompletePending",
           "params": [
             {
-              "name": "guildId",
+              "name": "channelId",
               "type": "string",
+              "optional": false
+            },
+            {
+              "name": "pending",
+              "type": "{ channel: VoiceChannel; resolve: (c: VoiceConnection | LiveKitRtcConnection) => void; reject: (e: Error) => void; server?: GatewayVoiceServerUpdateDispatchData; state?: GatewayVoiceStateUpdateDispatchData; }",
               "optional": false
             }
           ],
@@ -6879,17 +6932,17 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 230
+            "line": 256
           }
         },
         {
           "name": "updateVoiceState",
           "params": [
             {
-              "name": "guildId",
+              "name": "channelId",
               "type": "string",
               "optional": false,
-              "description": "Guild ID"
+              "description": "Channel ID (connection key)"
             },
             {
               "name": "partial",
@@ -6903,14 +6956,14 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 367
+            "line": 441
           }
         },
         {
           "name": "uploadStreamPreview",
           "params": [
             {
-              "name": "guildId",
+              "name": "channelId",
               "type": "string",
               "optional": false
             },
@@ -6925,7 +6978,7 @@
           "async": true,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 215
+            "line": 240
           }
         }
       ],
@@ -10267,7 +10320,7 @@
       "properties": [],
       "source": {
         "file": "EventHandlerRegistry.ts",
-        "line": 32,
+        "line": 33,
         "path": "packages/fluxer-core/src/client/EventHandlerRegistry.ts"
       },
       "package": "@fluxerjs/core"
@@ -10509,7 +10562,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 408,
+        "line": 410,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10533,7 +10586,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 434,
+        "line": 436,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10557,7 +10610,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 448,
+        "line": 450,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10581,7 +10634,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 441,
+        "line": 443,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10592,7 +10645,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 165,
+        "line": 167,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10603,7 +10656,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 173,
+        "line": 175,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10627,7 +10680,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 350,
+        "line": 352,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10657,7 +10710,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 344,
+        "line": 346,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10681,7 +10734,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 175,
+        "line": 177,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10705,7 +10758,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 180,
+        "line": 182,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10723,7 +10776,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 169,
+        "line": 171,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10734,7 +10787,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 167,
+        "line": 169,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10785,7 +10838,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 454,
+        "line": 456,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10796,7 +10849,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 460,
+        "line": 462,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10807,7 +10860,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 457,
+        "line": 459,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10837,7 +10890,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 227,
+        "line": 229,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10861,7 +10914,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 233,
+        "line": 235,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10872,7 +10925,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 155,
+        "line": 157,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10896,7 +10949,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 159,
+        "line": 161,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10920,7 +10973,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 309,
+        "line": 311,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10938,7 +10991,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 321,
+        "line": 323,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10949,7 +11002,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 186,
+        "line": 188,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -10997,7 +11050,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 213,
+        "line": 215,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11021,7 +11074,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 199,
+        "line": 201,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11069,7 +11122,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 204,
+        "line": 206,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11129,7 +11182,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 188,
+        "line": 190,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11153,7 +11206,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 260,
+        "line": 262,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11177,7 +11230,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 270,
+        "line": 272,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11201,7 +11254,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 275,
+        "line": 277,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11225,7 +11278,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 265,
+        "line": 267,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11249,7 +11302,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 326,
+        "line": 328,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11273,7 +11326,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 338,
+        "line": 340,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11297,7 +11350,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 332,
+        "line": 334,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11321,7 +11374,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 315,
+        "line": 317,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11332,7 +11385,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 414,
+        "line": 416,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11343,7 +11396,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 157,
+        "line": 159,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11426,7 +11479,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 463,
+        "line": 465,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11437,7 +11490,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 239,
+        "line": 241,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11467,7 +11520,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 242,
+        "line": 244,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11491,7 +11544,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 149,
+        "line": 151,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11532,20 +11585,32 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 103,
+        "line": 105,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
     },
     {
       "name": "GatewayMessageDeleteDispatchData",
-      "description": "MESSAGE_DELETE — id, channel_id, guild_id?",
+      "description": "MESSAGE_DELETE — id, channel_id, guild_id?, content?, author_id? (Fluxer may send content/author_id)",
       "properties": [
+        {
+          "name": "author_id",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
+        },
         {
           "name": "channel_id",
           "type": "string",
           "readonly": false,
           "optional": false
+        },
+        {
+          "name": "content",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true
         },
         {
           "name": "guild_id",
@@ -11604,7 +11669,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 117,
+        "line": 119,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11634,7 +11699,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 143,
+        "line": 145,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11676,7 +11741,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 126,
+        "line": 128,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11712,7 +11777,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 135,
+        "line": 137,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11734,7 +11799,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 411,
+        "line": 413,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11819,7 +11884,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 356,
+        "line": 358,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11849,7 +11914,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 110,
+        "line": 112,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11932,7 +11997,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 465,
+        "line": 467,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11943,7 +12008,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 397,
+        "line": 399,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11967,7 +12032,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 417,
+        "line": 419,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -11985,7 +12050,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 429,
+        "line": 431,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12009,7 +12074,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 423,
+        "line": 425,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12049,7 +12114,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 374,
+        "line": 376,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12060,7 +12125,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 400,
+        "line": 402,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12078,7 +12143,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 403,
+        "line": 405,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12106,7 +12171,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 377,
+        "line": 379,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12148,7 +12213,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 249,
+        "line": 251,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12159,7 +12224,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 385,
+        "line": 387,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12183,7 +12248,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 391,
+        "line": 393,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12194,7 +12259,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 388,
+        "line": 390,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12205,7 +12270,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 382,
+        "line": 384,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12216,7 +12281,7 @@
       "properties": [],
       "source": {
         "file": "payloads.ts",
-        "line": 257,
+        "line": 259,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12253,7 +12318,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 300,
+        "line": 302,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12401,7 +12466,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 281,
+        "line": 283,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12425,7 +12490,7 @@
       ],
       "source": {
         "file": "payloads.ts",
-        "line": 366,
+        "line": 368,
         "path": "packages/types/src/gateway/payloads.ts"
       },
       "package": "@fluxerjs/types"
@@ -12446,7 +12511,7 @@
       "properties": [],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 157,
+        "line": 170,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -12709,6 +12774,13 @@
       "description": "Minimal message data for MessageDelete when the full message is not available.",
       "properties": [
         {
+          "name": "authorId",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true,
+          "description": "Author user ID, when provided by the gateway (e.g. Fluxer)."
+        },
+        {
           "name": "channel",
           "type": "Channel | null",
           "readonly": false,
@@ -12719,6 +12791,13 @@
           "type": "string",
           "readonly": false,
           "optional": false
+        },
+        {
+          "name": "content",
+          "type": "string | null",
+          "readonly": false,
+          "optional": true,
+          "description": "Message content, when provided by the gateway (e.g. Fluxer)."
         },
         {
           "name": "id",
@@ -13310,7 +13389,7 @@
       ],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 178,
+        "line": 191,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
