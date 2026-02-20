@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771470639882
+    "date": 1771558549718
   },
   "package": "@fluxerjs/core",
-  "version": "1.1.9",
+  "version": "1.2.0",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -557,7 +557,14 @@
           }
         ]
       },
-      "properties": [],
+      "properties": [
+        {
+          "name": "maxSize",
+          "type": "number",
+          "readonly": true,
+          "optional": false
+        }
+      ],
       "methods": [
         {
           "name": "fetch",
@@ -577,7 +584,7 @@
           "async": true,
           "source": {
             "file": "ChannelManager.ts",
-            "line": 30
+            "line": 55
           }
         },
         {
@@ -599,13 +606,34 @@
           "returns": "Promise<Message>",
           "description": "Fetch a message by ID from the API.",
           "examples": [
-            "const channel = await client.channels.fetch(channelId);\nconst message = await channel?.messages?.fetch(messageId);"
+            "const channel = await client.channels.resolve(channelId);\nconst message = await channel?.messages?.fetch(messageId);"
           ],
           "async": true,
-          "deprecated": "Use channel.messages.fetch(messageId). Prefer (await client.channels.fetch(channelId))?.messages?.fetch(messageId).",
+          "deprecated": "Use channel.messages.fetch(messageId). Prefer (await client.channels.resolve(channelId))?.messages?.fetch(messageId).",
           "source": {
             "file": "ChannelManager.ts",
-            "line": 72
+            "line": 101
+          }
+        },
+        {
+          "name": "resolve",
+          "params": [
+            {
+              "name": "channelId",
+              "type": "string",
+              "optional": false,
+              "description": "Snowflake of the channel"
+            }
+          ],
+          "returns": "Promise<Channel>",
+          "description": "Get a channel from cache or fetch from the API if not present.\nConvenience helper to avoid repeating `client.channels.get(id) ?? (await client.channels.fetch(id))`.",
+          "examples": [
+            "const channel = await client.channels.resolve(message.channelId);\nif (channel?.isSendable()) await channel.send('Hello!');"
+          ],
+          "async": true,
+          "source": {
+            "file": "ChannelManager.ts",
+            "line": 42
           }
         },
         {
@@ -627,12 +655,33 @@
           "returns": "Promise<Message>",
           "description": "Send a message to a channel by ID. Works even when the channel is not cached.\nSkips the fetch when you only need to send.",
           "examples": [
-            "await client.channels.send(logChannelId, 'User joined!');\nawait client.channels.send(channelId, { embeds: [embed.toJSON()] });\nawait client.channels.send(channelId, { content: 'Report', files: [{ name: 'log.txt', data }] });"
+            "await client.channels.send(logChannelId, 'User joined!');\nawait client.channels.send(channelId, { embeds: [embed] });\nawait client.channels.send(channelId, { content: 'Report', files: [{ name: 'log.txt', data }] });"
           ],
           "async": true,
           "source": {
             "file": "ChannelManager.ts",
-            "line": 111
+            "line": 140
+          }
+        },
+        {
+          "name": "set",
+          "params": [
+            {
+              "name": "key",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "type": "Channel",
+              "optional": false
+            }
+          ],
+          "returns": "this",
+          "async": false,
+          "source": {
+            "file": "ChannelManager.ts",
+            "line": 24
           }
         }
       ],
@@ -737,7 +786,18 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 240
+            "line": 239
+          }
+        },
+        {
+          "name": "assertReady",
+          "params": [],
+          "returns": "void",
+          "description": "Throws if the client is not ready. Use before accessing client.user or other post-ready state.",
+          "async": false,
+          "source": {
+            "file": "Client.ts",
+            "line": 439
           }
         },
         {
@@ -748,7 +808,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 419
+            "line": 417
           }
         },
         {
@@ -759,7 +819,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 257
+            "line": 256
           }
         },
         {
@@ -781,13 +841,13 @@
           "returns": "Promise<Message>",
           "description": "Fetch a message by channel and message ID. Use when you have IDs (e.g. from a DB).",
           "examples": [
-            "const channel = await client.channels.fetch(channelId);\nconst message = await channel?.messages?.fetch(messageId);"
+            "const channel = await client.channels.resolve(channelId);\nconst message = await channel?.messages?.fetch(messageId);"
           ],
           "async": true,
-          "deprecated": "Use channel.messages.fetch(messageId). For IDs-only: (await client.channels.fetch(channelId))?.messages?.fetch(messageId)",
+          "deprecated": "Use channel.messages.fetch(messageId). For IDs-only: (await client.channels.resolve(channelId))?.messages?.fetch(messageId)",
           "source": {
             "file": "Client.ts",
-            "line": 272
+            "line": 271
           }
         },
         {
@@ -804,7 +864,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 298
+            "line": 297
           }
         },
         {
@@ -820,7 +880,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 324
+            "line": 323
           }
         },
         {
@@ -831,7 +891,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 433
+            "line": 431
           }
         },
         {
@@ -849,7 +909,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 339
+            "line": 338
           }
         },
         {
@@ -873,7 +933,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 189
+            "line": 188
           }
         },
         {
@@ -895,7 +955,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 287
+            "line": 286
           }
         },
         {
@@ -919,13 +979,13 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 320
+            "line": 319
           }
         }
       ],
       "source": {
         "file": "Client.ts",
-        "line": 144,
+        "line": 143,
         "path": "packages/fluxer-core/src/client/Client.ts"
       },
       "package": "@fluxerjs/core"
@@ -1839,6 +1899,13 @@
           "type": "{ path: string; message: string; code?: string; }[] | undefined",
           "readonly": true,
           "optional": true
+        },
+        {
+          "name": "isRetryable",
+          "type": "boolean",
+          "readonly": true,
+          "optional": false,
+          "description": "True if the error is retryable (429 rate limit, 5xx server errors)."
         },
         {
           "name": "statusCode",
@@ -2995,7 +3062,14 @@
           }
         ]
       },
-      "properties": [],
+      "properties": [
+        {
+          "name": "maxSize",
+          "type": "number",
+          "readonly": true,
+          "optional": false
+        }
+      ],
       "methods": [
         {
           "name": "create",
@@ -3012,7 +3086,7 @@
           "async": true,
           "source": {
             "file": "GuildManager.ts",
-            "line": 20
+            "line": 44
           }
         },
         {
@@ -3033,7 +3107,49 @@
           "async": true,
           "source": {
             "file": "GuildManager.ts",
-            "line": 43
+            "line": 67
+          }
+        },
+        {
+          "name": "resolve",
+          "params": [
+            {
+              "name": "guildId",
+              "type": "string",
+              "optional": false,
+              "description": "Snowflake of the guild"
+            }
+          ],
+          "returns": "Promise<Guild | null>",
+          "description": "Get a guild from cache or fetch from the API if not present.\nConvenience helper to avoid repeating `client.guilds.get(id) ?? (await client.guilds.fetch(id))`.",
+          "examples": [
+            "const guild = await client.guilds.resolve(message.guildId);\nif (guild) console.log(guild.name);"
+          ],
+          "async": true,
+          "source": {
+            "file": "GuildManager.ts",
+            "line": 35
+          }
+        },
+        {
+          "name": "set",
+          "params": [
+            {
+              "name": "key",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "type": "Guild",
+              "optional": false
+            }
+          ],
+          "returns": "this",
+          "async": false,
+          "source": {
+            "file": "GuildManager.ts",
+            "line": 18
           }
         }
       ],
@@ -3346,7 +3462,7 @@
           "async": true,
           "source": {
             "file": "GuildMemberManager.ts",
-            "line": 52
+            "line": 66
           }
         },
         {
@@ -3360,7 +3476,28 @@
           "async": true,
           "source": {
             "file": "GuildMemberManager.ts",
-            "line": 39
+            "line": 53
+          }
+        },
+        {
+          "name": "resolve",
+          "params": [
+            {
+              "name": "userId",
+              "type": "string",
+              "optional": false,
+              "description": "Snowflake of the user"
+            }
+          ],
+          "returns": "Promise<GuildMember>",
+          "description": "Get a guild member from cache or fetch from the API if not present.\nConvenience helper to avoid repeating `guild.members.get(userId) ?? (await guild.fetchMember(userId))`.",
+          "examples": [
+            "const member = await guild.members.resolve(userId);\nconsole.log(member.displayName);"
+          ],
+          "async": true,
+          "source": {
+            "file": "GuildMemberManager.ts",
+            "line": 26
           }
         }
       ],
@@ -3506,6 +3643,13 @@
           "type": "string | null",
           "readonly": true,
           "optional": false
+        },
+        {
+          "name": "isRetryable",
+          "type": "boolean",
+          "readonly": true,
+          "optional": false,
+          "description": "True if the error is retryable (429 rate limit, 5xx server errors)."
         },
         {
           "name": "statusCode",
@@ -4300,7 +4444,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 189
+            "line": 209
           }
         },
         {
@@ -4311,7 +4455,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 207
+            "line": 227
           }
         },
         {
@@ -4328,7 +4472,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 215
+            "line": 235
           }
         },
         {
@@ -4346,7 +4490,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 168
+            "line": 188
           }
         },
         {
@@ -4360,7 +4504,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 202
+            "line": 222
           }
         },
         {
@@ -4384,7 +4528,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 299
+            "line": 319
           }
         },
         {
@@ -4401,7 +4545,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 239
+            "line": 259
           }
         },
         {
@@ -4412,7 +4556,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 224
+            "line": 244
           }
         },
         {
@@ -4430,7 +4574,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 254
+            "line": 274
           }
         },
         {
@@ -4441,7 +4585,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 278
+            "line": 298
           }
         },
         {
@@ -4465,7 +4609,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 265
+            "line": 285
           }
         },
         {
@@ -4483,7 +4627,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 286
+            "line": 306
           }
         },
         {
@@ -4497,11 +4641,25 @@
             }
           ],
           "returns": "Promise<Message>",
-          "description": "Reply to this message.",
+          "description": "Reply to this message (shows as a reply in the client).",
+          "examples": [
+            "await message.reply('Pong!');\nawait message.reply({ embeds: [embed] });"
+          ],
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 147
+            "line": 167
+          }
+        },
+        {
+          "name": "resolveChannel",
+          "params": [],
+          "returns": "Promise<Channel>",
+          "description": "Resolve the channel (from cache or API). Use when you need the channel and it may not be cached.",
+          "async": true,
+          "source": {
+            "file": "Message.ts",
+            "line": 86
           }
         },
         {
@@ -4517,7 +4675,18 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 244
+            "line": 264
+          }
+        },
+        {
+          "name": "resolveGuild",
+          "params": [],
+          "returns": "Promise<Guild | null>",
+          "description": "Resolve the guild (from cache or API). Returns null for DMs.",
+          "async": true,
+          "source": {
+            "file": "Message.ts",
+            "line": 94
           }
         },
         {
@@ -4533,12 +4702,12 @@
           "returns": "Promise<Message>",
           "description": "Send a message to this channel without replying. Use when you want a standalone message.",
           "examples": [
-            "await message.send('Pong!');\nawait message.send({ embeds: [embed.toJSON()] });\nawait message.send({ content: 'File', files: [{ name: 'data.txt', data }] });"
+            "await message.send('Pong!');\nawait message.send({ embeds: [embed] }); // EmbedBuilder auto-converted\nawait message.send({ content: 'File', files: [{ name: 'data.txt', data }] });"
           ],
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 122
+            "line": 139
           }
         },
         {
@@ -4560,12 +4729,12 @@
           "returns": "Promise<Message>",
           "description": "Send a message to a specific channel. Use for logging, forwarding, or sending to another channel in the guild.",
           "examples": [
-            "await message.sendTo(logChannelId, 'User ' + message.author.username + ' said: ' + message.content);\nawait message.sendTo(announceChannelId, { embeds: [embed.toJSON()] });"
+            "await message.sendTo(logChannelId, 'User ' + message.author.username + ' said: ' + message.content);\nawait message.sendTo(announceChannelId, { embeds: [embed] });"
           ],
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 139
+            "line": 156
           }
         },
         {
@@ -4576,7 +4745,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 230
+            "line": 250
           }
         }
       ],
@@ -6286,7 +6455,14 @@
           }
         ]
       },
-      "properties": [],
+      "properties": [
+        {
+          "name": "maxSize",
+          "type": "number",
+          "readonly": true,
+          "optional": false
+        }
+      ],
       "methods": [
         {
           "name": "fetch",
@@ -6306,7 +6482,7 @@
           "async": true,
           "source": {
             "file": "UsersManager.ts",
-            "line": 43
+            "line": 54
           }
         },
         {
@@ -6333,7 +6509,28 @@
           "async": true,
           "source": {
             "file": "UsersManager.ts",
-            "line": 62
+            "line": 73
+          }
+        },
+        {
+          "name": "set",
+          "params": [
+            {
+              "name": "key",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "type": "User",
+              "optional": false
+            }
+          ],
+          "returns": "this",
+          "async": false,
+          "source": {
+            "file": "UsersManager.ts",
+            "line": 36
           }
         }
       ],
@@ -7208,7 +7405,7 @@
           "returns": "Promise<Message | undefined>",
           "description": "Send a message via this webhook. Requires the webhook token (only present when created, not when fetched).",
           "examples": [
-            "await webhook.send('Hello!');\nawait webhook.send({ embeds: [embed.toJSON()] });\nawait webhook.send({ content: 'File attached', files: [{ name: 'data.txt', data: buffer }] });\nconst msg = await webhook.send({ content: 'Hi' }, true);"
+            "await webhook.send('Hello!');\nawait webhook.send({ embeds: [embed] });\nawait webhook.send({ content: 'File attached', files: [{ name: 'data.txt', data: buffer }] });\nconst msg = await webhook.send({ content: 'Hi' }, true);"
           ],
           "async": true,
           "source": {
@@ -9974,6 +10171,36 @@
       "package": "@fluxerjs/util"
     },
     {
+      "name": "CacheSizeLimits",
+      "description": "Optional cache size limits. When exceeded, oldest entries are evicted (FIFO). Omit or use 0 for unbounded.",
+      "properties": [
+        {
+          "name": "channels",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "guilds",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "users",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "Options.ts",
+        "line": 5,
+        "path": "packages/fluxer-core/src/util/Options.ts"
+      },
+      "package": "@fluxerjs/core"
+    },
+    {
       "name": "CdnUrlOptions",
       "properties": [
         {
@@ -10002,7 +10229,7 @@
       "properties": [],
       "source": {
         "file": "Client.ts",
-        "line": 127,
+        "line": 126,
         "path": "packages/fluxer-core/src/client/Client.ts"
       },
       "package": "@fluxerjs/core"
@@ -10272,7 +10499,7 @@
       ],
       "source": {
         "file": "Client.ts",
-        "line": 54,
+        "line": 53,
         "path": "packages/fluxer-core/src/client/Client.ts"
       },
       "package": "@fluxerjs/core"
@@ -10281,10 +10508,18 @@
       "name": "ClientOptions",
       "properties": [
         {
+          "name": "cache",
+          "type": "CacheSizeLimits",
+          "readonly": false,
+          "optional": true,
+          "description": "Cache size limits (channels, guilds, users). When exceeded, oldest entries are evicted. Omit or 0 = unbounded."
+        },
+        {
           "name": "intents",
           "type": "number",
           "readonly": false,
-          "optional": true
+          "optional": true,
+          "description": "Gateway intents. Not yet supported by Fluxer—value is always sent as 0. Set suppressIntentWarning to silence the warning."
         },
         {
           "name": "presence",
@@ -10300,6 +10535,13 @@
           "optional": true
         },
         {
+          "name": "suppressIntentWarning",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Suppress the warning when intents are set (Fluxer does not support intents yet)."
+        },
+        {
           "name": "WebSocket",
           "type": "new (url: string) => { send(data: string | ArrayBufferLike): void; close(code?: number): void; readyState: number; addEventListener?(type: string, listener: (e: unknown) => void): void; on?(event: string, cb: (data?: unknown) => void): void; }",
           "readonly": false,
@@ -10309,7 +10551,7 @@
       ],
       "source": {
         "file": "Options.ts",
-        "line": 4,
+        "line": 11,
         "path": "packages/fluxer-core/src/util/Options.ts"
       },
       "package": "@fluxerjs/core"
@@ -10342,7 +10584,7 @@
       "properties": [],
       "source": {
         "file": "EventHandlerRegistry.ts",
-        "line": 33,
+        "line": 32,
         "path": "packages/fluxer-core/src/client/EventHandlerRegistry.ts"
       },
       "package": "@fluxerjs/core"
@@ -12753,11 +12995,11 @@
     },
     {
       "name": "MessageSendOptions",
-      "description": "Options for sending a message (content, embeds, files). Used by Message.send, Channel.send, ChannelManager.send.",
+      "description": "Options for sending a message (content, embeds, files). Used by Message.send, Channel.send, ChannelManager.send.\nEmbedBuilder instances are auto-converted to API format—no need to call .toJSON().",
       "properties": [],
       "source": {
         "file": "messageUtils.ts",
-        "line": 66,
+        "line": 68,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -13295,7 +13537,7 @@
       ],
       "source": {
         "file": "messageUtils.ts",
-        "line": 78,
+        "line": 81,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
