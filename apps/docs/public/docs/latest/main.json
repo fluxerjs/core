@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771602224024
+    "date": 1771765440355
   },
   "package": "@fluxerjs/core",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -340,7 +340,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 344,
+        "line": 348,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -421,7 +421,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 102
+            "line": 106
           }
         },
         {
@@ -443,7 +443,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 42
+            "line": 46
           }
         },
         {
@@ -467,7 +467,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 71
+            "line": 75
           }
         },
         {
@@ -489,7 +489,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 88
+            "line": 92
           }
         },
         {
@@ -504,7 +504,17 @@
           }
         },
         {
-          "name": "isSendable",
+          "name": "isLink",
+          "params": [],
+          "returns": "boolean",
+          "async": false,
+          "source": {
+            "file": "Channel.ts",
+            "line": 41
+          }
+        },
+        {
+          "name": "isTextBased",
           "params": [],
           "returns": "boolean",
           "description": "Whether this channel has a send method (TextChannel, DMChannel).",
@@ -533,7 +543,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 112
+            "line": 116
           }
         }
       ],
@@ -797,7 +807,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 434
+            "line": 435
           }
         },
         {
@@ -808,7 +818,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 412
+            "line": 413
           }
         },
         {
@@ -864,7 +874,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 296
+            "line": 297
           }
         },
         {
@@ -880,7 +890,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 322
+            "line": 323
           }
         },
         {
@@ -891,7 +901,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 426
+            "line": 427
           }
         },
         {
@@ -909,7 +919,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 337
+            "line": 338
           }
         },
         {
@@ -945,7 +955,7 @@
               "optional": false
             },
             {
-              "name": "payload",
+              "name": "content",
               "type": "string | { content?: string; embeds?: APIEmbed[]; }",
               "optional": false
             }
@@ -979,7 +989,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 318
+            "line": 319
           }
         }
       ],
@@ -1490,7 +1500,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 446
+            "line": 450
           }
         },
         {
@@ -1508,7 +1518,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 408
+            "line": 412
           }
         },
         {
@@ -1527,7 +1537,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 434
+            "line": 438
           }
         },
         {
@@ -1538,7 +1548,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 416
+            "line": 420
           }
         },
         {
@@ -1561,7 +1571,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 457
+            "line": 461
           }
         },
         {
@@ -1579,13 +1589,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 390
+            "line": 394
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 367,
+        "line": 371,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -2850,7 +2860,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 162
+            "line": 166
           }
         },
         {
@@ -2868,7 +2878,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 139
+            "line": 143
           }
         },
         {
@@ -2886,7 +2896,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 259
+            "line": 263
           }
         },
         {
@@ -2903,7 +2913,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 217
+            "line": 221
           }
         },
         {
@@ -2920,7 +2930,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 227
+            "line": 231
           }
         },
         {
@@ -2944,7 +2954,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 195
+            "line": 199
           }
         },
         {
@@ -2955,7 +2965,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 184
+            "line": 188
           }
         },
         {
@@ -2966,13 +2976,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 151
+            "line": 155
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 117,
+        "line": 121,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -3985,13 +3995,13 @@
           "name": "url",
           "type": "string | null",
           "readonly": false,
-          "optional": true
+          "optional": false
         }
       ],
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 358,
+        "line": 362,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -4023,6 +4033,12 @@
         ]
       },
       "properties": [
+        {
+          "name": "activeSpeakers",
+          "type": "Set<string>",
+          "readonly": true,
+          "optional": false
+        },
         {
           "name": "audioSource",
           "type": "AudioSource | null",
@@ -4078,6 +4094,12 @@
           "optional": false
         },
         {
+          "name": "participantTrackSids",
+          "type": "Map<string, string>",
+          "readonly": true,
+          "optional": false
+        },
+        {
           "name": "playing",
           "type": "boolean",
           "readonly": true,
@@ -4090,6 +4112,18 @@
           "readonly": true,
           "optional": false,
           "description": "Whether a video track is currently playing in the voice channel."
+        },
+        {
+          "name": "receiveSubscriptions",
+          "type": "Map<string, LiveKitReceiveSubscription>",
+          "readonly": true,
+          "optional": false
+        },
+        {
+          "name": "requestedSubscriptions",
+          "type": "Map<string, boolean>",
+          "readonly": true,
+          "optional": false
         },
         {
           "name": "room",
@@ -4129,7 +4163,17 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 270
+            "line": 298
+          }
+        },
+        {
+          "name": "clearReceiveSubscriptions",
+          "params": [],
+          "returns": "void",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 452
           }
         },
         {
@@ -4153,7 +4197,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 322
+            "line": 474
           }
         },
         {
@@ -4174,7 +4218,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 266
+            "line": 294
           }
         },
         {
@@ -4185,7 +4229,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1551
+            "line": 1750
           }
         },
         {
@@ -4196,7 +4240,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1538
+            "line": 1737
           }
         },
         {
@@ -4212,7 +4256,23 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 276
+            "line": 304
+          }
+        },
+        {
+          "name": "getParticipantId",
+          "params": [
+            {
+              "name": "participant",
+              "type": "RemoteParticipant",
+              "optional": false
+            }
+          ],
+          "returns": "string",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 340
           }
         },
         {
@@ -4223,7 +4283,23 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 304
+            "line": 332
+          }
+        },
+        {
+          "name": "isAudioTrack",
+          "params": [
+            {
+              "name": "track",
+              "type": "RemoteTrack",
+              "optional": false
+            }
+          ],
+          "returns": "boolean",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 336
           }
         },
         {
@@ -4234,7 +4310,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 284
+            "line": 312
           }
         },
         {
@@ -4258,7 +4334,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 293
+            "line": 321
           }
         },
         {
@@ -4276,7 +4352,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1331
+            "line": 1529
           }
         },
         {
@@ -4292,7 +4368,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 308
+            "line": 460
           }
         },
         {
@@ -4319,7 +4395,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 390
+            "line": 587
           }
         },
         {
@@ -4341,7 +4417,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 962
+            "line": 1160
           }
         },
         {
@@ -4358,7 +4434,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 299
+            "line": 327
           }
         },
         {
@@ -4369,7 +4445,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1522
+            "line": 1720
           }
         },
         {
@@ -4379,13 +4455,60 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1495
+            "line": 1693
+          }
+        },
+        {
+          "name": "subscribeParticipantAudio",
+          "params": [
+            {
+              "name": "participantId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "options",
+              "type": "{ autoResubscribe?: boolean; }",
+              "optional": false
+            }
+          ],
+          "returns": "LiveKitReceiveSubscription",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 422
+          }
+        },
+        {
+          "name": "subscribeParticipantTrack",
+          "params": [
+            {
+              "name": "participant",
+              "type": "RemoteParticipant",
+              "optional": false
+            },
+            {
+              "name": "track",
+              "type": "RemoteTrack",
+              "optional": false
+            },
+            {
+              "name": "options",
+              "type": "{ autoSubscribe?: boolean; }",
+              "optional": false
+            }
+          ],
+          "returns": "void",
+          "async": false,
+          "source": {
+            "file": "LiveKitRtcConnection.ts",
+            "line": 344
           }
         }
       ],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 229,
+        "line": 253,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -4598,7 +4721,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 210
+            "line": 231
           }
         },
         {
@@ -4609,7 +4732,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 228
+            "line": 249
           }
         },
         {
@@ -4626,7 +4749,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 236
+            "line": 257
           }
         },
         {
@@ -4644,7 +4767,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 189
+            "line": 210
           }
         },
         {
@@ -4658,7 +4781,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 223
+            "line": 244
           }
         },
         {
@@ -4682,7 +4805,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 320
+            "line": 341
           }
         },
         {
@@ -4699,7 +4822,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 260
+            "line": 281
           }
         },
         {
@@ -4710,7 +4833,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 245
+            "line": 266
           }
         },
         {
@@ -4728,7 +4851,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 275
+            "line": 296
           }
         },
         {
@@ -4739,7 +4862,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 299
+            "line": 320
           }
         },
         {
@@ -4763,7 +4886,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 286
+            "line": 307
           }
         },
         {
@@ -4781,7 +4904,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 307
+            "line": 328
           }
         },
         {
@@ -4789,7 +4912,7 @@
           "params": [
             {
               "name": "options",
-              "type": "MessageSendOptions",
+              "type": "string | MessageSendOptions",
               "optional": false,
               "description": "Text content or object with content, embeds, and/or files"
             }
@@ -4802,7 +4925,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 168
+            "line": 171
           }
         },
         {
@@ -4813,7 +4936,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 87
+            "line": 94
           }
         },
         {
@@ -4829,7 +4952,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 265
+            "line": 286
           }
         },
         {
@@ -4840,7 +4963,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 95
+            "line": 102
           }
         },
         {
@@ -4848,7 +4971,7 @@
           "params": [
             {
               "name": "options",
-              "type": "MessageSendOptions",
+              "type": "string | MessageSendOptions",
               "optional": false,
               "description": "Text content or object with content, embeds, and/or files"
             }
@@ -4861,7 +4984,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 140
+            "line": 147
           }
         },
         {
@@ -4888,7 +5011,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 157
+            "line": 160
           }
         },
         {
@@ -4899,13 +5022,13 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 251
+            "line": 272
           }
         }
       ],
       "source": {
         "file": "Message.ts",
-        "line": 41,
+        "line": 48,
         "path": "packages/fluxer-core/src/structures/Message.ts"
       },
       "package": "@fluxerjs/core"
@@ -6327,7 +6450,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 309
+            "line": 313
           }
         },
         {
@@ -6346,7 +6469,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 335
+            "line": 339
           }
         },
         {
@@ -6357,7 +6480,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 317
+            "line": 321
           }
         },
         {
@@ -6375,13 +6498,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 286
+            "line": 290
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 268,
+        "line": 272,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -6735,7 +6858,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 345,
+        "line": 349,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -7116,7 +7239,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 421
+            "line": 451
           }
         },
         {
@@ -7156,7 +7279,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 128
+            "line": 158
           }
         },
         {
@@ -7188,7 +7311,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 96
+            "line": 126
           }
         },
         {
@@ -7206,7 +7329,7 @@
           "async": true,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 316
+            "line": 346
           }
         },
         {
@@ -7224,7 +7347,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 369
+            "line": 399
           }
         },
         {
@@ -7242,7 +7365,29 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 396
+            "line": 426
+          }
+        },
+        {
+          "name": "listParticipantsInChannel",
+          "params": [
+            {
+              "name": "guildId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "channelId",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "returns": "string[]",
+          "description": "List participant user IDs currently in a specific voice channel.",
+          "async": false,
+          "source": {
+            "file": "VoiceManager.ts",
+            "line": 99
           }
         },
         {
@@ -7263,7 +7408,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 219
+            "line": 249
           }
         },
         {
@@ -7284,7 +7429,29 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 213
+            "line": 243
+          }
+        },
+        {
+          "name": "subscribeChannelParticipants",
+          "params": [
+            {
+              "name": "channelId",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "opts",
+              "type": "{ autoResubscribe?: boolean; }",
+              "optional": true
+            }
+          ],
+          "returns": "LiveKitReceiveSubscription[]",
+          "description": "Subscribe to inbound audio for all known participants currently in a voice channel.\nOnly supported for LiveKit connections.",
+          "async": false,
+          "source": {
+            "file": "VoiceManager.ts",
+            "line": 113
           }
         },
         {
@@ -7305,7 +7472,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 256
+            "line": 286
           }
         },
         {
@@ -7329,7 +7496,7 @@
           "async": false,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 438
+            "line": 468
           }
         },
         {
@@ -7351,7 +7518,7 @@
           "async": true,
           "source": {
             "file": "VoiceManager.ts",
-            "line": 240
+            "line": 270
           }
         }
       ],
@@ -12924,12 +13091,32 @@
       "package": "@fluxerjs/types"
     },
     {
+      "name": "LiveKitAudioFrame",
+      "properties": [],
+      "source": {
+        "file": "LiveKitRtcConnection.ts",
+        "line": 193,
+        "path": "packages/voice/src/LiveKitRtcConnection.ts"
+      },
+      "package": "@fluxerjs/voice"
+    },
+    {
+      "name": "LiveKitReceiveSubscription",
+      "properties": [],
+      "source": {
+        "file": "LiveKitRtcConnection.ts",
+        "line": 201,
+        "path": "packages/voice/src/LiveKitRtcConnection.ts"
+      },
+      "package": "@fluxerjs/voice"
+    },
+    {
       "name": "LiveKitRtcConnectionEvents",
       "description": "LiveKit-specific: emitted when server sends leave (token expiry, server policy, etc.). Emitted before disconnect.",
       "properties": [],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 176,
+        "line": 181,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -13063,7 +13250,7 @@
       ],
       "source": {
         "file": "Message.ts",
-        "line": 30,
+        "line": 32,
         "path": "packages/fluxer-core/src/structures/Message.ts"
       },
       "package": "@fluxerjs/core"
@@ -13098,6 +13285,16 @@
         "path": "packages/util/src/MessageFlagsBitField.ts"
       },
       "package": "@fluxerjs/util"
+    },
+    {
+      "name": "MessagePayload",
+      "properties": [],
+      "source": {
+        "file": "Message.ts",
+        "line": 39,
+        "path": "packages/fluxer-core/src/structures/Message.ts"
+      },
+      "package": "@fluxerjs/core"
     },
     {
       "name": "MessagePayloadData",
@@ -13702,7 +13899,7 @@
       ],
       "source": {
         "file": "messageUtils.ts",
-        "line": 81,
+        "line": 79,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -13825,7 +14022,7 @@
       ],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 199,
+        "line": 223,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -13865,7 +14062,7 @@
       "properties": [],
       "source": {
         "file": "index.ts",
-        "line": 15,
+        "line": 17,
         "path": "packages/voice/src/index.ts"
       },
       "package": "@fluxerjs/voice"
