@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1771765440355
+    "date": 1771852076514
   },
   "package": "@fluxerjs/core",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -340,7 +340,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 348,
+        "line": 386,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -421,7 +421,18 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 106
+            "line": 107
+          }
+        },
+        {
+          "name": "canSendMessage",
+          "params": [],
+          "returns": "boolean",
+          "description": "Whether the bot can send messages in this channel.\nFor DMs: always true (when the channel exists).\nFor guild channels: checks ViewChannel and SendMessages permissions via guild.members.me.",
+          "async": false,
+          "source": {
+            "file": "Channel.ts",
+            "line": 126
           }
         },
         {
@@ -443,7 +454,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 46
+            "line": 47
           }
         },
         {
@@ -467,7 +478,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 75
+            "line": 76
           }
         },
         {
@@ -489,7 +500,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 92
+            "line": 93
           }
         },
         {
@@ -500,7 +511,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 32
+            "line": 33
           }
         },
         {
@@ -510,7 +521,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 41
+            "line": 42
           }
         },
         {
@@ -521,7 +532,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 27
+            "line": 28
           }
         },
         {
@@ -532,7 +543,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 37
+            "line": 38
           }
         },
         {
@@ -543,13 +554,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 116
+            "line": 117
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 25,
+        "line": 26,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -589,7 +600,7 @@
           "returns": "Promise<Channel>",
           "description": "Fetch a channel by ID from the API (or return from cache if present).",
           "examples": [
-            "const channel = await client.channels.fetch(channelId);\nif (channel?.isSendable()) await channel.send('Hello!');"
+            "const channel = await client.channels.fetch(channelId);\nif (channel?.isTextBased()) await channel.send('Hello!');"
           ],
           "async": true,
           "source": {
@@ -638,7 +649,7 @@
           "returns": "Promise<Channel>",
           "description": "Get a channel from cache or fetch from the API if not present.\nConvenience helper to avoid repeating `client.channels.get(id) ?? (await client.channels.fetch(id))`.",
           "examples": [
-            "const channel = await client.channels.resolve(message.channelId);\nif (channel?.isSendable()) await channel.send('Hello!');"
+            "const channel = await client.channels.resolve(message.channelId);\nif (channel?.isTextBased()) await channel.send('Hello!');"
           ],
           "async": true,
           "source": {
@@ -796,7 +807,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 241
+            "line": 243
           }
         },
         {
@@ -807,7 +818,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 435
+            "line": 468
           }
         },
         {
@@ -818,7 +829,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 413
+            "line": 445
           }
         },
         {
@@ -829,7 +840,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 258
+            "line": 260
           }
         },
         {
@@ -857,7 +868,7 @@
           "deprecated": "Use channel.messages.fetch(messageId). For IDs-only: (await client.channels.resolve(channelId))?.messages?.fetch(messageId)",
           "source": {
             "file": "Client.ts",
-            "line": 273
+            "line": 275
           }
         },
         {
@@ -874,7 +885,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 297
+            "line": 299
           }
         },
         {
@@ -890,7 +901,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 323
+            "line": 325
           }
         },
         {
@@ -901,7 +912,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 427
+            "line": 460
           }
         },
         {
@@ -919,7 +930,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 338
+            "line": 340
           }
         },
         {
@@ -943,7 +954,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 190
+            "line": 192
           }
         },
         {
@@ -965,7 +976,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 285
+            "line": 287
           }
         },
         {
@@ -989,7 +1000,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 319
+            "line": 321
           }
         }
       ],
@@ -1500,7 +1511,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 450
+            "line": 488
           }
         },
         {
@@ -1518,7 +1529,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 412
+            "line": 450
           }
         },
         {
@@ -1537,7 +1548,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 438
+            "line": 476
           }
         },
         {
@@ -1548,7 +1559,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 420
+            "line": 458
           }
         },
         {
@@ -1571,7 +1582,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 461
+            "line": 499
           }
         },
         {
@@ -1589,13 +1600,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 394
+            "line": 432
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 371,
+        "line": 409,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -2846,6 +2857,17 @@
       ],
       "methods": [
         {
+          "name": "canSendMessage",
+          "params": [],
+          "returns": "boolean",
+          "description": "Whether the bot can send messages in this channel.\nChecks ViewChannel and SendMessages via guild.members.me permissions.\nReturns false if guild or bot member not cached.",
+          "async": false,
+          "source": {
+            "file": "Channel.ts",
+            "line": 234
+          }
+        },
+        {
           "name": "createInvite",
           "params": [
             {
@@ -2860,7 +2882,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 166
+            "line": 177
           }
         },
         {
@@ -2878,7 +2900,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 143
+            "line": 154
           }
         },
         {
@@ -2896,7 +2918,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 263
+            "line": 301
           }
         },
         {
@@ -2913,7 +2935,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 221
+            "line": 259
           }
         },
         {
@@ -2930,7 +2952,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 231
+            "line": 269
           }
         },
         {
@@ -2954,7 +2976,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 199
+            "line": 210
           }
         },
         {
@@ -2965,7 +2987,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 188
+            "line": 199
           }
         },
         {
@@ -2976,13 +2998,30 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 155
+            "line": 166
+          }
+        },
+        {
+          "name": "send",
+          "params": [
+            {
+              "name": "options",
+              "type": "MessageSendOptions",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<Message>",
+          "description": "Send a message to this guild channel.\nWorks for text and announcement channels. Voice/category/link channels will fail at the API.",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 247
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 121,
+        "line": 132,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -4001,7 +4040,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 362,
+        "line": 400,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -4553,10 +4592,10 @@
         },
         {
           "name": "channel",
-          "type": "Channel | null",
+          "type": "DMChannel | GuildChannel | TextChannel | null",
           "readonly": true,
           "optional": false,
-          "description": "Channel where this message was sent. Resolved from cache; null if not cached (e.g. DM channel not in cache)."
+          "description": "Channel where this message was sent. Resolved from cache; null if not cached.\nMessages can only exist in text-based channels (text, DM, announcement), so this always has send() when non-null."
         },
         {
           "name": "channelId",
@@ -4721,7 +4760,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 231
+            "line": 236
           }
         },
         {
@@ -4732,7 +4771,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 249
+            "line": 254
           }
         },
         {
@@ -4749,7 +4788,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 257
+            "line": 262
           }
         },
         {
@@ -4767,7 +4806,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 210
+            "line": 215
           }
         },
         {
@@ -4781,7 +4820,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 244
+            "line": 249
           }
         },
         {
@@ -4805,7 +4844,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 341
+            "line": 346
           }
         },
         {
@@ -4822,7 +4861,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 281
+            "line": 286
           }
         },
         {
@@ -4833,7 +4872,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 266
+            "line": 271
           }
         },
         {
@@ -4851,7 +4890,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 296
+            "line": 301
           }
         },
         {
@@ -4862,7 +4901,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 320
+            "line": 325
           }
         },
         {
@@ -4886,7 +4925,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 307
+            "line": 312
           }
         },
         {
@@ -4904,7 +4943,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 328
+            "line": 333
           }
         },
         {
@@ -4925,7 +4964,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 171
+            "line": 176
           }
         },
         {
@@ -4936,7 +4975,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 94
+            "line": 99
           }
         },
         {
@@ -4952,7 +4991,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 286
+            "line": 291
           }
         },
         {
@@ -4963,7 +5002,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 102
+            "line": 107
           }
         },
         {
@@ -4984,7 +5023,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 147
+            "line": 152
           }
         },
         {
@@ -5011,7 +5050,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 160
+            "line": 165
           }
         },
         {
@@ -5022,7 +5061,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 272
+            "line": 277
           }
         }
       ],
@@ -6450,7 +6489,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 313
+            "line": 351
           }
         },
         {
@@ -6469,7 +6508,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 339
+            "line": 377
           }
         },
         {
@@ -6480,7 +6519,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 321
+            "line": 359
           }
         },
         {
@@ -6498,13 +6537,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 290
+            "line": 328
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 272,
+        "line": 310,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -6858,7 +6897,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 349,
+        "line": 387,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -10861,6 +10900,13 @@
           "readonly": false,
           "optional": true,
           "description": "Suppress the warning when intents are set (Fluxer does not support intents yet)."
+        },
+        {
+          "name": "waitForGuilds",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "When true, delay the Ready event until all guilds from READY (including unavailable) have been received via GUILD_CREATE. Default: false."
         },
         {
           "name": "WebSocket",
