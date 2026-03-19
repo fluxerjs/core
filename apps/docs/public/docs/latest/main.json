@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1772385348670
+    "date": 1773927822187
   },
   "package": "@fluxerjs/core",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -807,7 +807,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 252
+            "line": 254
           }
         },
         {
@@ -818,7 +818,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 521
+            "line": 534
           }
         },
         {
@@ -829,7 +829,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 498
+            "line": 507
           }
         },
         {
@@ -840,7 +840,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 269
+            "line": 271
           }
         },
         {
@@ -868,7 +868,7 @@
           "deprecated": "Use channel.messages.fetch(messageId). For IDs-only: (await client.channels.resolve(channelId))?.messages?.fetch(messageId)",
           "source": {
             "file": "Client.ts",
-            "line": 284
+            "line": 286
           }
         },
         {
@@ -885,7 +885,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 352
+            "line": 351
           }
         },
         {
@@ -901,7 +901,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 378
+            "line": 377
           }
         },
         {
@@ -912,7 +912,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 513
+            "line": 526
           }
         },
         {
@@ -930,7 +930,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 393
+            "line": 392
           }
         },
         {
@@ -954,7 +954,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 201
+            "line": 203
           }
         },
         {
@@ -977,7 +977,7 @@
           "deprecated": "Use client.channels.send(channelId, payload).",
           "source": {
             "file": "Client.ts",
-            "line": 297
+            "line": 299
           }
         },
         {
@@ -1001,7 +1001,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 374
+            "line": 373
           }
         }
       ],
@@ -3462,6 +3462,33 @@
           }
         },
         {
+          "name": "move",
+          "params": [
+            {
+              "name": "channelId",
+              "type": "string | null",
+              "optional": false,
+              "description": "The voice channel ID to move the member to, or null to disconnect"
+            },
+            {
+              "name": "connectionId",
+              "type": "string | null",
+              "optional": true,
+              "description": "Optional connection ID for the specific voice session (usually not needed)"
+            }
+          ],
+          "returns": "Promise<void>",
+          "description": "Move this member to a different voice channel or disconnect them from voice.\nRequires Move Members permission.",
+          "examples": [
+            "// Move member to a different voice channel\nawait member.move('123456789012345678');\n\n// Disconnect member from voice\nawait member.move(null);"
+          ],
+          "async": true,
+          "source": {
+            "file": "GuildMember.ts",
+            "line": 195
+          }
+        },
+        {
           "name": "permissionsIn",
           "params": [
             {
@@ -4761,7 +4788,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 264
+            "line": 272
           }
         },
         {
@@ -4772,7 +4799,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 282
+            "line": 290
           }
         },
         {
@@ -4789,7 +4816,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 290
+            "line": 298
           }
         },
         {
@@ -4807,7 +4834,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 243
+            "line": 251
           }
         },
         {
@@ -4821,7 +4848,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 277
+            "line": 285
           }
         },
         {
@@ -4845,7 +4872,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 374
+            "line": 382
           }
         },
         {
@@ -4862,7 +4889,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 314
+            "line": 322
           }
         },
         {
@@ -4873,7 +4900,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 299
+            "line": 307
           }
         },
         {
@@ -4891,7 +4918,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 329
+            "line": 337
           }
         },
         {
@@ -4902,7 +4929,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 353
+            "line": 361
           }
         },
         {
@@ -4926,7 +4953,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 340
+            "line": 348
           }
         },
         {
@@ -4944,7 +4971,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 361
+            "line": 369
           }
         },
         {
@@ -4997,7 +5024,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 319
+            "line": 327
           }
         },
         {
@@ -5067,7 +5094,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 305
+            "line": 313
           }
         }
       ],
@@ -8016,7 +8043,7 @@
           "async": false,
           "source": {
             "file": "WebSocketShard.ts",
-            "line": 257
+            "line": 258
           }
         },
         {
@@ -8032,7 +8059,7 @@
           "async": false,
           "source": {
             "file": "WebSocketShard.ts",
-            "line": 201
+            "line": 202
           }
         },
         {
@@ -8074,7 +8101,7 @@
           "async": false,
           "source": {
             "file": "WebSocketShard.ts",
-            "line": 252
+            "line": 253
           }
         },
         {
@@ -8090,7 +8117,7 @@
           "async": false,
           "source": {
             "file": "WebSocketShard.ts",
-            "line": 230
+            "line": 231
           }
         },
         {
@@ -8100,7 +8127,7 @@
           "async": false,
           "source": {
             "file": "WebSocketShard.ts",
-            "line": 245
+            "line": 246
           }
         }
       ],
