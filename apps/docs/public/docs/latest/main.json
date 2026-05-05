@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1775547206912
+    "date": 1777965195548
   },
   "package": "@fluxerjs/core",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -81,7 +81,7 @@
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 48
+            "line": 52
           }
         },
         {
@@ -98,7 +98,7 @@
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 39
+            "line": 41
           }
         },
         {
@@ -115,7 +115,7 @@
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 54
+            "line": 58
           }
         },
         {
@@ -126,7 +126,7 @@
           "async": false,
           "source": {
             "file": "AttachmentBuilder.ts",
-            "line": 64
+            "line": 68
           }
         }
       ],
@@ -817,7 +817,7 @@
           "async": false,
           "source": {
             "file": "ChatInputCommandInteraction.ts",
-            "line": 105
+            "line": 111
           }
         },
         {
@@ -833,7 +833,7 @@
           "async": false,
           "source": {
             "file": "ChatInputCommandInteraction.ts",
-            "line": 73
+            "line": 79
           }
         },
         {
@@ -849,7 +849,7 @@
           "async": false,
           "source": {
             "file": "ChatInputCommandInteraction.ts",
-            "line": 89
+            "line": 95
           }
         },
         {
@@ -866,7 +866,7 @@
           "async": false,
           "source": {
             "file": "ChatInputCommandInteraction.ts",
-            "line": 53
+            "line": 59
           }
         },
         {
@@ -882,7 +882,7 @@
           "async": false,
           "source": {
             "file": "ChatInputCommandInteraction.ts",
-            "line": 63
+            "line": 69
           }
         },
         {
@@ -899,13 +899,13 @@
           "async": false,
           "source": {
             "file": "ChatInputCommandInteraction.ts",
-            "line": 121
+            "line": 127
           }
         }
       ],
       "source": {
         "file": "ChatInputCommandInteraction.ts",
-        "line": 37,
+        "line": 40,
         "path": "packages/fluxer-core/src/structures/interactions/ChatInputCommandInteraction.ts"
       },
       "package": "@fluxerjs/core"
@@ -1004,7 +1004,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 293
+            "line": 298
           }
         },
         {
@@ -1015,7 +1015,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 617
+            "line": 657
           }
         },
         {
@@ -1026,7 +1026,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 590
+            "line": 629
           }
         },
         {
@@ -1048,7 +1048,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 223
+            "line": 228
           }
         },
         {
@@ -1069,7 +1069,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 224
+            "line": 229
           }
         },
         {
@@ -1090,7 +1090,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 225
+            "line": 230
           }
         },
         {
@@ -1101,7 +1101,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 326
+            "line": 331
           }
         },
         {
@@ -1112,7 +1112,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 310
+            "line": 315
           }
         },
         {
@@ -1123,7 +1123,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 318
+            "line": 323
           }
         },
         {
@@ -1151,7 +1151,7 @@
           "deprecated": "Use channel.messages.fetch(messageId). For IDs-only: (await client.channels.resolve(channelId))?.messages?.fetch(messageId)",
           "source": {
             "file": "Client.ts",
-            "line": 341
+            "line": 346
           }
         },
         {
@@ -1168,7 +1168,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 406
+            "line": 411
           }
         },
         {
@@ -1185,7 +1185,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 440
+            "line": 456
           }
         },
         {
@@ -1196,7 +1196,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 609
+            "line": 649
           }
         },
         {
@@ -1214,7 +1214,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 474
+            "line": 510
           }
         },
         {
@@ -1236,7 +1236,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 216
+            "line": 221
           }
         },
         {
@@ -1257,7 +1257,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 217
+            "line": 222
           }
         },
         {
@@ -1278,7 +1278,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 218
+            "line": 223
           }
         },
         {
@@ -1300,7 +1300,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 202
+            "line": 207
           }
         },
         {
@@ -1321,7 +1321,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 203
+            "line": 208
           }
         },
         {
@@ -1342,7 +1342,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 204
+            "line": 209
           }
         },
         {
@@ -1364,7 +1364,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 209
+            "line": 214
           }
         },
         {
@@ -1385,7 +1385,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 210
+            "line": 215
           }
         },
         {
@@ -1406,7 +1406,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 211
+            "line": 216
           }
         },
         {
@@ -1430,7 +1430,7 @@
           "async": true,
           "source": {
             "file": "Client.ts",
-            "line": 238
+            "line": 243
           }
         },
         {
@@ -1453,7 +1453,7 @@
           "deprecated": "Use client.channels.send(channelId, payload).",
           "source": {
             "file": "Client.ts",
-            "line": 354
+            "line": 359
           }
         },
         {
@@ -1477,7 +1477,7 @@
           "async": false,
           "source": {
             "file": "Client.ts",
-            "line": 432
+            "line": 437
           }
         }
       ],
@@ -4807,7 +4807,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 299
+            "line": 301
           }
         },
         {
@@ -4817,7 +4817,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 453
+            "line": 455
           }
         },
         {
@@ -4841,7 +4841,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 475
+            "line": 477
           }
         },
         {
@@ -4862,7 +4862,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 295
+            "line": 297
           }
         },
         {
@@ -4873,7 +4873,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1771
+            "line": 1784
           }
         },
         {
@@ -4884,7 +4884,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1758
+            "line": 1771
           }
         },
         {
@@ -4900,7 +4900,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 305
+            "line": 307
           }
         },
         {
@@ -4916,7 +4916,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 341
+            "line": 343
           }
         },
         {
@@ -4927,7 +4927,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 333
+            "line": 335
           }
         },
         {
@@ -4943,7 +4943,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 337
+            "line": 339
           }
         },
         {
@@ -4954,7 +4954,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 313
+            "line": 315
           }
         },
         {
@@ -4978,7 +4978,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 322
+            "line": 324
           }
         },
         {
@@ -4988,15 +4988,15 @@
               "name": "urlOrStream",
               "type": "string | NodeJS.ReadableStream",
               "optional": false,
-              "description": "Audio source: HTTP(S) URL to a WebM/Opus file, or a Node.js ReadableStream"
+              "description": "WebM/Opus HTTP(S) URL, `file://` URL, filesystem path, or ReadableStream"
             }
           ],
           "returns": "Promise<void>",
-          "description": "Play audio from a WebM/Opus URL or readable stream. Publishes to the LiveKit room as an audio track.",
+          "description": "Play audio from a WebM/Opus source. Publishes to the LiveKit room as an audio track.\n\nWhen `urlOrStream` is a string: `http(s)://` is fetched; `file://` or any other string is read\nfrom the local filesystem (path). Otherwise pass a Node.js ReadableStream.",
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1539
+            "line": 1544
           }
         },
         {
@@ -5012,7 +5012,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 461
+            "line": 463
           }
         },
         {
@@ -5039,7 +5039,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 588
+            "line": 590
           }
         },
         {
@@ -5061,7 +5061,7 @@
           "async": true,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1170
+            "line": 1172
           }
         },
         {
@@ -5078,7 +5078,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 328
+            "line": 330
           }
         },
         {
@@ -5089,7 +5089,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1741
+            "line": 1754
           }
         },
         {
@@ -5099,7 +5099,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 1714
+            "line": 1727
           }
         },
         {
@@ -5120,7 +5120,7 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 423
+            "line": 425
           }
         },
         {
@@ -5146,13 +5146,13 @@
           "async": false,
           "source": {
             "file": "LiveKitRtcConnection.ts",
-            "line": 345
+            "line": 347
           }
         }
       ],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 254,
+        "line": 256,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -6526,7 +6526,7 @@
           "async": false,
           "source": {
             "file": "RequestManager.ts",
-            "line": 85
+            "line": 89
           }
         },
         {
@@ -6543,7 +6543,7 @@
           "async": false,
           "source": {
             "file": "RequestManager.ts",
-            "line": 64
+            "line": 68
           }
         },
         {
@@ -6569,7 +6569,7 @@
           "async": true,
           "source": {
             "file": "RequestManager.ts",
-            "line": 103
+            "line": 107
           }
         },
         {
@@ -6585,7 +6585,7 @@
           "async": false,
           "source": {
             "file": "RequestManager.ts",
-            "line": 55
+            "line": 59
           }
         },
         {
@@ -6601,13 +6601,13 @@
           "async": true,
           "source": {
             "file": "RequestManager.ts",
-            "line": 80
+            "line": 84
           }
         }
       ],
       "source": {
         "file": "RequestManager.ts",
-        "line": 38,
+        "line": 42,
         "path": "packages/rest/src/RequestManager.ts"
       },
       "package": "@fluxerjs/rest"
@@ -7664,7 +7664,7 @@
           "async": true,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 111
+            "line": 113
           }
         },
         {
@@ -7675,7 +7675,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 419
+            "line": 434
           }
         },
         {
@@ -7686,7 +7686,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 400
+            "line": 415
           }
         },
         {
@@ -7696,7 +7696,7 @@
           "async": true,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 207
+            "line": 209
           }
         },
         {
@@ -7709,11 +7709,11 @@
             }
           ],
           "returns": "Promise<void>",
-          "description": "Play a direct WebM/Opus URL or stream. Fetches the URL (if string), demuxes with prism-media WebmDemuxer,\nand sends Opus packets to the voice connection. No FFmpeg or encoding; input must be WebM with Opus.",
+          "description": "Play a direct WebM/Opus source. When `urlOrStream` is a string:\n- `http://` / `https://` — fetched over the network\n- `file://` — read from the local filesystem\n- any other string — treated as a filesystem path (e.g. `./music/track.webm`)\n\nYou can also pass a Node.js Readable stream. Demuxes with prism-media WebmDemuxer; no FFmpeg;\ninput must be WebM with Opus.",
           "async": true,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 301
+            "line": 308
           }
         },
         {
@@ -7726,11 +7726,11 @@
             }
           ],
           "returns": "void",
-          "description": "Play a stream of raw Opus packets\nUses the same queue and 20ms pacing as play(). Use this for local files (MP3 → PCM → Opus) or other Opus sources.",
+          "description": "Play a stream of raw Opus packets\nUses the same queue and 20ms pacing as play(). Use this for raw Opus packet streams (e.g. MP3 → PCM → Opus pipelines) when you are not using WebM/Opus.",
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 261
+            "line": 263
           }
         },
         {
@@ -7746,7 +7746,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 367
+            "line": 382
           }
         },
         {
@@ -7767,7 +7767,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 218
+            "line": 220
           }
         },
         {
@@ -7793,7 +7793,7 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 223
+            "line": 225
           }
         },
         {
@@ -7804,13 +7804,13 @@
           "async": false,
           "source": {
             "file": "VoiceConnection.ts",
-            "line": 386
+            "line": 401
           }
         }
       ],
       "source": {
         "file": "VoiceConnection.ts",
-        "line": 69,
+        "line": 71,
         "path": "packages/voice/src/VoiceConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -8581,7 +8581,7 @@
         },
         {
           "name": "heartbeatInterval",
-          "type": "number | null",
+          "type": "NodeJS.Timeout | null",
           "readonly": false,
           "optional": false
         },
@@ -8613,7 +8613,7 @@
         },
         {
           "name": "reconnectTimeout",
-          "type": "number | null",
+          "type": "NodeJS.Timeout | null",
           "readonly": false,
           "optional": false
         },
@@ -11178,7 +11178,7 @@
       "properties": [
         {
           "name": "data",
-          "type": "any",
+          "type": "AttachmentData",
           "readonly": false,
           "optional": false
         },
@@ -11648,7 +11648,7 @@
           "type": "boolean",
           "readonly": false,
           "optional": true,
-          "description": "When true, delay the Ready event until all guilds from READY (including unavailable) have been received via GUILD_CREATE. Default: false."
+          "description": "When true, delay the Ready event until all guilds from READY (including unavailable) have been received via GUILD_CREATE.\nOther gateway dispatches (e.g. MESSAGE_CREATE) are queued and delivered after Ready so handlers can rely on post-Ready setup.\nGUILD_CREATE still runs during sync so the guild cache can finish loading. Default: false."
         },
         {
           "name": "WebSocket",
@@ -14107,7 +14107,7 @@
       "properties": [],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 194,
+        "line": 196,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -14117,7 +14117,7 @@
       "properties": [],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 202,
+        "line": 204,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -14128,7 +14128,7 @@
       "properties": [],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 182,
+        "line": 184,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -14669,7 +14669,7 @@
       "properties": [
         {
           "name": "data",
-          "type": "any",
+          "type": "Blob | ArrayBuffer | Uint8Array<ArrayBufferLike> | Buffer<ArrayBufferLike>",
           "readonly": false,
           "optional": false
         },
@@ -15074,7 +15074,7 @@
       ],
       "source": {
         "file": "LiveKitRtcConnection.ts",
-        "line": 224,
+        "line": 226,
         "path": "packages/voice/src/LiveKitRtcConnection.ts"
       },
       "package": "@fluxerjs/voice"
@@ -15103,7 +15103,7 @@
       ],
       "source": {
         "file": "VoiceConnection.ts",
-        "line": 62,
+        "line": 64,
         "path": "packages/voice/src/VoiceConnection.ts"
       },
       "package": "@fluxerjs/voice"
