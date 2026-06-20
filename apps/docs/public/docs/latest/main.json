@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1777965195548
+    "date": 1781981318065
   },
   "package": "@fluxerjs/core",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -403,7 +403,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 388,
+        "line": 400,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -484,7 +484,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 107
+            "line": 109
           }
         },
         {
@@ -495,7 +495,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 126
+            "line": 144
           }
         },
         {
@@ -517,7 +517,29 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 47
+            "line": 49
+          }
+        },
+        {
+          "name": "fetchRtcRegions",
+          "params": [],
+          "returns": "Promise<APIRtcRegion[]>",
+          "description": "Fetch available RTC regions for voice/video in this channel.\nGET /channels/{id}/rtc-regions",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 127
+          }
+        },
+        {
+          "name": "fetchSlowmode",
+          "params": [],
+          "returns": "Promise<APIChannelSlowmodeState>",
+          "description": "Fetch the current user's slowmode state in this channel.\nGET /channels/{id}/slowmode",
+          "async": true,
+          "source": {
+            "file": "Channel.ts",
+            "line": 135
           }
         },
         {
@@ -541,7 +563,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 76
+            "line": 78
           }
         },
         {
@@ -563,7 +585,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 93
+            "line": 95
           }
         },
         {
@@ -574,7 +596,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 33
+            "line": 35
           }
         },
         {
@@ -584,7 +606,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 42
+            "line": 44
           }
         },
         {
@@ -595,7 +617,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 28
+            "line": 30
           }
         },
         {
@@ -606,7 +628,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 38
+            "line": 40
           }
         },
         {
@@ -617,13 +639,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 117
+            "line": 119
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 26,
+        "line": 28,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -668,7 +690,7 @@
           "async": true,
           "source": {
             "file": "ChannelManager.ts",
-            "line": 56
+            "line": 55
           }
         },
         {
@@ -696,7 +718,7 @@
           "deprecated": "Use channel.messages.fetch(messageId). Prefer (await client.channels.resolve(channelId))?.messages?.fetch(messageId).",
           "source": {
             "file": "ChannelManager.ts",
-            "line": 99
+            "line": 98
           }
         },
         {
@@ -717,7 +739,7 @@
           "async": true,
           "source": {
             "file": "ChannelManager.ts",
-            "line": 43
+            "line": 42
           }
         },
         {
@@ -744,7 +766,7 @@
           "async": true,
           "source": {
             "file": "ChannelManager.ts",
-            "line": 134
+            "line": 133
           }
         },
         {
@@ -765,13 +787,13 @@
           "async": false,
           "source": {
             "file": "ChannelManager.ts",
-            "line": 25
+            "line": 24
           }
         }
       ],
       "source": {
         "file": "ChannelManager.ts",
-        "line": 17,
+        "line": 16,
         "path": "packages/fluxer-core/src/client/ChannelManager.ts"
       },
       "package": "@fluxerjs/core"
@@ -1988,7 +2010,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 491
+            "line": 500
           }
         },
         {
@@ -2006,7 +2028,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 453
+            "line": 462
           }
         },
         {
@@ -2025,7 +2047,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 479
+            "line": 488
           }
         },
         {
@@ -2036,7 +2058,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 461
+            "line": 470
           }
         },
         {
@@ -2059,7 +2081,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 502
+            "line": 511
           }
         },
         {
@@ -2067,7 +2089,7 @@
           "params": [
             {
               "name": "options",
-              "type": "MessageSendOptions",
+              "type": "string | MessageSendOptions",
               "optional": false,
               "description": "Text content or object with content, embeds, and/or files"
             }
@@ -2077,13 +2099,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 434
+            "line": 446
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 411,
+        "line": 423,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -3403,7 +3425,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 234
+            "line": 252
           }
         },
         {
@@ -3421,7 +3443,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 177
+            "line": 195
           }
         },
         {
@@ -3439,7 +3461,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 154
+            "line": 172
           }
         },
         {
@@ -3457,7 +3479,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 302
+            "line": 317
           }
         },
         {
@@ -3474,7 +3496,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 260
+            "line": 275
           }
         },
         {
@@ -3491,7 +3513,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 270
+            "line": 285
           }
         },
         {
@@ -3515,7 +3537,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 210
+            "line": 228
           }
         },
         {
@@ -3526,7 +3548,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 199
+            "line": 217
           }
         },
         {
@@ -3537,7 +3559,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 166
+            "line": 184
           }
         },
         {
@@ -3545,7 +3567,7 @@
           "params": [
             {
               "name": "options",
-              "type": "MessageSendOptions",
+              "type": "string | MessageSendOptions",
               "optional": false
             }
           ],
@@ -3554,13 +3576,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 247
+            "line": 265
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 132,
+        "line": 150,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -4152,6 +4174,27 @@
             "file": "GuildMemberManager.ts",
             "line": 30
           }
+        },
+        {
+          "name": "search",
+          "params": [
+            {
+              "name": "options",
+              "type": "APIGuildMemberSearchRequest",
+              "optional": false,
+              "description": "Search query, filters, and pagination"
+            }
+          ],
+          "returns": "Promise<APIGuildMemberSearchResponse>",
+          "description": "Search guild members. POST /guilds/{id}/members-search.",
+          "examples": [
+            "const { members } = await guild.members.search({ query: 'alex', limit: 25 });"
+          ],
+          "async": true,
+          "source": {
+            "file": "GuildMemberManager.ts",
+            "line": 103
+          }
         }
       ],
       "source": {
@@ -4645,7 +4688,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 402,
+        "line": 414,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -5365,7 +5408,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 272
+            "line": 300
           }
         },
         {
@@ -5376,7 +5419,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 290
+            "line": 318
           }
         },
         {
@@ -5393,7 +5436,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 298
+            "line": 326
           }
         },
         {
@@ -5411,7 +5454,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 251
+            "line": 272
           }
         },
         {
@@ -5425,7 +5468,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 285
+            "line": 313
           }
         },
         {
@@ -5449,7 +5492,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 382
+            "line": 410
           }
         },
         {
@@ -5466,7 +5509,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 322
+            "line": 350
           }
         },
         {
@@ -5477,7 +5520,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 307
+            "line": 335
           }
         },
         {
@@ -5495,7 +5538,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 337
+            "line": 365
           }
         },
         {
@@ -5506,7 +5549,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 361
+            "line": 389
           }
         },
         {
@@ -5530,7 +5573,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 348
+            "line": 376
           }
         },
         {
@@ -5548,7 +5591,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 369
+            "line": 397
           }
         },
         {
@@ -5569,12 +5612,12 @@
           "returns": "Promise<Message>",
           "description": "Reply to this message (shows as a reply in the client).",
           "examples": [
-            "await message.reply('Pong!');\nawait message.reply({ embeds: [embed] });\nawait message.reply('No ping!', { ping: false });\nawait message.reply({ content: 'Reply to other', replyTo: otherMessage });"
+            "await message.reply('Pong!');\nawait message.reply({ embeds: [embed] });\nawait message.reply('No ping!', { ping: false });\nawait message.reply({ content: 'Silent reply', allowedMentions: AllowedMentions.suppressReplyPing });\nawait message.reply({ content: 'Reply to other', replyTo: otherMessage });"
           ],
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 186
+            "line": 196
           }
         },
         {
@@ -5585,7 +5628,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 107
+            "line": 116
           }
         },
         {
@@ -5601,7 +5644,7 @@
           "async": false,
           "source": {
             "file": "Message.ts",
-            "line": 327
+            "line": 355
           }
         },
         {
@@ -5612,7 +5655,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 115
+            "line": 124
           }
         },
         {
@@ -5633,7 +5676,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 160
+            "line": 169
           }
         },
         {
@@ -5660,7 +5703,7 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 173
+            "line": 182
           }
         },
         {
@@ -5671,13 +5714,13 @@
           "async": true,
           "source": {
             "file": "Message.ts",
-            "line": 313
+            "line": 341
           }
         }
       ],
       "source": {
         "file": "Message.ts",
-        "line": 56,
+        "line": 65,
         "path": "packages/fluxer-core/src/structures/Message.ts"
       },
       "package": "@fluxerjs/core"
@@ -5851,7 +5894,73 @@
           "async": true,
           "source": {
             "file": "MessageManager.ts",
-            "line": 38
+            "line": 52
+          }
+        },
+        {
+          "name": "fetch",
+          "params": [
+            {
+              "name": "options",
+              "type": "FetchMessagesOptions",
+              "optional": false,
+              "description": "Pagination options"
+            }
+          ],
+          "returns": "Promise<Collection<string, Message>>",
+          "description": "Fetch multiple messages from this channel.\nGET /channels/{channel_id}/messages — supports limit, before, after, and around.\nReturns messages in reverse chronological order (newest first).",
+          "async": true,
+          "source": {
+            "file": "MessageManager.ts",
+            "line": 60
+          }
+        },
+        {
+          "name": "fetch",
+          "params": [
+            {
+              "name": "messageIdOrOptions",
+              "type": "string | FetchMessagesOptions",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<Message | Collection<string, Message>>",
+          "async": true,
+          "source": {
+            "file": "MessageManager.ts",
+            "line": 61
+          }
+        },
+        {
+          "name": "fetchMany",
+          "params": [
+            {
+              "name": "options",
+              "type": "FetchMessagesOptions",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<Collection<string, Message>>",
+          "async": true,
+          "source": {
+            "file": "MessageManager.ts",
+            "line": 91
+          }
+        },
+        {
+          "name": "fetchOne",
+          "params": [
+            {
+              "name": "messageId",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "returns": "Promise<Message>",
+          "async": true,
+          "source": {
+            "file": "MessageManager.ts",
+            "line": 70
           }
         },
         {
@@ -5869,13 +5978,13 @@
           "async": false,
           "source": {
             "file": "MessageManager.ts",
-            "line": 26
+            "line": 40
           }
         }
       ],
       "source": {
         "file": "MessageManager.ts",
-        "line": 15,
+        "line": 29,
         "path": "packages/fluxer-core/src/client/MessageManager.ts"
       },
       "package": "@fluxerjs/core"
@@ -5912,7 +6021,7 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 44
+            "line": 45
           }
         },
         {
@@ -5929,7 +6038,24 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 105
+            "line": 112
+          }
+        },
+        {
+          "name": "setAllowedMentions",
+          "params": [
+            {
+              "name": "allowedMentions",
+              "type": "APIAllowedMentions | null",
+              "optional": false
+            }
+          ],
+          "returns": "this",
+          "description": "Set allowed mentions (e.g. `{ replied_user: false }` to reply without pinging).",
+          "async": false,
+          "source": {
+            "file": "MessagePayload.ts",
+            "line": 89
           }
         },
         {
@@ -5946,7 +6072,7 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 53
+            "line": 54
           }
         },
         {
@@ -5963,7 +6089,7 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 25
+            "line": 26
           }
         },
         {
@@ -5980,7 +6106,7 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 33
+            "line": 34
           }
         },
         {
@@ -5997,7 +6123,7 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 94
+            "line": 101
           }
         },
         {
@@ -6014,7 +6140,7 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 69
+            "line": 70
           }
         },
         {
@@ -6031,7 +6157,7 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 88
+            "line": 95
           }
         },
         {
@@ -6042,13 +6168,13 @@
           "async": false,
           "source": {
             "file": "MessagePayload.ts",
-            "line": 100
+            "line": 107
           }
         }
       ],
       "source": {
         "file": "MessagePayload.ts",
-        "line": 19,
+        "line": 20,
         "path": "packages/builders/src/messages/MessagePayload.ts"
       },
       "package": "@fluxerjs/builders"
@@ -7102,7 +7228,7 @@
           "async": false,
           "source": {
             "file": "Channel.ts",
-            "line": 353
+            "line": 365
           }
         },
         {
@@ -7121,7 +7247,7 @@
           "deprecated": "Use channel.messages.fetch(messageId) instead.",
           "source": {
             "file": "Channel.ts",
-            "line": 379
+            "line": 391
           }
         },
         {
@@ -7132,7 +7258,7 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 361
+            "line": 373
           }
         },
         {
@@ -7140,7 +7266,7 @@
           "params": [
             {
               "name": "options",
-              "type": "MessageSendOptions",
+              "type": "string | MessageSendOptions",
               "optional": false,
               "description": "Text content or object with content, embeds, and/or files"
             }
@@ -7150,13 +7276,13 @@
           "async": true,
           "source": {
             "file": "Channel.ts",
-            "line": 329
+            "line": 344
           }
         }
       ],
       "source": {
         "file": "Channel.ts",
-        "line": 311,
+        "line": 326,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -7510,7 +7636,7 @@
       "methods": [],
       "source": {
         "file": "Channel.ts",
-        "line": 389,
+        "line": 401,
         "path": "packages/fluxer-core/src/structures/Channel.ts"
       },
       "package": "@fluxerjs/core"
@@ -8267,7 +8393,7 @@
           "async": false,
           "source": {
             "file": "Webhook.ts",
-            "line": 88
+            "line": 90
           }
         },
         {
@@ -8278,7 +8404,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 93
+            "line": 95
           }
         },
         {
@@ -8295,7 +8421,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 218
+            "line": 220
           }
         },
         {
@@ -8313,7 +8439,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 102
+            "line": 104
           }
         },
         {
@@ -8335,7 +8461,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 178
+            "line": 180
           }
         },
         {
@@ -8359,7 +8485,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 236
+            "line": 238
           }
         },
         {
@@ -8376,7 +8502,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 200
+            "line": 202
           }
         },
         {
@@ -8412,7 +8538,7 @@
           "async": false,
           "source": {
             "file": "Webhook.ts",
-            "line": 248
+            "line": 250
           }
         },
         {
@@ -8439,13 +8565,13 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 143
+            "line": 145
           }
         }
       ],
       "source": {
         "file": "Webhook.ts",
-        "line": 59,
+        "line": 61,
         "path": "packages/fluxer-core/src/structures/Webhook.ts"
       },
       "package": "@fluxerjs/core"
@@ -8786,6 +8912,28 @@
   ],
   "interfaces": [
     {
+      "name": "AllowedMentionsOptions",
+      "description": "SDK options for allowed mentions (camelCase). Converted to APIAllowedMentions on send.",
+      "properties": [],
+      "source": {
+        "file": "messageUtils.ts",
+        "line": 91,
+        "path": "packages/fluxer-core/src/util/messageUtils.ts"
+      },
+      "package": "@fluxerjs/core"
+    },
+    {
+      "name": "AllowedMentionType",
+      "description": "Mention types parsed from message content when sending.",
+      "properties": [],
+      "source": {
+        "file": "message.ts",
+        "line": 26,
+        "path": "packages/types/src/api/message.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
       "name": "AnyInteraction",
       "properties": [],
       "source": {
@@ -8794,6 +8942,43 @@
         "path": "packages/fluxer-core/src/structures/interactions/createInteraction.ts"
       },
       "package": "@fluxerjs/core"
+    },
+    {
+      "name": "APIAllowedMentions",
+      "description": "Controls which mentions trigger notifications. POST/PATCH message body.",
+      "properties": [
+        {
+          "name": "parse",
+          "type": "AllowedMentionType[]",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "replied_user",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true,
+          "description": "Whether to mention the author of the replied-to message."
+        },
+        {
+          "name": "roles",
+          "type": "string[]",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "users",
+          "type": "string[]",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "message.ts",
+        "line": 29,
+        "path": "packages/types/src/api/message.ts"
+      },
+      "package": "@fluxerjs/types"
     },
     {
       "name": "APIApplicationCommandInteraction",
@@ -9129,6 +9314,36 @@
       "source": {
         "file": "channel.ts",
         "line": 34,
+        "path": "packages/types/src/api/channel.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "APIChannelSlowmodeState",
+      "description": "Slowmode state from GET /channels/{id}/slowmode",
+      "properties": [
+        {
+          "name": "next_send_allowed_at",
+          "type": "string | null",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "rate_limit_per_user",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "retry_after_ms",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "channel.ts",
+        "line": 75,
         "path": "packages/types/src/api/channel.ts"
       },
       "package": "@fluxerjs/types"
@@ -10007,6 +10222,180 @@
       "package": "@fluxerjs/types"
     },
     {
+      "name": "APIGuildMemberSearchRequest",
+      "description": "Request body for POST /guilds/{id}/members-search",
+      "properties": [
+        {
+          "name": "is_bot",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "joined_at_gte",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "joined_at_lte",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "role_ids",
+          "type": "string[]",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "sort_by",
+          "type": "\"joinedAt\" | \"relevance\"",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "sort_order",
+          "type": "\"asc\" | \"desc\"",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "user_created_at_gte",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "user_created_at_lte",
+          "type": "number",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "guild.ts",
+        "line": 126,
+        "path": "packages/types/src/api/guild.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "APIGuildMemberSearchResponse",
+      "description": "Response from POST /guilds/{id}/members-search",
+      "properties": [
+        {
+          "name": "guild_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "indexing",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "members",
+          "type": "APIGuildMemberSearchResult[]",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "page_result_count",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "total_result_count",
+          "type": "number",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "guild.ts",
+        "line": 152,
+        "path": "packages/types/src/api/guild.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "APIGuildMemberSearchResult",
+      "description": "Single result from guild member search",
+      "properties": [
+        {
+          "name": "discriminator",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "global_name",
+          "type": "string | null",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "guild_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "nickname",
+          "type": "string | null",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "username",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "guild.ts",
+        "line": 141,
+        "path": "packages/types/src/api/guild.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
       "name": "APIGuildPartial",
       "properties": [
         {
@@ -10344,7 +10733,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 111,
+        "line": 123,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10467,7 +10856,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 75,
+        "line": 87,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10491,7 +10880,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 47,
+        "line": 59,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10520,7 +10909,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 31,
+        "line": 43,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10557,7 +10946,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 38,
+        "line": 50,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10623,7 +11012,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 53,
+        "line": 65,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10664,7 +11053,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 100,
+        "line": 112,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10729,7 +11118,7 @@
       ],
       "source": {
         "file": "message.ts",
-        "line": 25,
+        "line": 37,
         "path": "packages/types/src/api/message.ts"
       },
       "package": "@fluxerjs/types"
@@ -10797,6 +11186,36 @@
         "file": "role.ts",
         "line": 7,
         "path": "packages/types/src/api/role.ts"
+      },
+      "package": "@fluxerjs/types"
+    },
+    {
+      "name": "APIRtcRegion",
+      "description": "RTC region from GET /channels/{id}/rtc-regions",
+      "properties": [
+        {
+          "name": "emoji",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "readonly": false,
+          "optional": false
+        }
+      ],
+      "source": {
+        "file": "channel.ts",
+        "line": 68,
+        "path": "packages/types/src/api/channel.ts"
       },
       "package": "@fluxerjs/types"
     },
@@ -11903,6 +12322,46 @@
         "file": "UsersManager.ts",
         "line": 9,
         "path": "packages/fluxer-core/src/client/UsersManager.ts"
+      },
+      "package": "@fluxerjs/core"
+    },
+    {
+      "name": "FetchMessagesOptions",
+      "description": "Options for GET /channels/{id}/messages (list/paginate).",
+      "properties": [
+        {
+          "name": "after",
+          "type": "string",
+          "readonly": false,
+          "optional": true,
+          "description": "Return messages with IDs after this snowflake."
+        },
+        {
+          "name": "around",
+          "type": "string",
+          "readonly": false,
+          "optional": true,
+          "description": "Return messages around this snowflake."
+        },
+        {
+          "name": "before",
+          "type": "string",
+          "readonly": false,
+          "optional": true,
+          "description": "Return messages with IDs before this snowflake."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "readonly": false,
+          "optional": true,
+          "description": "Number of messages to return (1–100, default 50)."
+        }
+      ],
+      "source": {
+        "file": "MessageManager.ts",
+        "line": 10,
+        "path": "packages/fluxer-core/src/client/MessageManager.ts"
       },
       "package": "@fluxerjs/core"
     },
@@ -14171,7 +14630,7 @@
       ],
       "source": {
         "file": "messageUtils.ts",
-        "line": 75,
+        "line": 81,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -14246,6 +14705,13 @@
       "description": "Options for editing a message (content and/or embeds).",
       "properties": [
         {
+          "name": "allowedMentions",
+          "type": "AllowedMentionsOptions",
+          "readonly": false,
+          "optional": true,
+          "description": "Controls which mentions trigger notifications on edit."
+        },
+        {
           "name": "content",
           "type": "string",
           "readonly": false,
@@ -14262,7 +14728,7 @@
       ],
       "source": {
         "file": "Message.ts",
-        "line": 32,
+        "line": 33,
         "path": "packages/fluxer-core/src/structures/Message.ts"
       },
       "package": "@fluxerjs/core"
@@ -14273,7 +14739,7 @@
       "properties": [],
       "source": {
         "file": "messageUtils.ts",
-        "line": 14,
+        "line": 19,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -14303,7 +14769,7 @@
       "properties": [],
       "source": {
         "file": "Message.ts",
-        "line": 39,
+        "line": 42,
         "path": "packages/fluxer-core/src/structures/Message.ts"
       },
       "package": "@fluxerjs/core"
@@ -14312,6 +14778,12 @@
       "name": "MessagePayloadData",
       "description": "Data for a message payload (content, embeds, reply reference, etc.).",
       "properties": [
+        {
+          "name": "allowed_mentions",
+          "type": "APIAllowedMentions | null",
+          "readonly": false,
+          "optional": true
+        },
         {
           "name": "attachments",
           "type": "{ id: number; filename: string; description?: string | null; }[]",
@@ -14357,12 +14829,47 @@
       "package": "@fluxerjs/builders"
     },
     {
-      "name": "MessageSendOptions",
-      "description": "Options for sending a message (content, embeds, files). Used by Message.send, Channel.send, ChannelManager.send.\nEmbedBuilder instances are auto-converted to API format—no need to call .toJSON().",
+      "name": "MessagePostPayload",
+      "description": "REST post payload for POST /channels/{id}/messages.",
+      "properties": [
+        {
+          "name": "body",
+          "type": "SendBodyResult",
+          "readonly": false,
+          "optional": false
+        },
+        {
+          "name": "files",
+          "type": "ResolvedMessageFile[]",
+          "readonly": false,
+          "optional": true
+        }
+      ],
+      "source": {
+        "file": "messageUtils.ts",
+        "line": 195,
+        "path": "packages/fluxer-core/src/util/messageUtils.ts"
+      },
+      "package": "@fluxerjs/core"
+    },
+    {
+      "name": "MessageReplyTarget",
+      "description": "Target message for `replyTo` on send options.",
       "properties": [],
       "source": {
         "file": "messageUtils.ts",
-        "line": 87,
+        "line": 118,
+        "path": "packages/fluxer-core/src/util/messageUtils.ts"
+      },
+      "package": "@fluxerjs/core"
+    },
+    {
+      "name": "MessageSendOptions",
+      "description": "Options for sending a message. Used by Message.send, Channel.send, ChannelManager.send.",
+      "properties": [],
+      "source": {
+        "file": "messageUtils.ts",
+        "line": 144,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -14604,11 +15111,11 @@
           "type": "boolean",
           "readonly": false,
           "optional": true,
-          "description": "Whether to ping the replied-to user (default true). Use false to suppress the mention notification."
+          "description": "Whether to ping the replied-to user (default `true`).\nSet `false` to reply in-thread without notifying the author — one of the few JS SDKs\nthat exposes this via `allowed_mentions.replied_user` under the hood."
         },
         {
           "name": "replyTo",
-          "type": "Message | { channelId: string; messageId: string; }",
+          "type": "Message | MessageReplyTarget",
           "readonly": false,
           "optional": true,
           "description": "Reply to a different message instead of this one. Default: this message."
@@ -14688,7 +15195,7 @@
       ],
       "source": {
         "file": "messageUtils.ts",
-        "line": 7,
+        "line": 12,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -14921,8 +15428,14 @@
     },
     {
       "name": "SendBodyResult",
-      "description": "API-ready body from MessageSendOptions or text content (serializes EmbedBuilder, includes attachments when files present).",
+      "description": "API-ready body from MessageSendOptions (serializes EmbedBuilder, includes attachments when files present).",
       "properties": [
+        {
+          "name": "allowed_mentions",
+          "type": "APIAllowedMentions",
+          "readonly": false,
+          "optional": true
+        },
         {
           "name": "attachments",
           "type": "{ id: number; filename: string; title?: string | null; description?: string | null; flags?: number; }[]",
@@ -14942,16 +15455,45 @@
           "optional": true
         },
         {
+          "name": "favorite_meme_id",
+          "type": "string",
+          "readonly": false,
+          "optional": true
+        },
+        {
           "name": "flags",
           "type": "number",
           "readonly": false,
-          "optional": true,
-          "description": "Message flags (e.g. SuppressNotifications for reply without ping)."
+          "optional": true
+        },
+        {
+          "name": "message_reference",
+          "type": "APIMessageReference",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "nonce",
+          "type": "string",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "sticker_ids",
+          "type": "string[]",
+          "readonly": false,
+          "optional": true
+        },
+        {
+          "name": "tts",
+          "type": "boolean",
+          "readonly": false,
+          "optional": true
         }
       ],
       "source": {
         "file": "messageUtils.ts",
-        "line": 100,
+        "line": 175,
         "path": "packages/fluxer-core/src/util/messageUtils.ts"
       },
       "package": "@fluxerjs/core"
@@ -15209,7 +15751,7 @@
       "properties": [],
       "source": {
         "file": "Webhook.ts",
-        "line": 51,
+        "line": 53,
         "path": "packages/fluxer-core/src/structures/Webhook.ts"
       },
       "package": "@fluxerjs/core"
@@ -15218,6 +15760,13 @@
       "name": "WebhookSendOptions",
       "description": "Options for sending a message via webhook. Aligns with WebhookMessageRequest in the API.",
       "properties": [
+        {
+          "name": "allowedMentions",
+          "type": "AllowedMentionsOptions",
+          "readonly": false,
+          "optional": true,
+          "description": "Controls which mentions trigger notifications."
+        },
         {
           "name": "attachments",
           "type": "WebhookAttachmentMeta[]",
