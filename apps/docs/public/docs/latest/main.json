@@ -2,10 +2,10 @@
   "meta": {
     "generator": "fluxer-docgen",
     "version": "1",
-    "date": 1781981318065
+    "date": 1781982305716
   },
   "package": "@fluxerjs/core",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "packages": [
     "@fluxerjs/builders",
     "@fluxerjs/collection",
@@ -8421,7 +8421,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 220
+            "line": 219
           }
         },
         {
@@ -8461,7 +8461,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 180
+            "line": 179
           }
         },
         {
@@ -8485,7 +8485,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 238
+            "line": 237
           }
         },
         {
@@ -8502,7 +8502,7 @@
           "async": true,
           "source": {
             "file": "Webhook.ts",
-            "line": 202
+            "line": 201
           }
         },
         {
@@ -8538,7 +8538,7 @@
           "async": false,
           "source": {
             "file": "Webhook.ts",
-            "line": 250
+            "line": 249
           }
         },
         {
