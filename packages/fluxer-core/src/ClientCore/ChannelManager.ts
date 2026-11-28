@@ -11,14 +11,17 @@ import {
 import { ErrorCodes } from '../LibErrors/ErrorCodes.js';
 import { FluxerError } from '../LibErrors/FluxerError.js';
 import type { Client } from './Client.js';
+import { assertApiObjectWithId, dedupeFetch, normalizeSnowflakeId } from './Resolve.js';
 import { MessageManager } from './MessageManager.js';
 
 /**
  * Channel cache + fetch/send helpers.
  * Extends {@link LimitedCollection} (`.get()`, `.set()`, `.filter()`, …).
- * FIFO-evicts (and keeps guild indexes / message caches aligned) at `cache.channels`.
+ * LRU-evicts (and keeps guild indexes / message caches aligned) at `cache.channels`.
  */
 export class ChannelManager extends LimitedCollection<string, Channel> {
+  private readonly pendingFetches = new Map<string, Promise<Channel>>();
+
   constructor(private readonly client: Client) {
     super({
       maxSize: client.cache.limits.channels,
@@ -39,9 +42,11 @@ export class ChannelManager extends LimitedCollection<string, Channel> {
     return deleted;
   }
 
-  /** Retrieve from cache, otherwise {@link fetch}. */
+  /** Retrieve from cache (hydrating partial stubs), otherwise {@link fetch}. */
   async resolve(channelId: string): Promise<Channel> {
-    return this.get(channelId) ?? this.fetch(channelId);
+    const id = normalizeSnowflakeId(channelId, 'channels.resolve()');
+    const cached = this.get(id);
+    return cached && !cached.partial ? cached : this.fetch(id);
   }
 
   /**
@@ -55,11 +60,25 @@ export class ChannelManager extends LimitedCollection<string, Channel> {
    * @throws {@link FluxerError} with CHANNEL_NOT_FOUND if missing
    */
   async fetch(channelId: string, options?: { force?: boolean }): Promise<Channel> {
-    const cached = this.get(channelId);
-    if (cached && !options?.force) return cached;
+    const id = normalizeSnowflakeId(channelId, 'channels.fetch()');
+    const cached = this.get(id);
+    if (cached && !cached.partial && !options?.force) return cached;
+    return dedupeFetch(this.pendingFetches, id, async () => this.fetchFresh(id));
+  }
 
+  private async fetchFresh(channelId: string): Promise<Channel> {
     try {
-      const data = await this.client.rest.get<APIChannel>(Routes.channel(channelId));
+      const data = assertApiObjectWithId<APIChannel>(
+        await this.client.rest.get<APIChannel>(Routes.channel(channelId)),
+        'channels.fetch()',
+      );
+      // Hydrate a cached partial in place when the type is unchanged (identity-preserving).
+      const existing = this.get(channelId);
+      if (existing && existing.type === data.type) {
+        existing._patch(data);
+        putChannel(this.client, existing);
+        return existing;
+      }
       const guildId =
         'guild_id' in data ? (data as APIChannel & { guild_id?: string }).guild_id : undefined;
       if (guildId) {

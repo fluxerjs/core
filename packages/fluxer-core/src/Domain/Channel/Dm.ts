@@ -24,7 +24,9 @@ export class DMChannel extends TextCapable(Channel) {
     const full = data as APIChannel;
     this.lastMessageId = full.last_message_id ?? null;
     this.ownerId = full.owner_id ?? null;
-    this.recipients = (full.recipients ?? []).map((u: APIUser) => client.getOrCreateUser(u));
+    this.recipients = (full.recipients ?? [])
+      .filter((u: APIUser) => typeof u?.id === 'string')
+      .map((u: APIUser) => client.getOrCreateUser(u));
     this.nicks = full.nicks ?? {};
   }
 
@@ -40,7 +42,9 @@ export class DMChannel extends TextCapable(Channel) {
     }
     if ('owner_id' in full && full.owner_id !== undefined) this.ownerId = full.owner_id ?? null;
     if ('recipients' in full && full.recipients !== undefined) {
-      this.recipients = (full.recipients ?? []).map((u: APIUser) => this.client.getOrCreateUser(u));
+      this.recipients = (full.recipients ?? [])
+        .filter((u: APIUser) => typeof u?.id === 'string')
+        .map((u: APIUser) => this.client.getOrCreateUser(u));
     }
     if ('nicks' in full && full.nicks !== undefined) this.nicks = full.nicks ?? {};
   }

@@ -336,6 +336,42 @@ const ROUTE_OPENAPI: {
     call: () => Routes.streamPreview('key'),
   },
   searchMessages: { openapi: '/search/messages', call: () => Routes.searchMessages() },
+  channelMessageCrosspost: {
+    openapi: '/channels/{channel_id}/messages/{message_id}/crosspost',
+    call: () => Routes.channelMessageCrosspost(C, M),
+  },
+  channelMessageCrosspostSource: {
+    openapi: '/channels/{channel_id}/messages/{message_id}/crosspost-source',
+    call: () => Routes.channelMessageCrosspostSource(C, M),
+  },
+  channelFollowers: {
+    openapi: '/channels/{channel_id}/followers',
+    call: () => Routes.channelFollowers(C),
+  },
+  channelFollowerStats: {
+    openapi: '/channels/{channel_id}/follower-stats',
+    call: () => Routes.channelFollowerStats(C),
+  },
+  channelPostData: {
+    openapi: '/channels/{channel_id}/post-data',
+    call: () => Routes.channelPostData(C),
+  },
+  discoveryCategories: {
+    openapi: '/discovery/categories',
+    call: () => Routes.discoveryCategories(),
+  },
+  discoveryGuilds: { openapi: '/discovery/guilds', call: () => Routes.discoveryGuilds() },
+  emojiSource: { openapi: '/emojis/{emoji_id}/source', call: () => Routes.emojiSource(E) },
+  stickerSource: {
+    openapi: '/stickers/{sticker_id}/source',
+    call: () => Routes.stickerSource(S),
+  },
+  experiments: { openapi: '/experiments', call: () => Routes.experiments() },
+  attachmentsRefreshUrls: {
+    openapi: '/attachments/refresh-urls',
+    call: () => Routes.attachmentsRefreshUrls(),
+  },
+  instanceBadges: { openapi: '/instance/badges', call: () => Routes.instanceBadges() },
 
   oauth2ApplicationBot: {
     openapi: '/oauth2/applications/{id}/bot',

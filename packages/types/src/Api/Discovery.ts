@@ -56,3 +56,83 @@ export interface RESTPatchAPIGuildDiscoveryJSONBody {
   /** Custom tags. */
   custom_tags?: string[];
 }
+
+/** One discovery category from GET /discovery/categories. */
+export interface APIDiscoveryCategory {
+  id: number;
+  name: string;
+}
+
+/** One guild in GET /discovery/guilds results. */
+export interface APIDiscoveryGuild {
+  id: Snowflake;
+  name: string;
+  icon?: string | null;
+  banner?: string | null;
+  description?: string | null;
+  category_type: number;
+  custom_tags: string[];
+  member_count: number;
+  online_count: number;
+  features: string[];
+  badge_ids: string[];
+  verification_level: number;
+  primary_language?: string | null;
+  visits_enabled?: boolean;
+}
+
+/** Response from GET /discovery/guilds. */
+export interface APIDiscoveryGuildList {
+  guilds: APIDiscoveryGuild[];
+  total: number;
+  category_counts: Array<{ category_type: number; count: number }>;
+}
+
+/** Options for GET /discovery/guilds. */
+export interface APIDiscoveryGuildSearchOptions {
+  query?: string;
+  category?: string | number;
+  language?: string;
+  tag?: string;
+  sort_by?: string;
+  limit?: number;
+  offset?: number;
+}
+
+/** Source guild for a crossposted message or a guild expression. */
+export interface APIExpressionSourceGuild {
+  id: Snowflake;
+  name: string;
+  icon: string | null;
+  features: string[];
+}
+
+/** Response from GET /channels/{id}/messages/{id}/crosspost-source. */
+export interface APICrosspostSource {
+  guild: {
+    id: Snowflake;
+    name: string;
+    icon?: string | null;
+    banner?: string | null;
+    description: string | null;
+    features: string[];
+    badge_ids: string[];
+    approximate_member_count: number | null;
+    approximate_presence_count: number | null;
+    discoverable: boolean;
+  };
+}
+
+/** Response from GET /experiments. Assignments are experiment-specific. */
+export interface APIExperimentAssignments {
+  poll_interval_seconds: number;
+  poll_jitter_percent: number;
+  assignments: Record<string, unknown>;
+}
+
+/** Response from GET /instance/badges. */
+export interface APIInstanceBadges {
+  version: string;
+  badges: Array<import('./Instance.js').APIInstanceGuildBadge>;
+  next: string | null;
+}

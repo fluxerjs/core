@@ -4,7 +4,7 @@ import type { Logger, LogLevel } from '@fluxerjs/util';
 import type { PresenceUpdateOptions } from '../ClientCore/SdkOptions/Presence.js';
 
 /**
- * Optional cache size limits (FIFO eviction when exceeded).
+ * Optional cache size limits (LRU eviction when exceeded).
  *
  * | Value | Meaning |
  * |-------|---------|

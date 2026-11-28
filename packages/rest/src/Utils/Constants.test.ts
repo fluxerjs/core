@@ -10,7 +10,7 @@ import {
 
 describe('rest constants', () => {
   it('DEFAULT_API points to Fluxer API', () => {
-    expect(DEFAULT_API).toBe('https://api.fluxer.app');
+    expect(DEFAULT_API).toBe('https://fluxer.com/api');
   });
 
   it('DEFAULT_LOCALE is en-US', () => {

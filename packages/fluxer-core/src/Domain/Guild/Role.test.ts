@@ -21,6 +21,8 @@ function createRole(
       position: 0,
       hoist: false,
       mentionable: false,
+      unicode_emoji: null,
+      icon: null,
     },
     'guild1',
   );

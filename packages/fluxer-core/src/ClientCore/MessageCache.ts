@@ -9,7 +9,7 @@ export interface MessageCacheStats {
 type MessageLimit = number | false;
 
 /**
- * Per-channel message cache with FIFO eviction.
+ * Per-channel message cache with FIFO eviction (oldest messages first).
  *
  * - `false` limit → caching disabled
  * - `Infinity` / unbounded → no per-channel cap
@@ -42,6 +42,11 @@ export class MessageCache {
     if (!this.caches) this.caches = new Map();
 
     let cache = this.caches.get(channelId);
+    if (cache) {
+      // Promote hot channels so the channel-limit eviction drops cold ones first.
+      this.caches.delete(channelId);
+      this.caches.set(channelId, cache);
+    }
     if (!cache) {
       const channelLimit = this.getChannelLimit();
       if (Number.isFinite(channelLimit) && channelLimit > 0 && this.caches.size >= channelLimit) {

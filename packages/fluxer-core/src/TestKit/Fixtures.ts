@@ -84,6 +84,7 @@ export function fixtureInstance(overrides: Partial<APIInstance> = {}): APIInstan
     },
     push: { public_vapid_key: null },
     app_public: {},
+    age_policy: { geos: [] },
     ...rest,
   };
 }
@@ -98,6 +99,7 @@ export function fixtureGuild(overrides: Partial<APIGuild> = {}): APIGuild {
     owner_id: '100000000000000001',
     afk_timeout: 300,
     features: [],
+    badge_ids: [],
     verification_level: 0,
     mfa_level: 0,
     nsfw_level: 0,
@@ -135,6 +137,8 @@ export function fixtureRole(overrides: Partial<APIRole> = {}): APIRole {
     permissions: '0',
     hoist: false,
     mentionable: false,
+    unicode_emoji: null,
+    icon: null,
     ...overrides,
   };
 }

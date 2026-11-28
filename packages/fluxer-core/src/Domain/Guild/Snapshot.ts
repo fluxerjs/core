@@ -90,6 +90,7 @@ export function upsertGuildFromSnapshot(
   if (resources.members !== undefined) mergeMembers(guild, resources.members);
   if (resources.emojis !== undefined) syncEmojis(guild, resources.emojis);
   if (resources.stickers !== undefined) syncStickers(guild, resources.stickers);
+  if (resources.channels !== undefined) guild.partial = false;
 
   return { guild, created, recovered };
 }

@@ -653,7 +653,8 @@ export interface GatewayVoiceStatesSyncData {
 
 /** VOICE_SERVER_UPDATE — media grant for the requesting session. */
 export interface GatewayVoiceServerUpdateDispatchData {
-  token: string;
+  /** LiveKit access token. Absent on a peer-to-peer grant. */
+  token?: string;
   /**
    * Guild ID for a guild voice channel.
    * Omitted for private calls; read grant scope from this field.
@@ -661,7 +662,12 @@ export interface GatewayVoiceServerUpdateDispatchData {
   guild_id?: Snowflake;
   /** Channel the grant is for. */
   channel_id?: Snowflake;
-  endpoint: string | null;
+  /** LiveKit `ws://` or `wss://` URL. Absent/null on a peer-to-peer grant. */
+  endpoint?: string | null;
+  /** True on a peer-to-peer grant (connect to peers over WebRTC, no media server). */
+  p2p?: boolean;
+  /** STUN servers for peer connections (peer-to-peer grants only). */
+  ice_servers?: Array<{ urls: string[] }>;
   /** Connection ID for subsequent voice state updates (Fluxer). */
   connection_id?: string | null;
   /** End-to-end encryption key when the channel is E2EE. */
@@ -692,6 +698,28 @@ export interface GatewayEntranceSoundPlayDispatchData {
   url: string;
   duration_ms: number;
   content_type: string;
+}
+
+/** GUILD_HEALTH_UPDATE — a connected guild became degraded or recovered. */
+export interface GatewayGuildHealthUpdateDispatchData {
+  guild_id: Snowflake;
+  degraded: boolean;
+}
+
+/** VOICE_SIGNAL — signalling message from another peer-to-peer voice connection. */
+export interface GatewayVoiceSignalDispatchData {
+  guild_id?: Snowflake;
+  channel_id: Snowflake;
+  /** Connection ID of the sender. */
+  from: string;
+  user_id: Snowflake;
+  /** Signalling message exactly as the sender sent it. */
+  data: Record<string, unknown>;
+}
+
+/** OPERATOR_PASS_UPDATE — current user's Operator Passes/offers changed (hosted only). */
+export interface GatewayOperatorPassUpdateDispatchData {
+  [key: string]: unknown;
 }
 
 /** GUILD_EMOJIS_UPDATE — emoji list for a guild changed. */

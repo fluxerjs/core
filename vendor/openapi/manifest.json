@@ -1,10 +1,10 @@
 {
-  "sourceUrl": "https://api.fluxer.app/openapi.json",
+  "sourceUrl": "https://fluxer.com/api/openapi.json",
   "openapi": "3.1.0",
   "apiVersion": "1.0.0",
   "title": "Fluxer API",
-  "fetchedAt": "2026-10-08T10:21:59.095Z",
-  "sha256": "90cffb13ece4c15664d8168bf95dd2999f13fcc49a4053481fc532fdf888a8fd",
-  "pathCount": 302,
-  "schemaCount": 604
+  "fetchedAt": "2026-11-28T01:28:13.146Z",
+  "sha256": "8452e2b4be34c734b5d661950d08b7a61550401e0f70d37d37aca0f9c312af08",
+  "pathCount": 363,
+  "schemaCount": 754
 }

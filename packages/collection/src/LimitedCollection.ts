@@ -7,7 +7,7 @@ export interface LimitedCollectionOptions<K, V> {
    * @default Infinity
    */
   maxSize?: number;
-  /** Called after an entry is FIFO-evicted to make room for a new key. */
+  /** Called after an entry is evicted as least-recently-used to make room for a new key. */
   onEvict?: (key: K, value: V) => void;
 }
 
@@ -18,7 +18,9 @@ function resolveMaxSize(maxSize: number | undefined): number {
 }
 
 /**
- * {@link Collection} with optional FIFO eviction when a new key is inserted at capacity.
+ * {@link Collection} with optional LRU eviction when a new key is inserted at capacity.
+ * Reads and updates promote an entry to most-recently-used (bounded collections only),
+ * so hot cache entries are not evicted ahead of cold ones.
  *
  * Construction is Map-safe: options are never passed to `super()`, so subclasses can call
  * `super({ maxSize, onEvict })` without Map treating the options object as an iterable.
@@ -41,15 +43,26 @@ export class LimitedCollection<K, V> extends Collection<K, V> {
     return Number.isFinite(this.maxSize);
   }
 
+  /** Look up an entry, promoting it to most-recently-used when bounded. */
+  override get(key: K): V | undefined {
+    const value = super.get(key);
+    if (value !== undefined && this.bounded && !this._evicting && this.size > 1) {
+      // Reinsert at the tail (most-recently-used end).
+      super.delete(key);
+      super.set(key, value);
+    }
+    return value;
+  }
+
   /**
-   * Insert or update an entry. When at capacity and `key` is new, the oldest entry is
-   * removed (FIFO by Map insertion order) and `onEvict` is invoked if set.
+   * Insert or update an entry. When at capacity and `key` is new, the
+   * least-recently-used entry is removed and `onEvict` is invoked if set.
    */
   override set(key: K, value: V): this {
     if (this.bounded && this.size >= this.maxSize && !this.has(key) && !this._evicting) {
       const firstKey = this.keys().next().value as K | undefined;
       if (firstKey !== undefined) {
-        const firstValue = this.get(firstKey)!;
+        const firstValue = super.get(firstKey)!;
         this._evicting = true;
         try {
           super.delete(firstKey);
@@ -59,6 +72,7 @@ export class LimitedCollection<K, V> extends Collection<K, V> {
         }
       }
     }
+    if (this.bounded && this.has(key)) super.delete(key);
     return super.set(key, value);
   }
 

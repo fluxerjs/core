@@ -221,7 +221,26 @@ export class TextChannel extends TextCapable(GuildChannel) {
  * A guild announcement channel (type 5).
  * Same fields and slowmode as a text channel. Published messages are copied into channels that follow it.
  */
-export class AnnouncementChannel extends TextChannel {}
+export class AnnouncementChannel extends TextChannel {
+  /**
+   * Follow this announcement channel into `webhookChannelId` (a channel in a guild
+   * where the bot can manage webhooks). Published messages are copied there.
+   */
+  async follow(webhookChannelId: string): Promise<import('@fluxerjs/types').APIFollowedChannel> {
+    return this.client.rest.post<import('@fluxerjs/types').APIFollowedChannel>(
+      Routes.channelFollowers(this.id),
+      { body: { webhook_channel_id: webhookChannelId }, auth: true },
+    );
+  }
+
+  /** Fetch follower counts for this announcement channel. */
+  async fetchFollowerStats(): Promise<import('@fluxerjs/types').APIChannelFollowerStats> {
+    return this.client.rest.get<import('@fluxerjs/types').APIChannelFollowerStats>(
+      Routes.channelFollowerStats(this.id),
+      { auth: true },
+    );
+  }
+}
 
 /** A category channel (container for organizing channels). */
 export class CategoryChannel extends GuildChannel {}
@@ -252,6 +271,8 @@ export class VoiceChannel extends TextCapable(GuildChannel) {
   voiceConnectionLimit?: number | null;
   /** RTC region override for this channel. */
   rtcRegion?: string | null;
+  /** Whether voice in this channel is peer-to-peer (`rtc_p2p`). */
+  rtcP2p?: boolean;
 
   constructor(client: Client, data: APIChannel) {
     super(client, data);
@@ -266,6 +287,7 @@ export class VoiceChannel extends TextCapable(GuildChannel) {
     this.userLimit = data.user_limit ?? null;
     this.voiceConnectionLimit = data.voice_connection_limit ?? null;
     this.rtcRegion = data.rtc_region ?? null;
+    this.rtcP2p = data.rtc_p2p ?? false;
   }
 
   /**
@@ -294,6 +316,7 @@ export class VoiceChannel extends TextCapable(GuildChannel) {
       this.voiceConnectionLimit = data.voice_connection_limit ?? null;
     }
     if ('rtc_region' in data) this.rtcRegion = data.rtc_region ?? null;
+    if ('rtc_p2p' in data) this.rtcP2p = data.rtc_p2p ?? false;
   }
 }
 

@@ -86,6 +86,8 @@ describe('X-Audit-Log-Reason mutations', () => {
       position: 1,
       hoist: false,
       mentionable: false,
+      unicode_emoji: null,
+      icon: null,
     });
     await guild.createRole({ name: 'mod', reason });
     expect(post).toHaveBeenCalledWith(Routes.guildRoles('g1'), {
@@ -104,6 +106,8 @@ describe('X-Audit-Log-Reason mutations', () => {
         position: 1,
         hoist: false,
         mentionable: false,
+        unicode_emoji: null,
+        icon: null,
       },
       'g1',
     );
@@ -115,6 +119,8 @@ describe('X-Audit-Log-Reason mutations', () => {
       position: 1,
       hoist: false,
       mentionable: false,
+      unicode_emoji: null,
+      icon: null,
     });
     await role.edit({ name: 'staff', reason });
     expect(patch).toHaveBeenCalledWith(Routes.guildRole('g1', 'r1'), {

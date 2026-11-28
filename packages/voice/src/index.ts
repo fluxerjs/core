@@ -6,6 +6,12 @@ export {
   type VideoPlayOptions,
 } from './LiveKitRtcConnection.js';
 export { VoiceConnection, type VoiceConnectionEvents } from './VoiceConnection.js';
+export {
+  buildLiveKitUrlForRtcSdk,
+  defaultVoiceScheme,
+  isLiveKitEndpoint,
+  resolveLiveKitToken,
+} from './Livekit.js';
 export { VoiceManager, type VoiceManagerOptions, type VoiceStateMap } from './VoiceManager.js';
 
 import type { Client, VoiceChannel } from '@fluxerjs/core';

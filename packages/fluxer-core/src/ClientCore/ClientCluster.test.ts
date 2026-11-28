@@ -89,9 +89,9 @@ describe('ClientCluster (beta)', () => {
     const cluster = new ClientCluster({ suppressBetaWarning: true });
     const rt = await cluster.add({ id: 'hosted', token: 'token-hosted' });
     expect(rt.id).toBe('hosted');
-    expect(rt.client.instance.endpoints.api).toBe('https://web.fluxer.app/api');
-    expect(rt.client.instance.endpoints.api_public).toBe('https://api.fluxer.app');
-    expect(rt.client.rest.baseUrl).toBe('https://api.fluxer.app/v1');
+    expect(rt.client.instance.endpoints.api).toBe('https://fluxer.com/api');
+    expect(rt.client.instance.endpoints.api_public).toBe('https://fluxer.com/api');
+    expect(rt.client.rest.baseUrl).toBe('https://fluxer.com/api/v1');
     expect(rt.client.rest.token).toBe('token-hosted');
     expect(cluster.size).toBe(1);
     expect(cluster.has('hosted')).toBe(true);

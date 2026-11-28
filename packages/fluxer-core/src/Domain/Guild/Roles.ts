@@ -28,6 +28,8 @@ export async function createRole(guild: Guild, options: RoleCreateOptions = {}):
 /** Fetch all roles and refresh the guild role cache. */
 export async function fetchRoles(guild: Guild): Promise<Role[]> {
   const data = await guild.client.rest.get<APIRole[]>(Routes.guildRoles(guild.id));
+  if (!Array.isArray(data))
+    throw new TypeError('guild.fetchRoles() received an invalid API payload (expected an array)');
   return data.map((r) => cacheRole(guild, r));
 }
 

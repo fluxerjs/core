@@ -21,8 +21,10 @@ export interface APIRole {
   hoist: boolean;
   /** Whether the role can be mentioned. */
   mentionable: boolean;
-  /** Unicode emoji for the role (if no custom icon). */
-  unicode_emoji?: string | null;
+  /** Unicode emoji for the role (if no custom icon), or null. */
+  unicode_emoji: string | null;
+  /** Role icon image hash, or null. */
+  icon: string | null;
 }
 
 /** Request body for POST /guilds/{id}/roles (create role). All fields optional. */

@@ -164,3 +164,13 @@ export function isUploadedAttachment(
 ): a is RESTPostAPIMessageUploadedAttachment {
   return 'upload_filename' in a && typeof a.upload_filename === 'string';
 }
+
+/** Request body for POST /attachments/refresh-urls. */
+export interface RESTRefreshAttachmentUrlsBody {
+  attachment_urls: string[];
+}
+
+/** Response from POST /attachments/refresh-urls (one entry per requested URL, in order). */
+export interface APIRefreshAttachmentUrlsResponse {
+  refreshed_urls: Array<{ original: string; refreshed: string }>;
+}

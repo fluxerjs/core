@@ -1,6 +1,6 @@
 {
   "name": "fluxer-core-monorepo",
-  "version": "3.1.0",
+  "version": "3.4.0",
   "private": true,
   "license": "Apache-2.0",
   "description": "@fluxerjs SDK monorepo",
@@ -39,7 +39,7 @@
     "typecheck:packages": "pnpm exec tsc -b packages/types packages/util packages/collection packages/rest packages/ws packages/builders packages/fluxer-core packages/voice packages/sharding packages/sharding-redis --pretty false",
     "typecheck:tests": "pnpm exec tsc -p tsconfig.tests.json --pretty false",
     "typecheck": "pnpm run typecheck:packages && pnpm run typecheck:tests",
-    "gate:pre-merge": "pnpm run format:check && pnpm run lint && pnpm run check:casing && pnpm run openapi:check && pnpm run check:boundaries && pnpm run generate:types && pnpm run typecheck && pnpm run test:all",
+    "gate:pre-merge": "pnpm run format:check && pnpm run lint && pnpm run check:casing && pnpm run check:patch-guards && pnpm run openapi:check && pnpm run check:boundaries && pnpm run generate:types && pnpm run typecheck && pnpm run test:all",
     "generate:emoji": "pnpm exec tsx scripts/generate-emoji-shortcodes.ts",
     "generate:docs": "pnpm exec tsx scripts/generate-docs.ts",
     "docs:generate": "turbo run generate:docs",
@@ -48,7 +48,8 @@
     "docs:preview": "pnpm --filter @fluxerjs/docs start",
     "publish:packages": "node scripts/publish-ordered.js",
     "publish:packages:all": "pnpm run build && pnpm -r publish --no-git-checks --filter '!./examples'",
-    "check:casing": "pnpm exec tsx scripts/check-import-casing.ts"
+    "check:casing": "pnpm exec tsx scripts/check-import-casing.ts",
+    "check:patch-guards": "pnpm exec tsx scripts/check-patch-guards.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.3",

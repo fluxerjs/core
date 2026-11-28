@@ -44,6 +44,14 @@ import {
   resolveClientEmoji,
   bulkFetchMessages as runBulkFetchMessages,
   fetchApplication as runFetchApplication,
+  fetchChannelPostData as runFetchChannelPostData,
+  fetchDiscoveryCategories as runFetchDiscoveryCategories,
+  fetchEmojiSource as runFetchEmojiSource,
+  fetchExperiments as runFetchExperiments,
+  fetchInstanceBadges as runFetchInstanceBadges,
+  fetchStickerSource as runFetchStickerSource,
+  refreshAttachmentUrls as runRefreshAttachmentUrls,
+  searchDiscoveryGuilds as runSearchDiscoveryGuilds,
   fetchEmojiMetadata as runFetchEmojiMetadata,
   fetchGatewayInfo as runFetchGatewayInfo,
   fetchInstance as runFetchInstance,
@@ -192,7 +200,7 @@ export class Client extends EventEmitter {
    * Wires REST from `endpoints.api_public`. `endpoints.api` / `api_client` stay on the instance for inspection.
    * Does not log in. Call {@link login} with a token afterward.
    *
-   * @param origin - Origin used only to fetch discovery (e.g. `https://fluxer.app` or `https://my.instance`)
+   * @param origin - Origin used only to fetch discovery (e.g. `https://fluxer.com` or `https://my.instance`)
    * @param options - Client options (must not conflict with discovered `endpoints.api_public`)
    * @param connectOptions - Optional abort signal for the discovery request
    */
@@ -300,6 +308,60 @@ export class Client extends EventEmitter {
    */
   fetchStickerMetadata(stickerId: string): Promise<APIStickerMetadata> {
     return runFetchStickerMetadata(this, stickerId);
+  }
+
+  /** Fetch the source guild of a custom emoji. */
+  fetchEmojiSource(emojiId: string): Promise<import('@fluxerjs/types').APIExpressionSourceGuild> {
+    return runFetchEmojiSource(this, emojiId);
+  }
+
+  /** Fetch the source guild of a custom sticker. */
+  fetchStickerSource(
+    stickerId: string,
+  ): Promise<import('@fluxerjs/types').APIExpressionSourceGuild> {
+    return runFetchStickerSource(this, stickerId);
+  }
+
+  /** List discovery categories. */
+  fetchDiscoveryCategories(): Promise<import('@fluxerjs/types').APIDiscoveryCategory[]> {
+    return runFetchDiscoveryCategories(this);
+  }
+
+  /** Search discoverable guilds. */
+  searchDiscoveryGuilds(
+    options?: import('@fluxerjs/types').APIDiscoveryGuildSearchOptions,
+  ): Promise<import('@fluxerjs/types').APIDiscoveryGuildList> {
+    return runSearchDiscoveryGuilds(this, options);
+  }
+
+  /** Fetch experiment assignments for this account. */
+  fetchExperiments(): Promise<import('@fluxerjs/types').APIExperimentAssignments> {
+    return runFetchExperiments(this);
+  }
+
+  /** Refresh expiring attachment CDN URLs. */
+  refreshAttachmentUrls(
+    attachmentUrls: string[],
+  ): Promise<import('@fluxerjs/types').APIRefreshAttachmentUrlsResponse> {
+    return runRefreshAttachmentUrls(this, attachmentUrls);
+  }
+
+  /** List instance custom guild badges (`GET /instance/badges`). */
+  fetchInstanceBadges(options?: {
+    ids?: string;
+    after?: string;
+    limit?: number;
+    version?: string;
+  }): Promise<import('@fluxerjs/types').APIInstanceBadges> {
+    return runFetchInstanceBadges(this, options);
+  }
+
+  /** Fetch forum/media thread post data for a channel. */
+  fetchChannelPostData(
+    channelId: string,
+    threadIds: string[],
+  ): Promise<import('@fluxerjs/types').APIThreadPostDataResponse> {
+    return runFetchChannelPostData(this, channelId, threadIds);
   }
 
   /**
@@ -428,6 +490,9 @@ export class Client extends EventEmitter {
    * @internal
    */
   getOrCreateUser(data: APIUserPartial): User {
+    if (!data || typeof data.id !== 'string' || data.id.length === 0) {
+      throw new TypeError('getOrCreateUser() requires user data with a non-empty string id');
+    }
     const existing = this.users.get(data.id);
     if (existing) {
       existing._patch(data);

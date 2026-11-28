@@ -200,3 +200,96 @@ export async function searchMessages(
   });
   return toMessageSearchResponse(data);
 }
+
+export function fetchEmojiSource(
+  client: Client,
+  emojiId: string,
+): Promise<import('@fluxerjs/types').APIExpressionSourceGuild> {
+  return client.rest.get<import('@fluxerjs/types').APIExpressionSourceGuild>(
+    Routes.emojiSource(emojiId),
+    { auth: true },
+  );
+}
+
+export function fetchStickerSource(
+  client: Client,
+  stickerId: string,
+): Promise<import('@fluxerjs/types').APIExpressionSourceGuild> {
+  return client.rest.get<import('@fluxerjs/types').APIExpressionSourceGuild>(
+    Routes.stickerSource(stickerId),
+    { auth: true },
+  );
+}
+
+export function fetchDiscoveryCategories(
+  client: Client,
+): Promise<import('@fluxerjs/types').APIDiscoveryCategory[]> {
+  return client.rest.get<import('@fluxerjs/types').APIDiscoveryCategory[]>(
+    Routes.discoveryCategories(),
+    { auth: true },
+  );
+}
+
+export function searchDiscoveryGuilds(
+  client: Client,
+  options: import('@fluxerjs/types').APIDiscoveryGuildSearchOptions = {},
+): Promise<import('@fluxerjs/types').APIDiscoveryGuildList> {
+  const params = new URLSearchParams();
+  if (options.query !== undefined) params.set('query', options.query);
+  if (options.category !== undefined) params.set('category', String(options.category));
+  if (options.language !== undefined) params.set('language', options.language);
+  if (options.tag !== undefined) params.set('tag', options.tag);
+  if (options.sort_by !== undefined) params.set('sort_by', options.sort_by);
+  if (options.limit !== undefined) params.set('limit', String(options.limit));
+  if (options.offset !== undefined) params.set('offset', String(options.offset));
+  const qs = params.toString();
+  return client.rest.get<import('@fluxerjs/types').APIDiscoveryGuildList>(
+    qs ? `${Routes.discoveryGuilds()}?${qs}` : Routes.discoveryGuilds(),
+    { auth: true },
+  );
+}
+
+export function fetchExperiments(
+  client: Client,
+): Promise<import('@fluxerjs/types').APIExperimentAssignments> {
+  return client.rest.get<import('@fluxerjs/types').APIExperimentAssignments>(Routes.experiments(), {
+    auth: true,
+  });
+}
+
+export function refreshAttachmentUrls(
+  client: Client,
+  attachmentUrls: string[],
+): Promise<import('@fluxerjs/types').APIRefreshAttachmentUrlsResponse> {
+  return client.rest.post<import('@fluxerjs/types').APIRefreshAttachmentUrlsResponse>(
+    Routes.attachmentsRefreshUrls(),
+    { body: { attachment_urls: attachmentUrls }, auth: true },
+  );
+}
+
+export function fetchInstanceBadges(
+  client: Client,
+  options: { ids?: string; after?: string; limit?: number; version?: string } = {},
+): Promise<import('@fluxerjs/types').APIInstanceBadges> {
+  const params = new URLSearchParams();
+  if (options.ids !== undefined) params.set('ids', options.ids);
+  if (options.after !== undefined) params.set('after', options.after);
+  if (options.limit !== undefined) params.set('limit', String(options.limit));
+  if (options.version !== undefined) params.set('version', options.version);
+  const qs = params.toString();
+  return client.rest.get<import('@fluxerjs/types').APIInstanceBadges>(
+    qs ? `${Routes.instanceBadges()}?${qs}` : Routes.instanceBadges(),
+    { auth: false },
+  );
+}
+
+export function fetchChannelPostData(
+  client: Client,
+  channelId: string,
+  threadIds: string[],
+): Promise<import('@fluxerjs/types').APIThreadPostDataResponse> {
+  return client.rest.post<import('@fluxerjs/types').APIThreadPostDataResponse>(
+    Routes.channelPostData(channelId),
+    { body: { thread_ids: threadIds }, auth: true },
+  );
+}

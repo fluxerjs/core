@@ -15,7 +15,7 @@ ignoredOptionalDependencies:
 
 overrides:
   tar: '>=7.5.21'
-  minimatch: '>=10.2.3'
+  minimatch: '>=11.0.1'
   ws: '>=8.21.0'
   brace-expansion: '>=5.0.12'
   postcss: '>=8.5.29'
@@ -28,5 +28,5 @@ overrides:
   'vite@^7.0.0': '7.3.5'
   js-yaml: '>=3.15.1 <4'
   yaml: '>=2.8.3'
-  undici: '>=7.29.0'
-  next: '^15.5.27'
+  undici: '>=8.12.2'
+  next: '^15.5.29'

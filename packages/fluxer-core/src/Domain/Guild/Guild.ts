@@ -62,6 +62,11 @@ export class Guild extends Base {
   readonly id: string;
   /** Whether the guild is currently available through the gateway. */
   available = true;
+  /**
+   * True when only guild metadata is known (e.g. created from `GET /guilds/{id}`)
+   * and nested channels/roles have not been synced yet. `guilds.resolve()` hydrates partial guilds.
+   */
+  partial = true;
   /** Guild name. */
   name: string;
   /** Icon hash (use {@link iconURL} to get full CDN URL). */
@@ -381,6 +386,11 @@ export class Guild extends Base {
   /** Ban a user from the guild. Requires Ban Members. `banDurationSeconds`: 0 = permanent. */
   ban(userId: string, options?: GuildBanOptions): Promise<void> {
     return moderation.ban(this, userId, options);
+  }
+
+  /** Fetch a single ban by user ID. Requires Ban Members. */
+  fetchBan(userId: string): Promise<GuildBan> {
+    return moderation.fetchBan(this, userId);
   }
 
   /** Fetch all bans in this guild. Requires Ban Members. */

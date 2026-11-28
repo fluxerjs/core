@@ -1,0 +1,221 @@
+---
+title: Upgrading to 3.4
+description: Breaking changes and upgrade steps from Fluxer.js 3.3 to 3.4.
+category: upgrading
+order: -2
+---
+
+For bots already on 3.3. New to Fluxer? Start with [Installation](/guides/installation/). On an older 3.x release? Read [Upgrading to 3.1](/guides/upgrading-to-3-1/) first, then return here.
+
+3.4 moves the default hosted endpoints to `fluxer.com`, makes partial cache entries hydrate before they are returned, validates IDs passed to `resolve` / `fetch`, switches bounded caches to LRU eviction, and runs gateway dispatch handlers in order. Release notes: [Changelog](/changelog/#3.4.0).
+
+## Install
+
+All `@fluxerjs/*` packages are aligned at 3.4.0. Set every `@fluxerjs/*` dependency you have to `^3.4.0`, then install:
+
+```json
+{
+  "dependencies": {
+    "@fluxerjs/core": "^3.4.0",
+    "@fluxerjs/voice": "^3.4.0"
+  }
+}
+```
+
+```bash
+pnpm install
+```
+
+Bump `rest`, `ws`, `types`, `util`, `builders`, `collection`, and `sharding` the same way if they are direct dependencies. Aligning every `@fluxerjs/*` package at `^3.4.0` avoids duplicate package copies and mismatched types.
+
+## Breaking-change index
+
+| Change | What to do |
+| --- | --- |
+| Default endpoints moved to `fluxer.com` | Replace hardcoded `api.fluxer.app`, `gateway.fluxer.app`, `web.fluxer.app`, `docs.fluxer.app`. Prefer `Client.fromDiscovery(domain)` |
+| `@fluxerjs/types` fields now required | Add `icon` / `unicode_emoji` to `APIRole`, `badge_ids` to `APIGuild`, `age_policy` to `APIInstance` in fixtures and mocks |
+| Manager `resolve` / `fetch` validate IDs | Stop passing empty, `"undefined"`, `"null"`, or numeric snowflakes. Pass IDs as strings |
+| Partial cache entries hydrate before return | Check `partial` where you read the cache directly; `channels.fetch` now returns the cached instance |
+| `LimitedCollection` is LRU, not FIFO | Do not rely on insertion order when iterating bounded caches |
+| Gateway handlers run sequentially per client | Keep async handlers fast or move slow work off the handler |
+| P2P voice channels rejected fast | Catch the error and use a LiveKit backed channel |
+
+## Default endpoints moved to fluxer.com
+
+Hosted `fluxer.app` endpoints shut down on 1 November 2027. 3.4 changes the defaults ahead of that date:
+
+| | 3.3 default | 3.4 default |
+| --- | --- | --- |
+| REST | `https://api.fluxer.app` | `https://fluxer.com/api` |
+| Gateway | `wss://gateway.fluxer.app` | `wss://gateway.fluxer.com` |
+
+If you never set an endpoint, upgrading is enough. If you hardcoded any `fluxer.app` host in `Client` options, `rest.api`, `.env` files, allowlists or firewall rules, or webhook URLs, update it.
+
+The REST base includes the `/api` prefix. Versioned routes live at `https://fluxer.com/api/v1`, not `https://fluxer.com/v1`.
+
+```javascript
+import { Client } from '@fluxerjs/core';
+
+// Before (3.3, hardcoded)
+const client = new Client({
+  rest: { api: 'https://api.fluxer.app' },
+});
+
+// After: drop the override and use the default
+const client2 = new Client();
+
+// Or, better, read endpoints from GET /.well-known/fluxer
+const client3 = await Client.fromDiscovery('https://fluxer.com');
+```
+
+See [Discovery](/guides/discovery/).
+
+### Self-hosted instances
+
+Nothing to change if you already pass your instance endpoints or call `Client.fromDiscovery` with your own domain. The defaults only changed for hosted Fluxer, and the 1 November 2027 deadline only applies to the hosted `fluxer.app` endpoints.
+
+## TypeScript type changes
+
+Some fields in `@fluxerjs/types` are now required. Values from the API already include them, so this mostly affects objects you build by hand in tests, fixtures, and mocks.
+
+| Type | Now required |
+| --- | --- |
+| `APIRole` | `icon` (`string \| null`), `unicode_emoji` (`string \| null`) |
+| `APIGuild` | `badge_ids` |
+| `APIInstance` | `age_policy` |
+
+```javascript
+const roleFixture = {
+  id: '123456789012345678',
+  name: 'Moderator',
+  // ...existing fields
+  icon: null,
+  unicode_emoji: null,
+};
+```
+
+## ID validation in resolve / fetch
+
+Manager `resolve` and `fetch` (users, guilds, channels, members, messages) now throw a `TypeError` for:
+
+- an empty ID
+- the strings `"undefined"` or `"null"`
+- a JavaScript number above `Number.MAX_SAFE_INTEGER`
+
+Before 3.4 these silently missed the cache or queried the wrong ID. The error tells you to pass snowflakes as strings.
+
+```javascript
+// Throws in 3.4: precision already lost, wrong ID
+await client.users.fetch(123456789012345678);
+
+// Throws in 3.4: interpolated undefined
+await client.users.fetch(`${maybeUserId}`);
+
+// Correct
+if (userId) {
+  const user = await client.users.fetch(String(userId));
+}
+```
+
+Audit places where an ID may be `undefined` (optional command args, missing message references, parsed JSON) before it reaches `resolve` or `fetch`.
+
+## Partial cache entries
+
+Partial cache entries are no longer returned as if they were complete.
+
+- `User` gained `user.partial` and `user.fetch()`.
+- `Channel` gained `channel.partial`.
+- `Guild` gained `guild.partial`.
+- `users.resolve`, `channels.resolve`, and `guilds.resolve` hydrate partial entries from REST before returning.
+
+This fixes a bug where `await client.users.resolve(id)` could return an Unknown stub with `undefined` fields, depending on gateway event order.
+
+```javascript
+const cached = client.users.get(userId);
+if (cached?.partial) {
+  await cached.fetch();
+}
+
+// Or let resolve hydrate it for you
+const user = await client.users.resolve(userId);
+console.log(user.username);
+```
+
+Behavior notes:
+
+- `channels.fetch` on a cached channel now patches it in place and returns the same instance, instead of a new one. Code that compared old and new objects to detect changes needs another approach.
+- `guilds.resolve` on a metadata-only guild also syncs its channels and roles. `guilds.fetch` alone stays metadata-only.
+
+See [Caching](/guides/caching/).
+
+## LRU eviction in LimitedCollection
+
+Bounded caches in `@fluxerjs/collection` now evict the least recently used entry instead of the oldest inserted one. Both `get` and `set` promote an entry.
+
+```javascript
+import { LimitedCollection } from '@fluxerjs/collection';
+
+const cache = new LimitedCollection({ maxSize: 2 });
+cache.set('a', 1);
+cache.set('b', 2);
+cache.get('a'); // promotes 'a'
+cache.set('c', 3); // evicts 'b' (3.3 evicted 'a')
+```
+
+Map iteration order for bounded caches now reflects recent use, not insertion order. Do not use `first()` / `last()` or iteration order as "oldest" / "newest" on these caches.
+
+## Sequential gateway dispatch
+
+Gateway dispatch handlers now run sequentially per client, in gateway order. With `gatewayDeferHandlers: false`, handlers still run immediately when the queue is idle, but a slow async handler now delays later dispatches for that client instead of overlapping with them.
+
+```javascript
+import { Events } from '@fluxerjs/core';
+
+client.on(Events.MessageCreate, async (message) => {
+  // Avoid long awaits here: they delay every later event for this client
+  void runSlowJob(message).catch(console.error);
+});
+```
+
+## Peer-to-peer voice channels
+
+`@fluxerjs/voice` now detects peer-to-peer channels (`rtc_p2p`) and rejects the join right away with a clear error, instead of timing out after 20 seconds. P2P is still not supported. Check `VoiceChannel.rtcP2p` and use a LiveKit backed channel.
+
+```javascript
+if (channel.rtcP2p) {
+  return message.reply('This channel uses peer-to-peer voice, which bots cannot join.');
+}
+```
+
+## New features
+
+Not required for the upgrade, but available in 3.4:
+
+- `Guild.fetchBan(userId)` fetches a single ban. See [Bans](/guides/bans/).
+- `Message.crosspost()` and `message.fetchCrosspostSource()` for announcement channels.
+- `AnnouncementChannel.follow(webhookChannelId)` and `fetchFollowerStats()`.
+- Client helpers: `fetchEmojiSource`, `fetchStickerSource`, `fetchDiscoveryCategories`, `searchDiscoveryGuilds`, `fetchExperiments`, `refreshAttachmentUrls`, `fetchInstanceBadges`, `fetchChannelPostData`.
+- New gateway events: `Events.GuildHealthUpdate` (guild degraded or recovered), `Events.VoiceSignal` (peer-to-peer signalling, wire shaped), `Events.OperatorPassUpdate` (hosted only).
+- Domain additions: `Role.icon`, `VoiceChannel.rtcP2p`.
+- Wider instance discovery types: `endpoints` may include `api_transport`, `upload_relay`, and `docs`. The discovery document may include `notice`, `guild_badges`, `voice_origins`, and more feature flags. Older self-hosted instances that omit the new endpoint keys still parse.
+
+```javascript
+import { Events } from '@fluxerjs/core';
+
+const ban = await guild.fetchBan(userId);
+console.log(ban.reason);
+
+client.on(Events.GuildHealthUpdate, (data) => {
+  console.log('Guild health changed', data);
+});
+```
+
+### Voice on self-hosted instances
+
+- Schemeless voice endpoints follow the instance API scheme (`http` becomes `ws`, `https` becomes `wss`).
+- Path prefixes such as `/livekit` are preserved.
+- Access tokens embedded as `?access_token=` in the endpoint URL are honored.
+- New helpers `resolveLiveKitToken` and `defaultVoiceScheme` are exported from `@fluxerjs/voice`.
+- Joining fails fast when discovery reports `features.voice_enabled` as `false`.
+
+See [Voice](/guides/voice/) and [Multi-instance](/guides/multi-instance/).

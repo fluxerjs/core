@@ -37,12 +37,16 @@ export class User extends Base {
   /** Banner hash for profile. */
   banner: string | null;
 
+  /** True when this user was created from an ID-only stub and not yet hydrated from REST/gateway. */
+  partial: boolean;
+
   constructor(client: Client, data: APIUserPartial & { banner?: string | null }) {
     super();
     this.client = client;
     this.id = data.id;
-    this.username = data.username;
-    this.discriminator = data.discriminator;
+    this.partial = typeof data.username !== 'string' || data.username.length === 0;
+    this.username = data.username ?? 'Unknown';
+    this.discriminator = data.discriminator ?? '0';
     this.globalName = data.global_name ?? null;
     this.avatar = data.avatar ?? null;
     this.bot = !!data.bot;
@@ -54,13 +58,20 @@ export class User extends Base {
 
   /** @internal */
   _patch(data: APIUserPartial & { banner?: string | null }): void {
-    this.username = data.username;
-    this.discriminator = data.discriminator;
-    this.globalName = data.global_name ?? null;
-    this.avatar = data.avatar ?? null;
+    // Partial payloads (e.g. ID-only stubs) must never clobber known fields with undefined.
+    if (data.username !== undefined) this.username = data.username;
+    if (data.discriminator !== undefined) this.discriminator = data.discriminator;
+    if (data.global_name !== undefined) this.globalName = data.global_name ?? null;
+    if (data.avatar !== undefined) this.avatar = data.avatar ?? null;
     if (data.avatar_color !== undefined) this.avatarColor = data.avatar_color;
     if (data.flags !== undefined) this.flags = data.flags;
     if (data.banner !== undefined) this.banner = data.banner;
+    if (typeof data.username === 'string' && data.username.length > 0) this.partial = false;
+  }
+
+  /** Fetch the full user from REST when this instance is a partial stub. */
+  async fetch(): Promise<User> {
+    return this.client.users.fetch(this.id, { force: true });
   }
 
   private cdnOpts(): { mediaBase: string; staticCdnBase: string } {

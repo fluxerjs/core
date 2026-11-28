@@ -3,6 +3,7 @@ import { type APIGuildMember, type APIGuildMemberSearchResponse, Routes } from '
 import type { Guild } from '../Domain/Guild/Guild.js';
 import { GuildMember } from '../Domain/Guild/GuildMember.js';
 import type { GuildMemberSearchPayload } from './EventPayloads.js';
+import { assertApiArray, dedupeFetch, normalizeSnowflakeId } from './Resolve.js';
 import { type GuildMemberSearchOptions, toMemberSearchBody } from './SdkOptions/index.js';
 
 /** Options for single-member {@link GuildMemberManager.fetch}. */
@@ -24,6 +25,8 @@ export interface FetchGuildMembersOptions {
  * Extends LimitedCollection so you can use .get(), .set(), .filter(), etc.
  */
 export class GuildMemberManager extends LimitedCollection<string, GuildMember> {
+  private readonly pendingFetches = new Map<string, Promise<GuildMember>>();
+
   constructor(private readonly guild: Guild) {
     super({ maxSize: guild.client.cache.limits.members });
   }
@@ -39,7 +42,10 @@ export class GuildMemberManager extends LimitedCollection<string, GuildMember> {
    * console.log(member.displayName);
    */
   async resolve(userId: string): Promise<GuildMember> {
-    return this.get(userId) ?? this.fetch(userId);
+    const id = normalizeSnowflakeId(userId, 'members.resolve()');
+    // A cached member whose user is only an ID-only stub is not a real hit.
+    const cached = this.get(id);
+    return cached && !cached.user.partial ? cached : this.fetch(id);
   }
 
   /**
@@ -85,10 +91,11 @@ export class GuildMemberManager extends LimitedCollection<string, GuildMember> {
     userIdOrOptions?: string | FetchGuildMembersOptions,
     options?: FetchGuildMemberOptions,
   ): Promise<GuildMember | GuildMember[]> {
-    if (typeof userIdOrOptions === 'string') {
-      const cached = this.get(userIdOrOptions);
-      if (cached && !options?.force) return cached;
-      return this.guild.fetchMember(userIdOrOptions);
+    if (typeof userIdOrOptions === 'string' || typeof userIdOrOptions === 'number') {
+      const id = normalizeSnowflakeId(userIdOrOptions, 'members.fetch()');
+      const cached = this.get(id);
+      if (cached && !cached.user.partial && !options?.force) return cached;
+      return dedupeFetch(this.pendingFetches, id, async () => this.guild.fetchMember(id));
     }
     return this.fetchMany(userIdOrOptions);
   }
@@ -99,9 +106,13 @@ export class GuildMemberManager extends LimitedCollection<string, GuildMember> {
     if (options?.after) params.set('after', options.after);
     const qs = params.toString();
     const url = Routes.guildMembers(this.guild.id) + (qs ? `?${qs}` : '');
-    const data = await this.guild.client.rest.get<APIGuildMember[]>(url, { auth: true });
+    const data = assertApiArray<APIGuildMember>(
+      await this.guild.client.rest.get<APIGuildMember[]>(url, { auth: true }),
+      'members.fetch()',
+    );
     const members: GuildMember[] = [];
     for (const m of data) {
+      if (!m?.user?.id) continue;
       const member = new GuildMember(
         this.guild.client,
         { ...m, guild_id: this.guild.id },

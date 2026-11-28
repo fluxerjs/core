@@ -115,7 +115,7 @@ export class VoiceConnection extends EventEmitter {
     server: GatewayVoiceServerUpdateDispatchData,
     state: GatewayVoiceStateUpdateDispatchData,
   ): Promise<void> {
-    this._token = server.token;
+    this._token = server.token ?? null;
     const raw = (server.endpoint ?? '').trim();
     this._sessionId = state.session_id ?? null;
     if (!raw || !this._token || !this._sessionId) {
@@ -125,12 +125,27 @@ export class VoiceConnection extends EventEmitter {
     // Endpoint may be a full URL (path + query, e.g. wss://host/rtc?access_token=...) or host[/path]
     let wsUrl: string;
     if (raw.includes('?')) {
-      // Full stream URL: use as-is, ensure wss
-      wsUrl = /^wss?:\/\//i.test(raw) ? raw : raw.replace(/^https?:\/\//i, 'wss://');
-      if (!/^wss?:\/\//i.test(wsUrl)) wsUrl = `wss://${wsUrl}`;
+      // Full stream URL: use as-is (map http->ws / https->wss, keep explicit ws/wss).
+      wsUrl = /^wss?:\/\//i.test(raw)
+        ? raw
+        : /^https:/i.test(raw)
+          ? raw.replace(/^https:/i, 'wss:')
+          : /^http:/i.test(raw)
+            ? raw.replace(/^http:/i, 'ws:')
+            : `${/^http:\/\//i.test(this.client.instance.endpoints.api_public) ? 'ws' : 'wss'}://${raw}`;
     } else {
+      // Preserve an explicit ws/http scheme so self-hosted instances without TLS still connect;
+      // schemeless hosts follow the instance API scheme (http -> ws, otherwise wss).
+      const scheme =
+        /^wss:/i.test(raw) || /^https:/i.test(raw)
+          ? 'wss'
+          : /^ws:/i.test(raw) || /^http:/i.test(raw)
+            ? 'ws'
+            : /^http:\/\//i.test(this.client.instance.endpoints.api_public)
+              ? 'ws'
+              : 'wss';
       const normalized = raw.replace(/^(wss|ws|https?):\/\//i, '').replace(/^\/+/, '') || raw;
-      wsUrl = `wss://${normalized}?v=${VOICE_VERSION}`;
+      wsUrl = `${scheme}://${normalized}?v=${VOICE_VERSION}`;
     }
     // Host only (for UDP address fallback in Ready handler)
     const hostPart =

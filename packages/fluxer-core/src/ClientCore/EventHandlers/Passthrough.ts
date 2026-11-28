@@ -43,6 +43,9 @@ export const passthroughHandlers: HandlerMap = {
   VOICE_SERVER_UPDATE: pass(Events.VoiceServerUpdate),
   VOICE_STATE_ACK: pass(Events.VoiceStateAck),
   ENTRANCE_SOUND_PLAY: pass(Events.EntranceSoundPlay),
+  VOICE_SIGNAL: pass(Events.VoiceSignal),
+  GUILD_HEALTH_UPDATE: pass(Events.GuildHealthUpdate),
+  OPERATOR_PASS_UPDATE: pass(Events.OperatorPassUpdate),
 
   TYPING_START(client, d) {
     const data = d as GatewayTypingStartDispatchData;

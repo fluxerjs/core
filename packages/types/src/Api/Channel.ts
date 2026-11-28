@@ -112,6 +112,8 @@ export interface APIChannel extends Omit<APIChannelPartial, 'name' | 'recipients
   voice_connection_limit?: number | null;
   /** Voice RTC region ID. */
   rtc_region?: string | null;
+  /** Whether voice in this channel connects participants peer-to-peer instead of via a voice server. */
+  rtc_p2p?: boolean;
   /** Last message ID in this channel. */
   last_message_id?: Snowflake | null;
   /** ISO-8601 timestamp of last pin. */
@@ -299,3 +301,20 @@ export type ChannelCreateRequest =
   | GuildForumChannelCreateRequest
   | GuildMediaChannelCreateRequest
   | GuildLinkChannelCreateRequest;
+
+/** Response from GET /channels/{id}/follower-stats. */
+export interface APIChannelFollowerStats {
+  channel_count: number;
+  guild_count: number;
+}
+
+/** Response from POST /channels/{id}/followers. */
+export interface APIFollowedChannel {
+  channel_id: Snowflake;
+  webhook_id: Snowflake;
+}
+
+/** Response from POST /channels/{id}/post-data. */
+export interface APIThreadPostDataResponse {
+  threads: Record<string, { owner: unknown; first_message: unknown }>;
+}

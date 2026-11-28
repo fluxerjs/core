@@ -27,6 +27,8 @@ function roleData(id: string) {
     permissions: '0',
     hoist: false,
     mentionable: false,
+    unicode_emoji: null,
+    icon: null,
   };
 }
 
@@ -45,7 +47,7 @@ function messageData(id: string, channelId: string): APIMessage {
 }
 
 describe('cache system', () => {
-  it('FIFO-evicts guilds/channels/users at configured limits', () => {
+  it('LRU-evicts guilds/channels/users at configured limits', () => {
     const client = new Client({
       gatewayDeferHandlers: false,
       cache: { guilds: 1, channels: 1, users: 1 },
@@ -85,7 +87,7 @@ describe('cache system', () => {
     expect(client._getMessageCache('c2')).toBeNull();
   });
 
-  it('guild FIFO eviction cascades nested channel caches', () => {
+  it('guild LRU eviction cascades nested channel caches', () => {
     const client = new Client({
       gatewayDeferHandlers: false,
       cache: { guilds: 1, messages: 10 },

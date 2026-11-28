@@ -43,35 +43,78 @@ export function handleGatewayDispatch(
   return dispatchGatewayPayload(client, payload);
 }
 
+interface DispatchQueue {
+  tail: Promise<void>;
+  pending: number;
+}
+
+/** Per-client dispatch chain: handlers run sequentially in gateway order. */
+const dispatchQueues = new WeakMap<Client, DispatchQueue>();
+
+function queueFor(client: Client): DispatchQueue {
+  let queue = dispatchQueues.get(client);
+  if (!queue) {
+    queue = { tail: Promise.resolve(), pending: 0 };
+    dispatchQueues.set(client, queue);
+  }
+  return queue;
+}
+
+async function runGatewayHandler(client: Client, payload: GatewayReceivePayload): Promise<void> {
+  const event = payload.t;
+  if (!event) return;
+  const handler = eventHandlers.get(event);
+  if (!handler) {
+    client.emit(Events.Debug, `[Gateway] Unhandled dispatch: ${event}`);
+    return;
+  }
+  // Reject structurally invalid dispatches before any cache mutation can occur.
+  if (payload.d !== null && payload.d !== undefined && typeof payload.d !== 'object') {
+    client.emit(
+      Events.Debug,
+      `[Gateway] Ignoring malformed dispatch ${event}: payload is not an object`,
+    );
+    return;
+  }
+  if (client.options.gatewayDeferHandlers !== false) {
+    await new Promise<void>((resolve) => {
+      if (typeof setImmediate === 'function') setImmediate(resolve);
+      else setTimeout(resolve, 0);
+    });
+  }
+  try {
+    await handler(client, payload.d);
+  } catch (err) {
+    emitClientError(client, err);
+  }
+}
+
 export function dispatchGatewayPayload(
   client: Client,
   payload: GatewayReceivePayload,
 ): Promise<void> {
-  const event = payload.t;
-  if (!event) return Promise.resolve();
-  const handler = eventHandlers.get(event);
-  if (!handler) {
-    client.emit(Events.Debug, `[Gateway] Unhandled dispatch: ${event}`);
-    return Promise.resolve();
+  const queue = queueFor(client);
+  // Preserve synchronous execution for gatewayDeferHandlers:false on an idle queue.
+  if (client.options.gatewayDeferHandlers === false && queue.pending === 0) {
+    queue.pending++;
+    const run = runGatewayHandler(client, payload).finally(() => {
+      queue.pending--;
+    });
+    queue.tail = run.catch(() => {});
+    return run;
   }
-
-  const run = async (): Promise<void> => {
-    try {
-      await handler(client, payload.d);
-    } catch (err) {
-      emitClientError(client, err);
-    }
-  };
-
-  if (client.options.gatewayDeferHandlers === false) return run();
-
-  return new Promise<void>((resolve, reject) => {
-    const start = (): void => {
-      void run().then(resolve).catch(reject);
-    };
-    if (typeof setImmediate === 'function') setImmediate(start);
-    else setTimeout(start, 0);
-  });
+  queue.pending++;
+  const next = queue.tail
+    .then(
+      () => runGatewayHandler(client, payload),
+      () => runGatewayHandler(client, payload),
+    )
+    .finally(() => {
+      queue.pending--;
+    });
+  // Keep the chain alive even if a caller observes a rejection.
+  queue.tail = next.catch(() => {});
+  return next;
 }
 
 export async function flushDeferredGatewayDispatches(

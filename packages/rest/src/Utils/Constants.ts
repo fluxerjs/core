@@ -1,4 +1,4 @@
-export const DEFAULT_API = 'https://api.fluxer.app';
+export const DEFAULT_API = 'https://fluxer.com/api';
 export const DEFAULT_VERSION = '1';
 /** Default `Accept-Language` when REST / ClientOptions omit `locale`. */
 export const DEFAULT_LOCALE = 'en-US';

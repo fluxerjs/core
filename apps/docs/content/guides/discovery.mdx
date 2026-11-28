@@ -8,7 +8,7 @@ searchTerms: fromDiscovery well-known self-hosted instance api_public
 
 This page is **instance** discovery (where the API lives). Listing a guild in the public server directory is [Server Discovery](/guides/server-discovery/). Bots cannot join a guild via discovery.
 
-Hosted Fluxer works with a normal `new Client()`. Self-hosted instances expose unversioned `GET /.well-known/fluxer` on the origin you were given (hosted: `https://fluxer.app/.well-known/fluxer`). `Client.fromDiscovery` loads that document and wires REST from `endpoints.api_public`. First-party `endpoints.api` / `api_client` stay on the instance for inspection.
+Hosted Fluxer works with a normal `new Client()`. Self-hosted instances expose unversioned `GET /.well-known/fluxer` on the origin you were given (hosted: `https://fluxer.com/.well-known/fluxer`). `Client.fromDiscovery` loads that document and wires REST from `endpoints.api_public`. First-party `endpoints.api` / `api_client` stay on the instance for inspection.
 
 ## Bootstrap from an origin
 
@@ -27,17 +27,17 @@ client.on(Events.Ready, () => {
 await client.login(process.env.SELFHOST_BOT_TOKEN);
 ```
 
-Hosted discovery is the same pattern with `https://fluxer.app`. Use a **token issued by that instance**. Hosted and self-hosted tokens are not interchangeable.
+Hosted discovery is the same pattern with `https://fluxer.com`. Use a **token issued by that instance**. Hosted and self-hosted tokens are not interchangeable.
 
 `fromDiscovery` does not log in. Call `login` afterward.
 
 ## REST uses api_public
 
-A third-party client (bots, this SDK) MUST use `endpoints.api_public`. On hosted Fluxer that is `https://api.fluxer.app`. `endpoints.api` and `endpoints.api_client` are the first-party web endpoint (`https://web.fluxer.app/api` on hosted) and are not interchangeable with `api_public`.
+A third-party client (bots, this SDK) MUST use `endpoints.api_public`. On hosted Fluxer that is `https://fluxer.com/api`. `endpoints.api` and `endpoints.api_client` are the first-party web endpoint (`https://fluxer.com/api` on hosted) and are not interchangeable with `api_public`.
 
 ```javascript
 console.log(client.rest.baseUrl);
-// hosted: https://api.fluxer.app/v1
+// hosted: https://fluxer.com/api/v1
 ```
 
 ## Inspect the instance

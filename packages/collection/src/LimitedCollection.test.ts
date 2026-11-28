@@ -12,7 +12,7 @@ describe('LimitedCollection', () => {
     }
   });
 
-  it('FIFO-evicts the oldest key when inserting a new key at capacity', () => {
+  it('LRU-evicts the oldest key when inserting a new key at capacity', () => {
     const evicted: Array<[string, number]> = [];
     const coll = new LimitedCollection<string, number>({
       maxSize: 2,
@@ -76,7 +76,7 @@ describe('LimitedCollection', () => {
     expect(filtered.size).toBe(1);
   });
 
-  it('does not re-enter FIFO eviction while onEvict runs', () => {
+  it('does not re-enter LRU eviction while onEvict runs', () => {
     const onEvict = vi.fn();
     const coll = new LimitedCollection<string, number>({
       maxSize: 2,
@@ -101,5 +101,34 @@ describe('LimitedCollection', () => {
     coll.set('b', 2);
     coll.set('c', 3);
     expect(coll.size).toBe(2);
+  });
+});
+
+describe('LimitedCollection LRU promotion', () => {
+  it('promotes on get so hot entries survive eviction', () => {
+    const coll = new LimitedCollection<string, number>({ maxSize: 2 });
+    coll.set('a', 1);
+    coll.set('b', 2);
+    expect(coll.get('a')).toBe(1);
+    coll.set('c', 3);
+    expect([...coll.keys()]).toEqual(['a', 'c']);
+  });
+
+  it('promotes on update via set', () => {
+    const coll = new LimitedCollection<string, number>({ maxSize: 2 });
+    coll.set('a', 1);
+    coll.set('b', 2);
+    coll.set('a', 10);
+    coll.set('c', 3);
+    expect([...coll.keys()]).toEqual(['a', 'c']);
+    expect(coll.get('a')).toBe(10);
+  });
+
+  it('does not reorder unbounded collections on get', () => {
+    const coll = new LimitedCollection<string, number>();
+    coll.set('a', 1);
+    coll.set('b', 2);
+    expect(coll.get('a')).toBe(1);
+    expect([...coll.keys()]).toEqual(['a', 'b']);
   });
 });

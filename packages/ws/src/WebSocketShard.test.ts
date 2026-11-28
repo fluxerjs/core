@@ -67,7 +67,7 @@ describe('shouldReconnectOnClose', () => {
 describe('WebSocketShard', () => {
   it('emits error and debug when gateway sends GatewayError with string payload', () => {
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,
@@ -92,7 +92,7 @@ describe('WebSocketShard', () => {
 
   it('does not emit debug when debug option is false', () => {
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,
@@ -114,7 +114,7 @@ describe('WebSocketShard', () => {
 
   it('stringifies non-string GatewayError payloads', () => {
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,
@@ -158,7 +158,7 @@ describe('WebSocketShard', () => {
     }
 
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,
@@ -172,7 +172,7 @@ describe('WebSocketShard', () => {
 
   it('HeartbeatAck clears the awaiting-ack flag', () => {
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,
@@ -190,7 +190,7 @@ describe('WebSocketShard', () => {
     }
 
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,
@@ -216,7 +216,7 @@ describe('WebSocketShard', () => {
     }
 
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,
@@ -254,7 +254,7 @@ describe('WebSocketShard', () => {
     }
 
     const shard = new WebSocketShard({
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       token: 'test-token',
       shardId: 0,
       numShards: 1,

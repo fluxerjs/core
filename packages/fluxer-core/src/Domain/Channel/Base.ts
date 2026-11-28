@@ -47,6 +47,19 @@ import type {
 } from './Guild.js';
 import type { ThreadChannel } from './ThreadChannel.js';
 
+/** True when a channel payload carries full-object fields (not an {@link APIChannelPartial} stub). */
+export function isFullChannelData(data: APIChannelPartial | APIChannel): boolean {
+  return (
+    'guild_id' in data ||
+    'permission_overwrites' in data ||
+    'position' in data ||
+    'last_message_id' in data ||
+    'topic' in data ||
+    'thread_metadata' in data ||
+    'available_tags' in data
+  );
+}
+
 /**
  * Base class for all channel types.
  * `client.channels.fetch` and `message.resolveChannel` return this type; call `delete` on it.
@@ -67,6 +80,11 @@ export abstract class Channel extends Base {
   icon: string | null;
   /** ISO8601 timestamp of the last pinned message update. */
   lastPinTimestamp: string | null;
+  /**
+   * True when built from a partial payload (e.g. a DM stub) and not yet hydrated
+   * with a full channel object. `channels.resolve()` refetches partial channels.
+   */
+  partial: boolean;
 
   constructor(client: Client, data: APIChannelPartial) {
     super();
@@ -76,6 +94,7 @@ export abstract class Channel extends Base {
     this.name = data.name ?? null;
     this.icon = data.icon ?? null;
     this.lastPinTimestamp = (data as APIChannel).last_pin_timestamp ?? null;
+    this.partial = !isFullChannelData(data);
   }
 
   /** Unix timestamp (ms) when this channel was created, derived from its snowflake ID. */
@@ -99,6 +118,7 @@ export abstract class Channel extends Base {
     if ('last_pin_timestamp' in data && data.last_pin_timestamp !== undefined) {
       this.lastPinTimestamp = data.last_pin_timestamp ?? null;
     }
+    if (isFullChannelData(data)) this.partial = false;
   }
 
   /** @internal Factory wired after subclasses load. */

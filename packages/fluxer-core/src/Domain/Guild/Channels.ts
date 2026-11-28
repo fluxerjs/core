@@ -24,7 +24,12 @@ export async function createChannel(
 }
 
 export async function fetchChannels(guild: Guild): Promise<GuildChannel[]> {
-  const data = await guild.client.rest.get<APIChannel[]>(Routes.guildChannels(guild.id));
+  const raw = await guild.client.rest.get<APIChannel[]>(Routes.guildChannels(guild.id));
+  if (!Array.isArray(raw))
+    throw new TypeError(
+      'guild.fetchChannels() received an invalid API payload (expected an array)',
+    );
+  const data = raw;
   const channels: GuildChannel[] = [];
   for (const ch of data) {
     const channel = cacheChannel(guild, ch);

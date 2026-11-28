@@ -9,6 +9,7 @@ import { cacheMember } from '../Domain/Guild/Cache.js';
 import type { GuildMember } from '../Domain/Guild/GuildMember.js';
 import type { User } from '../Domain/User.js';
 import type { Client } from './Client.js';
+import { assertApiObjectWithId, dedupeFetch, normalizeSnowflakeId } from './Resolve.js';
 import { type ProfilePayload, toProfilePayload } from './SdkOptions/index.js';
 
 type MemberPayload = APIGuildMember & { user: { id: string } };
@@ -31,6 +32,8 @@ export interface FetchedUserWithProfile {
  * Access via {@link Client.users}.
  */
 export class UserManager extends LimitedCollection<string, User> {
+  private readonly pendingFetches = new Map<string, Promise<User>>();
+
   constructor(private readonly client: Client) {
     super({ maxSize: client.cache.limits.users });
   }
@@ -49,17 +52,29 @@ export class UserManager extends LimitedCollection<string, User> {
     return removed;
   }
 
-  /** Fetch a user by ID and update cache. Returns cache unless `force` is set. */
+  /**
+   * Fetch a user by ID and update cache. Returns the cached user unless `force` is set
+   * or the cached entry is only a partial stub (e.g. from a reaction event).
+   */
   async fetch(userId: string, options?: { force?: boolean }): Promise<User> {
-    const cached = this.get(userId);
-    if (cached && !options?.force) return cached;
-    const data = await this.client.rest.get<APIUserPartial>(Routes.user(userId));
-    return this.client.getOrCreateUser(data);
+    const id = normalizeSnowflakeId(userId, 'users.fetch()');
+    const cached = this.get(id);
+    if (cached && !cached.partial && !options?.force) return cached;
+    return dedupeFetch(this.pendingFetches, id, async () =>
+      this.client.getOrCreateUser(
+        assertApiObjectWithId<APIUserPartial>(
+          await this.client.rest.get<APIUserPartial>(Routes.user(id)),
+          'users.fetch()',
+        ),
+      ),
+    );
   }
 
-  /** Return a cached user, otherwise {@link fetch}. */
+  /** Return a cached (non-partial) user, otherwise {@link fetch}. */
   async resolve(userId: string): Promise<User> {
-    return this.get(userId) ?? this.fetch(userId);
+    const id = normalizeSnowflakeId(userId, 'users.resolve()');
+    const cached = this.get(id);
+    return cached && !cached.partial ? cached : this.fetch(id);
   }
 
   /**

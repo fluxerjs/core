@@ -1,5 +1,8 @@
 import type {
   GatewayEntranceSoundPlayDispatchData,
+  GatewayGuildHealthUpdateDispatchData,
+  GatewayOperatorPassUpdateDispatchData,
+  GatewayVoiceSignalDispatchData,
   GatewayUserConnectionsUpdateDispatchData,
   GatewayVoiceServerUpdateDispatchData,
   GatewayVoiceStateAckDispatchData,
@@ -90,6 +93,9 @@ export interface ClientEvents {
   [Events.VoiceStateAck]: [data: GatewayVoiceStateAckDispatchData];
   [Events.VoiceServerUpdate]: [data: GatewayVoiceServerUpdateDispatchData];
   [Events.EntranceSoundPlay]: [data: GatewayEntranceSoundPlayDispatchData];
+  [Events.VoiceSignal]: [data: GatewayVoiceSignalDispatchData];
+  [Events.GuildHealthUpdate]: [data: GatewayGuildHealthUpdateDispatchData];
+  [Events.OperatorPassUpdate]: [data: GatewayOperatorPassUpdateDispatchData];
   [Events.VoiceStatesSync]: [data: GatewayVoiceStatesSyncData];
   [Events.MessageDeleteBulk]: [payload: MessageDeleteBulkPayload];
   [Events.GuildBanAdd]: [ban: GuildBan];

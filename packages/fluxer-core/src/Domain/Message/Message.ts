@@ -205,10 +205,10 @@ export class Message extends Base {
     this.channelId = data.channel_id;
     this.guildId = data.guild_id ?? null;
     this.author = client.getOrCreateUser(data.author);
-    this.content = data.content;
-    this.createdAt = new Date(data.timestamp);
+    this.content = data.content ?? '';
+    this.createdAt = data.timestamp ? new Date(data.timestamp) : new Date(0);
     this.editedAt = data.edited_timestamp ? new Date(data.edited_timestamp) : null;
-    this.pinned = data.pinned;
+    this.pinned = data.pinned ?? false;
     this.attachments = new Collection();
     for (const a of data.attachments ?? []) this.attachments.set(a.id, toMessageAttachment(a));
     this.type = (data.type ?? MessageType.Default) as MessageType;
@@ -247,39 +247,55 @@ export class Message extends Base {
    * @internal
    */
   _patch(data: APIMessage): void {
-    this.content = data.content;
-    this.editedAt = data.edited_timestamp ? new Date(data.edited_timestamp) : null;
-    this.pinned = data.pinned;
-    this.attachments.clear();
-    for (const a of data.attachments ?? []) this.attachments.set(a.id, toMessageAttachment(a));
-    this.flags = new MessageFlagsBitField(BigInt(data.flags ?? 0));
-    this.mentionEveryone = data.mention_everyone ?? false;
-    this.tts = data.tts ?? false;
-    this.embeds = (data.embeds ?? []).map(toMessageEmbed);
-    this.stickers = (data.stickers ?? []).map((s) => new MessageSticker(this.client, s));
-    this.reactions._patch(data.reactions);
-    this.messageReference = data.message_reference
-      ? {
-          channelId: data.message_reference.channel_id,
-          messageId: data.message_reference.message_id,
-          guildId: data.message_reference.guild_id ?? null,
-          ...(data.message_reference.type !== undefined
-            ? { type: data.message_reference.type }
-            : {}),
-        }
-      : null;
-    this.messageSnapshots = (data.message_snapshots ?? []).map((s) =>
-      toMessageSnapshot(this.client, s),
-    );
-    this.call = data.call ? toMessageCall(data.call) : null;
-    this.referencedMessage = data.referenced_message
-      ? new Message(this.client, data.referenced_message)
-      : null;
-    this.webhookId = data.webhook_id ?? null;
-    this.mentions = (data.mentions ?? []).map((u) => this.client.getOrCreateUser(u));
-    this.mentionRoles = data.mention_roles ?? [];
-    this.nonce = data.nonce ?? null;
-    this.nsfwEmojis = data.nsfw_emojis ?? [];
+    // Partial MESSAGE_UPDATE payloads omit unchanged fields; only apply present ones
+    // so an embed-only update cannot wipe content/attachments/mentions.
+    if (data.content !== undefined) this.content = data.content ?? '';
+    if (data.edited_timestamp !== undefined) {
+      this.editedAt = data.edited_timestamp ? new Date(data.edited_timestamp) : null;
+    }
+    if (data.pinned !== undefined) this.pinned = data.pinned;
+    if (data.attachments !== undefined) {
+      this.attachments.clear();
+      for (const a of data.attachments ?? []) this.attachments.set(a.id, toMessageAttachment(a));
+    }
+    if (data.flags !== undefined) this.flags = new MessageFlagsBitField(BigInt(data.flags ?? 0));
+    if (data.mention_everyone !== undefined) this.mentionEveryone = data.mention_everyone;
+    if (data.tts !== undefined) this.tts = data.tts;
+    if (data.embeds !== undefined) this.embeds = (data.embeds ?? []).map(toMessageEmbed);
+    if (data.stickers !== undefined) {
+      this.stickers = (data.stickers ?? []).map((s) => new MessageSticker(this.client, s));
+    }
+    if (data.reactions !== undefined) this.reactions._patch(data.reactions);
+    if (data.message_reference !== undefined) {
+      this.messageReference = data.message_reference
+        ? {
+            channelId: data.message_reference.channel_id,
+            messageId: data.message_reference.message_id,
+            guildId: data.message_reference.guild_id ?? null,
+            ...(data.message_reference.type !== undefined
+              ? { type: data.message_reference.type }
+              : {}),
+          }
+        : null;
+    }
+    if (data.message_snapshots !== undefined) {
+      this.messageSnapshots = (data.message_snapshots ?? []).map((s) =>
+        toMessageSnapshot(this.client, s),
+      );
+    }
+    if (data.call !== undefined) this.call = data.call ? toMessageCall(data.call) : null;
+    if (data.referenced_message !== undefined) {
+      this.referencedMessage = data.referenced_message
+        ? new Message(this.client, data.referenced_message)
+        : null;
+    }
+    if (data.webhook_id !== undefined) this.webhookId = data.webhook_id ?? null;
+    if (data.mentions !== undefined) {
+      this.mentions = (data.mentions ?? []).map((u) => this.client.getOrCreateUser(u));
+    }
+    if (data.mention_roles !== undefined) this.mentionRoles = data.mention_roles ?? [];
+    if (data.nonce !== undefined) this.nonce = data.nonce ?? null;
+    if (data.nsfw_emojis !== undefined) this.nsfwEmojis = data.nsfw_emojis ?? [];
     if (data.thread) this.thread = cacheThread(this.client, data.thread);
   }
 
@@ -407,6 +423,25 @@ export class Message extends Base {
   /** Fetch the latest version of this message from the API. */
   async fetch(): Promise<Message> {
     return this.client.channels.fetchMessage(this.channelId, this.id);
+  }
+
+  /** Publish this announcement message to channels following its channel. */
+  async crosspost(): Promise<Message> {
+    const data = await this.client.rest.post<APIMessage>(
+      Routes.channelMessageCrosspost(this.channelId, this.id),
+      { auth: true },
+    );
+    const published = new Message(this.client, data);
+    this.client._addMessageToCache(this.channelId, data);
+    return published;
+  }
+
+  /** Fetch the source guild of a crossposted (followed-channel) message. */
+  async fetchCrosspostSource(): Promise<import('@fluxerjs/types').APICrosspostSource> {
+    return this.client.rest.get<import('@fluxerjs/types').APICrosspostSource>(
+      Routes.channelMessageCrosspostSource(this.channelId, this.id),
+      { auth: true },
+    );
   }
 
   /** Delete this message. */

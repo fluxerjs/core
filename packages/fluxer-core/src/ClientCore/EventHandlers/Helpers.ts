@@ -9,15 +9,9 @@ import type { Client } from '../Client.js';
 export { asRecord, num, str };
 
 export function unknownUser(id: string): APIUserPartial {
-  return {
-    id,
-    username: 'Unknown',
-    discriminator: '0',
-    global_name: null,
-    avatar: null,
-    avatar_color: null,
-    flags: 0,
-  };
+  // ID-only stub: User.partial stays true so users.resolve()/fetch() hydrate from REST
+  // instead of treating this placeholder as a real cached user.
+  return { id } as APIUserPartial;
 }
 
 /** Upsert a guild member from API data; returns null if member has no user id. */

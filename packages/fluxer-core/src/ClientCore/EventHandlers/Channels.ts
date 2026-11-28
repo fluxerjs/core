@@ -52,7 +52,7 @@ export const channelHandlers: HandlerMap = {
     const { id } = d as { id: string; guild_id?: string };
     let channel = client.channels.get(id) ?? null;
     if (!channel && id) {
-      // Global channel cache may have FIFO-evicted; still drop guild indexes.
+      // Global channel cache may have evicted as least-recently-used; still drop guild indexes.
       for (const guild of client.guilds.values()) {
         const nested = guild.channels.get(id);
         if (nested) {

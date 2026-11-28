@@ -281,6 +281,10 @@ export interface APIGuild {
   afk_timeout: number;
   /** Guild feature flags (see {@link GuildFeature}). */
   features: GuildFeature[];
+  /** IDs of custom badges assigned to this guild (see instance `guild_badges`). */
+  badge_ids: string[];
+  /** Present and true when the requesting user is visiting without being a member. */
+  visiting?: boolean;
   /** Verification level (see {@link GuildVerificationLevel}). */
   verification_level: GuildVerificationLevel;
   /** MFA requirement level (see {@link GuildMFALevel}). */

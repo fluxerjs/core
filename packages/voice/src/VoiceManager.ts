@@ -329,6 +329,22 @@ export class VoiceManager extends EventEmitter {
     if (!pending?.server) return;
     if (pending.connection) return;
 
+    // Peer-to-peer grants have no media-server endpoint/token. This SDK only
+    // speaks LiveKit (and legacy UDP), so fail fast instead of timing out.
+    if (
+      pending.server.p2p === true ||
+      (!pending.server.endpoint && !pending.server.token && pending.server.ice_servers)
+    ) {
+      if (this.pending.get(channelId) === pending) this.pending.delete(channelId);
+      pending.reject(
+        new Error(
+          'Peer-to-peer voice (rtc_p2p) is not supported by @fluxerjs/voice. ' +
+            'Use a LiveKit-backed voice channel (disable P2P for the channel or instance).',
+        ),
+      );
+      return;
+    }
+
     const useLiveKit = isLiveKitEndpoint(pending.server.endpoint, pending.server.token);
     const hasState = !!pending.state;
 
@@ -402,6 +418,12 @@ export class VoiceManager extends EventEmitter {
    * @returns The voice connection (LiveKitRtcConnection when Fluxer uses LiveKit)
    */
   async join(channel: VoiceChannel): Promise<VoiceConnection | LiveKitRtcConnection> {
+    if (this.client.instance.discovery?.features.voice_enabled === false) {
+      throw new Error(
+        'Voice is disabled on this Fluxer instance (features.voice_enabled is false). ' +
+          'Enable voice on the instance before joining a voice channel.',
+      );
+    }
     const guildId = channel.guildId;
     if (!guildId) {
       throw new Error('Voice channel is missing guildId');

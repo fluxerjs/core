@@ -89,6 +89,18 @@ export const Routes = {
   /** GET, PUT, or DELETE one thread member. */
   channelThreadMember: (channelId: Snowflake, userId: Snowflake) =>
     `/channels/${channelId}/thread-members/${userId}` as const,
+  /** POST /channels/{id}/messages/{messageId}/crosspost — publish to following channels. */
+  channelMessageCrosspost: (channelId: Snowflake, messageId: Snowflake) =>
+    `/channels/${channelId}/messages/${messageId}/crosspost` as const,
+  /** GET /channels/{id}/messages/{messageId}/crosspost-source. */
+  channelMessageCrosspostSource: (channelId: Snowflake, messageId: Snowflake) =>
+    `/channels/${channelId}/messages/${messageId}/crosspost-source` as const,
+  /** POST /channels/{id}/followers — follow an announcement channel. */
+  channelFollowers: (id: Snowflake) => `/channels/${id}/followers` as const,
+  /** GET /channels/{id}/follower-stats. */
+  channelFollowerStats: (id: Snowflake) => `/channels/${id}/follower-stats` as const,
+  /** POST /channels/{id}/post-data — forum/media thread post metadata. */
+  channelPostData: (id: Snowflake) => `/channels/${id}/post-data` as const,
   /** POST /channels/{id}/tags — create a forum or media tag. */
   channelTags: (id: Snowflake) => `/channels/${id}/tags` as const,
   /** PUT or DELETE /channels/{id}/tags/{tagId}. */
@@ -175,6 +187,15 @@ export const Routes = {
   // Streams (voice channel screen share preview)
   streamPreview: (streamKey: string) =>
     `/streams/${encodeURIComponent(streamKey)}/preview` as const,
+
+  // Discovery, expressions, experiments, attachments
+  discoveryCategories: () => '/discovery/categories' as const,
+  discoveryGuilds: () => '/discovery/guilds' as const,
+  emojiSource: (emojiId: Snowflake) => `/emojis/${emojiId}/source` as const,
+  stickerSource: (stickerId: Snowflake) => `/stickers/${stickerId}/source` as const,
+  experiments: () => '/experiments' as const,
+  attachmentsRefreshUrls: () => '/attachments/refresh-urls' as const,
+  instanceBadges: () => '/instance/badges' as const,
 
   // OAuth2 / Bot
   oauth2ApplicationBot: (id: Snowflake) => `/oauth2/applications/${id}/bot` as const,

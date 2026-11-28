@@ -48,10 +48,10 @@ describe('multi-instance Client runtimes', () => {
   it('defaults to hosted Fluxer endpoints and REST on api_public', () => {
     const client = new Client();
     expect(client.instance.endpoints).toEqual(DEFAULT_INSTANCE_ENDPOINTS);
-    expect(client.instance.endpoints.api).toBe('https://web.fluxer.app/api');
-    expect(client.instance.endpoints.api_client).toBe('https://web.fluxer.app/api');
-    expect(client.instance.endpoints.api_public).toBe('https://api.fluxer.app');
-    expect(client.rest.baseUrl).toBe('https://api.fluxer.app/v1');
+    expect(client.instance.endpoints.api).toBe('https://fluxer.com/api');
+    expect(client.instance.endpoints.api_client).toBe('https://fluxer.com/api');
+    expect(client.instance.endpoints.api_public).toBe('https://fluxer.com/api');
+    expect(client.rest.baseUrl).toBe('https://fluxer.com/api/v1');
     expect(client.instance.discovery).toBeNull();
   });
 
@@ -165,9 +165,9 @@ describe('multi-instance Client runtimes', () => {
     const main = new Client();
     const self = new Client({ instance: selfHostedDiscovery() });
 
-    expect(main.instance.endpoints.api).toBe('https://web.fluxer.app/api');
-    expect(main.instance.endpoints.api_public).toBe('https://api.fluxer.app');
-    expect(main.rest.baseUrl).toBe('https://api.fluxer.app/v1');
+    expect(main.instance.endpoints.api).toBe('https://fluxer.com/api');
+    expect(main.instance.endpoints.api_public).toBe('https://fluxer.com/api');
+    expect(main.rest.baseUrl).toBe('https://fluxer.com/api/v1');
     expect(self.instance.endpoints.api).toBe('https://web.selfhost.example/api');
     expect(self.instance.endpoints.api_public).toBe('https://api.selfhost.example');
     expect(self.rest.baseUrl).toBe('https://api.selfhost.example/v1');
@@ -248,10 +248,10 @@ describe('multi-instance Client runtimes', () => {
     const resolved = resolveInstanceEndpoints({ media: 'https://cdn.example' });
     expect(resolved.endpoints.media).toBe('https://cdn.example');
     expect(resolved.endpoints.api).toBe(DEFAULT_INSTANCE_ENDPOINTS.api);
-    expect(instanceDiscoveryUrl('https://fluxer.app/v1/')).toBe(
-      'https://fluxer.app/.well-known/fluxer',
+    expect(instanceDiscoveryUrl('https://fluxer.com/v1/')).toBe(
+      'https://fluxer.com/.well-known/fluxer',
     );
-    expect(instanceDiscoveryUrl('https://fluxer.app/v1/')).not.toContain('/v1');
+    expect(instanceDiscoveryUrl('https://fluxer.com/v1/')).not.toContain('/v1');
   });
 
   it('User displayAvatarURL uses per-client static CDN', () => {

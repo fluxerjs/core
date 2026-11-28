@@ -6,6 +6,12 @@ import { rethrowMapped } from '../Helpers/HttpErrors.js';
 import { ErrorCodes } from '../LibErrors/ErrorCodes.js';
 import { FluxerError } from '../LibErrors/FluxerError.js';
 import type { Client } from './Client.js';
+import {
+  assertApiArray,
+  assertApiObjectWithId,
+  dedupeFetch,
+  normalizeSnowflakeId,
+} from './Resolve.js';
 import type { BulkFetchMessagesRequest } from './SdkOptions/index.js';
 
 /** Options for GET /channels/{id}/messages. */
@@ -75,6 +81,7 @@ export function validateBulkMessageFetchRequests(
 export class MessageManager {
   /** Structure cache keyed by message id (identity for {@link get}). */
   private readonly _structures = new Collection<string, Message>();
+  private readonly pendingFetches = new Map<string, Promise<Message>>();
 
   constructor(
     private readonly client: Client,
@@ -83,21 +90,29 @@ export class MessageManager {
 
   /** Retrieve a cached message by ID, or `undefined` if missing / caching disabled. */
   get(messageId: string): Message | undefined {
-    const data = this.client._getMessageCache(this.channelId)?.get(messageId);
+    const id = String(messageId ?? '').trim();
+    if (!id) return undefined;
+    const data = this.client._getMessageCache(this.channelId)?.get(id);
     if (!data) {
-      this._structures.delete(messageId);
+      this._structures.delete(id);
       return undefined;
     }
-    const existing = this._structures.get(messageId);
-    if (existing) return existing;
+    const existing = this._structures.get(id);
+    if (existing) {
+      // Raw cache may be newer than the structure (gateway MESSAGE_UPDATE writes
+      // raw data first); re-patch so get/resolve never return a stale message.
+      existing._patch(data);
+      return existing;
+    }
     const message = new Message(this.client, data);
-    this._structures.set(messageId, message);
+    this._structures.set(id, message);
     return message;
   }
 
   /** Retrieve from cache, otherwise {@link fetch}. */
   async resolve(messageId: string): Promise<Message> {
-    return this.get(messageId) ?? this.fetch(messageId);
+    const id = normalizeSnowflakeId(messageId, 'messages.resolve()');
+    return this.get(id) ?? this.fetch(id);
   }
 
   /** Fetch a single message by ID. */
@@ -107,8 +122,8 @@ export class MessageManager {
   async fetch(
     idOrOptions: string | FetchMessagesOptions,
   ): Promise<Message | Collection<string, Message>> {
-    return typeof idOrOptions === 'string'
-      ? this.fetchOne(idOrOptions)
+    return typeof idOrOptions === 'string' || typeof idOrOptions === 'number'
+      ? this.fetchOne(normalizeSnowflakeId(idOrOptions, 'messages.fetch()'))
       : this.fetchMany(idOrOptions);
   }
 
@@ -128,9 +143,14 @@ export class MessageManager {
 
   /** Fetch a single message from the API. */
   private async fetchOne(messageId: string): Promise<Message> {
+    return dedupeFetch(this.pendingFetches, messageId, async () => this.fetchOneFresh(messageId));
+  }
+
+  private async fetchOneFresh(messageId: string): Promise<Message> {
     try {
-      const data = await this.client.rest.get<APIMessage>(
-        Routes.channelMessage(this.channelId, messageId),
+      const data = assertApiObjectWithId<APIMessage>(
+        await this.client.rest.get<APIMessage>(Routes.channelMessage(this.channelId, messageId)),
+        'messages.fetch()',
       );
       return this.wrap(data);
     } catch (err) {
@@ -158,10 +178,16 @@ export class MessageManager {
       if (value != null && value !== '') qs.set(key, String(value));
     }
     const base = Routes.channelMessages(this.channelId);
-    const data = await this.client.rest.get<APIMessage[]>(qs.size > 0 ? `${base}?${qs}` : base);
+    const data = assertApiArray<APIMessage>(
+      await this.client.rest.get<APIMessage[]>(qs.size > 0 ? `${base}?${qs}` : base),
+      'messages.fetch()',
+    );
 
     const collection = new Collection<string, Message>();
-    for (const msg of data) collection.set(msg.id, this.wrap(msg));
+    for (const msg of data) {
+      if (!msg?.id) continue;
+      collection.set(msg.id, this.wrap(msg));
+    }
     return collection;
   }
 }

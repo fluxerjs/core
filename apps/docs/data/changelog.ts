@@ -24,6 +24,77 @@ export interface ChangelogEntry {
 /** Hand-authored release notes for the docs site. */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: '3.4.0',
+    date: '2026-11-28',
+    github: 'https://github.com/fluxerjs/core/compare/v3.3.0...main',
+    summary:
+      'fluxer.com endpoints ahead of the fluxer.app shutdown, cache resolve hardening, announcement crossposting helpers, and self-hosted voice fixes. Upgrade steps: /guides/upgrading-to-3-4/.',
+    sections: [
+      {
+        title: 'Breaking Changes',
+        items: [
+          {
+            summary: 'Hosted defaults move to fluxer.com',
+            detail:
+              'REST defaults to https://fluxer.com/api and the gateway to wss://gateway.fluxer.com. Update any hardcoded fluxer.app hosts, or use Client.fromDiscovery so endpoints come from GET /.well-known/fluxer. The old hosted endpoints stop working on 1 November 2027.',
+          },
+          {
+            summary: 'Required type fields in @fluxerjs/types',
+            detail:
+              'APIRole.icon, APIRole.unicode_emoji, APIGuild.badge_ids, and APIInstance.age_policy are now required. Add them to hand-built objects, fixtures, and mocks.',
+          },
+          {
+            summary: 'Manager resolve and fetch validate IDs',
+            detail:
+              'Empty IDs, stringified undefined or null, and unsafe numeric snowflakes now throw a TypeError instead of silently missing the cache or querying the wrong ID. Pass snowflakes as strings.',
+          },
+        ],
+      },
+      {
+        title: 'Features',
+        items: [
+          'Guild.fetchBan, Message.crosspost and fetchCrosspostSource, AnnouncementChannel.follow and fetchFollowerStats',
+          'Client helpers for emoji and sticker sources, discovery search, experiments, attachment URL refresh, instance badges, and channel post data',
+          'Gateway events: guildHealthUpdate, voiceSignal, operatorPassUpdate',
+          'Widened instance discovery types (api_transport, upload_relay, docs, notice, guild badges, voice origins)',
+          'Role.icon and VoiceChannel.rtcP2p',
+        ],
+      },
+      {
+        title: 'Fixes',
+        items: [
+          {
+            summary: 'users.resolve no longer returns stub users',
+            detail:
+              'Reaction events could cache an ID-only Unknown user and partial patches could overwrite known fields with undefined. Partial users, channels, and guilds are now tracked and hydrated by resolve. The same guard pattern now covers roles and messages, enforced by a check script.',
+          },
+          'Bounded caches evict least recently used entries instead of oldest first',
+          'Gateway handlers run sequentially per client, and message structures re-patch from newer cache data',
+          {
+            summary: 'Voice works on self-hosted instances without TLS',
+            detail:
+              'Schemeless voice endpoints follow the instance API scheme, /livekit path prefixes are preserved, and tokens embedded in the endpoint URL are honored. Peer-to-peer channels now fail fast with a clear error.',
+          },
+        ],
+      },
+      {
+        title: 'Packages',
+        items: [
+          '`@fluxerjs/core` 3.4.0',
+          '`@fluxerjs/types` 3.4.0',
+          '`@fluxerjs/rest` 3.4.0',
+          '`@fluxerjs/ws` 3.4.0',
+          '`@fluxerjs/util` 3.4.0',
+          '`@fluxerjs/collection` 3.4.0',
+          '`@fluxerjs/builders` 3.4.0',
+          '`@fluxerjs/voice` 3.4.0',
+          '`@fluxerjs/sharding` 3.4.0',
+          '`@fluxerjs/sharding-redis` 3.4.0',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.3.0',
     date: '2026-10-09',
     github: 'https://github.com/fluxerjs/core/compare/v3.2.0...main',

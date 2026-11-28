@@ -3,7 +3,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "3.0.0",
+  "version": "3.4.0",
   "description": "Redis-backed cluster coordinator, broker, and session store for @fluxerjs/sharding",
   "repository": {
     "type": "git",

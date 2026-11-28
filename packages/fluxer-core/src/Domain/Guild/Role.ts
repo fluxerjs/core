@@ -38,6 +38,8 @@ export class Role extends Base {
   mentionable: boolean;
   /** Unicode emoji for this role (null = none). */
   unicodeEmoji: string | null;
+  /** Role icon image hash (null = none). */
+  icon: string | null;
   /** Hoist position (null = not hoisted). */
   hoistPosition: number | null;
 
@@ -46,13 +48,14 @@ export class Role extends Base {
     this.client = client;
     this.id = data.id;
     this.guildId = guildId;
-    this.name = data.name;
-    this.color = data.color;
-    this.position = data.position;
-    this._permissions = data.permissions;
+    this.name = data.name ?? '';
+    this.color = data.color ?? 0;
+    this.position = data.position ?? 0;
+    this._permissions = data.permissions ?? '0';
     this.hoist = !!data.hoist;
     this.mentionable = !!data.mentionable;
     this.unicodeEmoji = data.unicode_emoji ?? null;
+    this.icon = data.icon ?? null;
     this.hoistPosition = data.hoist_position ?? null;
   }
 
@@ -60,7 +63,12 @@ export class Role extends Base {
    * Permissions bitfield (Administrator grants all permissions).
    */
   get permissions(): PermissionsBitField {
-    const bits = BigInt(this._permissions);
+    let bits: bigint;
+    try {
+      bits = BigInt(this._permissions ?? '0');
+    } catch {
+      bits = 0n;
+    }
     return new PermissionsBitField(
       (bits & PermissionFlags.Administrator) !== 0n ? ALL_PERMISSIONS_BIGINT : bits,
     );
@@ -95,14 +103,16 @@ export class Role extends Base {
 
   /** @internal */
   _patch(data: APIRole): void {
-    this.name = data.name;
-    this.color = data.color;
-    this.position = data.position;
-    this._permissions = data.permissions;
-    this.hoist = !!data.hoist;
-    this.mentionable = !!data.mentionable;
-    this.unicodeEmoji = data.unicode_emoji ?? null;
-    this.hoistPosition = data.hoist_position ?? null;
+    // Partial payloads must never clobber known fields with undefined.
+    if (data.name !== undefined) this.name = data.name;
+    if (data.color !== undefined) this.color = data.color;
+    if (data.position !== undefined) this.position = data.position;
+    if (data.permissions !== undefined) this._permissions = data.permissions;
+    if (data.hoist !== undefined) this.hoist = !!data.hoist;
+    if (data.mentionable !== undefined) this.mentionable = !!data.mentionable;
+    if (data.unicode_emoji !== undefined) this.unicodeEmoji = data.unicode_emoji ?? null;
+    if (data.icon !== undefined) this.icon = data.icon ?? null;
+    if (data.hoist_position !== undefined) this.hoistPosition = data.hoist_position ?? null;
   }
 
   /**
@@ -121,6 +131,7 @@ export class Role extends Base {
         hoist: this.hoist,
         mentionable: this.mentionable,
         unicode_emoji: this.unicodeEmoji,
+        icon: this.icon,
         hoist_position: this.hoistPosition,
       },
       this.guildId,

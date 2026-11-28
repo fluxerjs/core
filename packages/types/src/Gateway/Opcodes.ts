@@ -17,7 +17,7 @@
  * - `RequestGuildCounts` — request guild member/online counts
  * - `RequestChannelMemberCounts` — request per-channel member counts
  * - `RequestForumUnreads`: request unread counts for forum or media posts
- * @see https://docs.fluxer.app/gateway/opcodes
+ * @see https://docs.fluxer.com/gateway/overview/
  */
 export enum GatewayOpcodes {
   Dispatch = 0,

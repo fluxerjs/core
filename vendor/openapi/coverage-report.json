@@ -1,20 +1,20 @@
 {
   "summary": {
-    "total": 377,
+    "total": 445,
     "byCategory": {
-      "public": 65,
-      "bot": 133,
-      "session": 171,
-      "voice": 8
+      "public": 85,
+      "bot": 134,
+      "session": 212,
+      "voice": 14
     },
     "byStatus": {
-      "public": 65,
-      "wrapped": 121,
-      "needs_wrapper": 12,
-      "session_only": 171,
-      "voice_excluded": 8
+      "public": 85,
+      "wrapped": 133,
+      "needs_wrapper": 1,
+      "session_only": 212,
+      "voice_excluded": 14
     },
-    "generatedAt": "2026-10-08T12:13:17.873Z"
+    "generatedAt": "2026-11-28T02:11:40.014Z"
   },
   "operations": [
     {
@@ -39,12 +39,28 @@
       "operationId": "refresh_attachment_urls",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "POST",
       "path": "/auth/authorize-ip",
       "operationId": "authorize_ip_address",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/email-code/send",
+      "operationId": "send_email_code",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/email-code/verify",
+      "operationId": "verify_email_code",
       "auth": "none",
       "category": "public",
       "status": "public"
@@ -90,6 +106,14 @@
       "status": "public"
     },
     {
+      "method": "POST",
+      "path": "/auth/handoff/{code}/deny",
+      "operationId": "deny_handoff",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
       "method": "GET",
       "path": "/auth/handoff/{code}/info",
       "operationId": "get_handoff_info",
@@ -109,6 +133,14 @@
       "method": "POST",
       "path": "/auth/handoff/{code}/status",
       "operationId": "get_handoff_status_with_secret",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/identify",
+      "operationId": "identify_account",
       "auth": "none",
       "category": "public",
       "status": "public"
@@ -243,6 +275,30 @@
     },
     {
       "method": "POST",
+      "path": "/auth/register/handoff",
+      "operationId": "create_account_handoff",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/auth/register/handoff/challenge",
+      "operationId": "get_account_handoff_challenge",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register/handoff/redeem",
+      "operationId": "redeem_account_handoff",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
       "path": "/auth/reset",
       "operationId": "reset_password",
       "auth": "none",
@@ -272,6 +328,14 @@
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/sign-in-link",
+      "operationId": "redeem_sign_in_link",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
     },
     {
       "method": "POST",
@@ -439,7 +503,7 @@
       "operationId": "get_channel_follower_stats",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "POST",
@@ -447,7 +511,7 @@
       "operationId": "follow_channel",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "POST",
@@ -567,7 +631,7 @@
       "operationId": "crosspost_message",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "GET",
@@ -575,7 +639,7 @@
       "operationId": "get_message_crosspost_source",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "POST",
@@ -695,7 +759,7 @@
       "operationId": "get_channel_post_data",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "PUT",
@@ -879,7 +943,7 @@
       "operationId": "list_discovery_categories",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "GET",
@@ -887,7 +951,7 @@
       "operationId": "search_discovery_guilds",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "GET",
@@ -901,6 +965,14 @@
       "method": "POST",
       "path": "/discovery/guilds/{guild_id}/join",
       "operationId": "join_discovery_guild",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/discovery/guilds/{guild_id}/visit",
+      "operationId": "visit_discovery_guild",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
@@ -951,7 +1023,7 @@
       "operationId": "get_emoji_source",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "GET",
@@ -959,7 +1031,7 @@
       "operationId": "get_experiments",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "GET",
@@ -1061,6 +1133,14 @@
       "method": "GET",
       "path": "/guilds/{guild_id}/bans",
       "operationId": "list_guild_bans",
+      "auth": "mixed",
+      "category": "bot",
+      "status": "wrapped"
+    },
+    {
+      "method": "GET",
+      "path": "/guilds/{guild_id}/bans/{user_id}",
+      "operationId": "get_guild_ban",
       "auth": "mixed",
       "category": "bot",
       "status": "wrapped"
@@ -1419,8 +1499,16 @@
     },
     {
       "method": "GET",
-      "path": "/harvest-downloads/{harvestId}",
+      "path": "/harvest-downloads/{harvest_id}",
       "operationId": "download_data_harvest_archive",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/instance/badges",
+      "operationId": "list_instance_badges",
       "auth": "none",
       "category": "public",
       "status": "public"
@@ -1429,6 +1517,14 @@
       "method": "PUT",
       "path": "/instance/setup/account-identity",
       "operationId": "set_instance_account_identity",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/instance/setup/token-checks",
+      "operationId": "check_instance_setup_token",
       "auth": "none",
       "category": "public",
       "status": "public"
@@ -1456,6 +1552,14 @@
       "auth": "mixed",
       "category": "bot",
       "status": "wrapped"
+    },
+    {
+      "method": "POST",
+      "path": "/invites/{invite_code}/visit",
+      "operationId": "visit_invite_guild",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
     },
     {
       "method": "GET",
@@ -1531,7 +1635,7 @@
     },
     {
       "method": "DELETE",
-      "path": "/oauth2/@me/authorizations/{applicationId}",
+      "path": "/oauth2/@me/authorizations/{application_id}",
       "operationId": "delete_user_oauth2_authorization",
       "auth": "sessionToken",
       "category": "session",
@@ -1646,6 +1750,198 @@
       "path": "/oauth2/userinfo",
       "operationId": "get_oauth2_userinfo",
       "auth": "public",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/certificates/{token}",
+      "operationId": "get_operator_pass_certificate",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/certificates/{token}/pdf",
+      "operationId": "get_operator_pass_certificate_pdf",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/checkout",
+      "operationId": "create_operator_pass_checkout",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/operator-pass/labs-greeting",
+      "operationId": "update_operator_pass_labs_greeting",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/operator-pass/labs-operators",
+      "operationId": "update_operator_pass_labs_operators",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/labs/join",
+      "operationId": "join_operator_pass_labs",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/listing",
+      "operationId": "get_operator_pass_listing",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/operator-pass/listing",
+      "operationId": "update_operator_pass_listing",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/offers/{offer_id}",
+      "operationId": "get_operator_pass_offer",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/operator-pass/offers/{offer_id}",
+      "operationId": "withdraw_operator_pass_offer",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/offers/{offer_id}/accept",
+      "operationId": "accept_operator_pass_offer",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/offers/{offer_id}/decline",
+      "operationId": "decline_operator_pass_offer",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/passes",
+      "operationId": "list_operator_passes",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/passes/{pass_id}/certificate-link/reset",
+      "operationId": "reset_operator_pass_certificate_link",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/passes/{pass_id}/offers",
+      "operationId": "create_operator_pass_offer",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/passes/{pass_id}/withdraw",
+      "operationId": "withdraw_operator_pass",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/purchases",
+      "operationId": "list_operator_pass_purchases",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/purchases/{purchase_id}/withdraw",
+      "operationId": "withdraw_operator_pass_purchase",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/releases/latest",
+      "operationId": "get_operator_pass_latest_release",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/state",
+      "operationId": "get_operator_pass_state",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/visionary/turn-on",
+      "operationId": "turn_on_operator_pass_visionary",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/waitlist/unsubscribe",
+      "operationId": "open_operator_pass_waitlist_unsubscribe",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/operator-pass/waitlist/unsubscribe",
+      "operationId": "unsubscribe_operator_pass_waitlist",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/operator-pass/wall",
+      "operationId": "get_operator_pass_wall",
+      "auth": "none",
       "category": "public",
       "status": "public"
     },
@@ -1802,6 +2098,22 @@
       "status": "session_only"
     },
     {
+      "method": "GET",
+      "path": "/premium/withdrawals",
+      "operationId": "list_plutonium_withdrawals",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/premium/withdrawals/{purchase_id}",
+      "operationId": "withdraw_plutonium_purchase",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
       "method": "POST",
       "path": "/read-states/ack",
       "operationId": "ack_read_states",
@@ -1843,27 +2155,35 @@
     },
     {
       "method": "POST",
-      "path": "/reports/guild",
-      "operationId": "report_guild",
+      "path": "/reports/flows/guild/submissions",
+      "operationId": "submit_guild_report_flow",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
     },
     {
       "method": "POST",
-      "path": "/reports/message",
-      "operationId": "report_message",
+      "path": "/reports/flows/message/submissions",
+      "operationId": "submit_message_report_flow",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
     },
     {
       "method": "POST",
-      "path": "/reports/user",
-      "operationId": "report_user",
+      "path": "/reports/flows/user/submissions",
+      "operationId": "submit_user_report_flow",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/reports/flows/{target_type}",
+      "operationId": "get_report_flow",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
     },
     {
       "method": "POST",
@@ -1872,6 +2192,14 @@
       "auth": "mixed",
       "category": "bot",
       "status": "wrapped"
+    },
+    {
+      "method": "GET",
+      "path": "/signed-downloads/{filename}",
+      "operationId": "download_admin_signed_file",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
     },
     {
       "method": "GET",
@@ -1887,7 +2215,7 @@
       "operationId": "get_sticker_source",
       "auth": "mixed",
       "category": "bot",
-      "status": "needs_wrapper"
+      "status": "wrapped"
     },
     {
       "method": "GET",
@@ -2019,8 +2347,40 @@
     },
     {
       "method": "POST",
-      "path": "/users/@me/age-verification",
-      "operationId": "create_age_verification_session",
+      "path": "/users/@me/age-range",
+      "operationId": "submit_age_range",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/@me/age-range",
+      "operationId": "remove_age_range",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/age-range/play-integrity",
+      "operationId": "submit_play_integrity_age_range",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/app-attest/challenge",
+      "operationId": "create_app_attest_challenge",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/app-attest/keys",
+      "operationId": "register_app_attest_key",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
@@ -2034,9 +2394,33 @@
       "status": "session_only"
     },
     {
+      "method": "POST",
+      "path": "/users/@me/attachment-token",
+      "operationId": "create_attachment_token",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
       "method": "DELETE",
       "path": "/users/@me/authorized-ips",
       "operationId": "forget_authorized_ips",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/users/@me/billing/documents",
+      "operationId": "list_billing_documents",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/users/@me/billing/documents/{document_id}/pdf",
+      "operationId": "download_billing_document",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
@@ -2082,6 +2466,14 @@
       "status": "wrapped"
     },
     {
+      "method": "POST",
+      "path": "/users/@me/claim",
+      "operationId": "claim_account",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
       "method": "GET",
       "path": "/users/@me/connections",
       "operationId": "list_connections",
@@ -2101,6 +2493,14 @@
       "method": "POST",
       "path": "/users/@me/connections/bluesky/authorize",
       "operationId": "authorize_bluesky_connection",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/connections/oauth/{provider_id}/authorize",
+      "operationId": "authorize_oauth_connection",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
@@ -2133,6 +2533,14 @@
       "method": "DELETE",
       "path": "/users/@me/connections/{type}/{connection_id}",
       "operationId": "delete_connection",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/@me/date-of-birth",
+      "operationId": "set_user_date_of_birth",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
@@ -2234,6 +2642,22 @@
       "status": "session_only"
     },
     {
+      "method": "POST",
+      "path": "/users/@me/email-verification/confirm",
+      "operationId": "confirm_email_verification",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/email-verification/send",
+      "operationId": "send_email_verification_code",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
       "method": "PUT",
       "path": "/users/@me/entrance-sound-selections",
       "operationId": "set_entrance_sound_selection",
@@ -2285,6 +2709,30 @@
       "method": "GET",
       "path": "/users/@me/gifts",
       "operationId": "list_user_gifts",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "GET",
+      "path": "/users/@me/guild-visits",
+      "operationId": "list_my_guild_visits",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/@me/guild-visits/{guild_id}",
+      "operationId": "leave_guild_visit",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/guild-visits/{guild_id}/join",
+      "operationId": "join_visited_guild",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
@@ -2355,7 +2803,7 @@
     },
     {
       "method": "GET",
-      "path": "/users/@me/harvest/{harvestId}",
+      "path": "/users/@me/harvest/{harvest_id}",
       "operationId": "get_data_harvest_status",
       "auth": "sessionToken",
       "category": "session",
@@ -2363,7 +2811,7 @@
     },
     {
       "method": "GET",
-      "path": "/users/@me/harvest/{harvestId}/download",
+      "path": "/users/@me/harvest/{harvest_id}/download",
       "operationId": "get_data_harvest_download_url",
       "auth": "sessionToken",
       "category": "session",
@@ -2699,6 +3147,14 @@
     },
     {
       "method": "POST",
+      "path": "/users/@me/play-integrity/challenge",
+      "operationId": "create_play_integrity_challenge",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
       "path": "/users/@me/preload-messages",
       "operationId": "preload_messages_for_channels",
       "auth": "mixed",
@@ -2709,6 +3165,14 @@
       "method": "POST",
       "path": "/users/@me/premium/reset",
       "operationId": "reset_current_user_premium_state",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/profile-badges/preview",
+      "operationId": "preview_profile_badges",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"
@@ -2866,6 +3330,30 @@
       "status": "voice_excluded"
     },
     {
+      "method": "DELETE",
+      "path": "/users/@me/sso",
+      "operationId": "unlink_sso",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/sso/link/start",
+      "operationId": "start_sso_link",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/sudo/email-code",
+      "operationId": "send_sudo_email_code",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
       "method": "GET",
       "path": "/users/@me/sudo/mfa-methods",
       "operationId": "list_sudo_mfa_methods",
@@ -2925,6 +3413,54 @@
       "method": "POST",
       "path": "/voice/channels/{channel_id}/entrance-sound",
       "operationId": "play_entrance_sound",
+      "auth": "sessionToken",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "POST",
+      "path": "/voice/join",
+      "operationId": "create_voice_join",
+      "auth": "none",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "POST",
+      "path": "/voice/join/preview",
+      "operationId": "preview_voice_join",
+      "auth": "none",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "GET",
+      "path": "/voice/node",
+      "operationId": "get_voice_node",
+      "auth": "none",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "PATCH",
+      "path": "/voice/node",
+      "operationId": "update_voice_node",
+      "auth": "none",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "DELETE",
+      "path": "/voice/node",
+      "operationId": "delete_voice_node",
+      "auth": "none",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "POST",
+      "path": "/voice/p2p/connection-reports",
+      "operationId": "create_voice_p2p_connection_reports",
       "auth": "sessionToken",
       "category": "voice",
       "status": "voice_excluded"
@@ -2997,6 +3533,14 @@
       "method": "POST",
       "path": "/webhooks/{webhook_id}/{token}/instatus",
       "operationId": "execute_instatus_webhook",
+      "auth": "none",
+      "category": "public",
+      "status": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/webhooks/{webhook_id}/{token}/libredesk",
+      "operationId": "execute_libredesk_webhook",
       "auth": "none",
       "category": "public",
       "status": "public"

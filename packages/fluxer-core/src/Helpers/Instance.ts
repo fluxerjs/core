@@ -6,17 +6,19 @@ import { CDN_URL, STATIC_CDN_URL } from './Constants.js';
 
 /** Hosted Fluxer production endpoints (default when no instance is configured). */
 export const DEFAULT_INSTANCE_ENDPOINTS: Readonly<APIInstanceEndpoints> = Object.freeze({
-  api: 'https://web.fluxer.app/api',
-  api_client: 'https://web.fluxer.app/api',
-  api_public: 'https://api.fluxer.app',
-  gateway: 'wss://gateway.fluxer.app',
+  api: 'https://fluxer.com/api',
+  api_client: 'https://fluxer.com/api',
+  api_public: 'https://fluxer.com/api',
+  gateway: 'wss://gateway.fluxer.com',
   media: CDN_URL,
+  upload_relay: 'https://uploads.fluxer.app',
   static_cdn: STATIC_CDN_URL,
-  marketing: 'https://fluxer.app',
+  marketing: 'https://fluxer.com',
+  docs: 'https://docs.fluxer.com',
   admin: 'https://admin.fluxer.app',
   invite: 'https://fluxer.gg',
   gift: 'https://fluxer.gift',
-  webapp: 'https://web.fluxer.app',
+  webapp: 'https://fluxer.com',
 });
 
 /** Immutable resolved instance descriptor attached to each {@link Client}. */
@@ -40,6 +42,13 @@ const ENDPOINT_KEYS = [
   'webapp',
 ] as const satisfies ReadonlyArray<keyof APIInstanceEndpoints>;
 
+/** Endpoint keys newer instances send but older self-hosted instances may omit. */
+const OPTIONAL_ENDPOINT_KEYS = [
+  'api_transport',
+  'upload_relay',
+  'docs',
+] as const satisfies ReadonlyArray<keyof APIInstanceEndpoints>;
+
 function requireString(obj: Record<string, unknown>, key: string, path: string): string {
   const value = obj[key];
   if (typeof value !== 'string' || value.length === 0) {
@@ -55,7 +64,7 @@ export const INSTANCE_DISCOVERY_PATH = '/.well-known/fluxer' as const;
 
 /**
  * Absolute unversioned discovery URL for an origin.
- * Hosted Fluxer: `https://fluxer.app/.well-known/fluxer` (may 308 to `api_public`).
+ * Hosted Fluxer: `https://fluxer.com/.well-known/fluxer` (may 308 to `api_public`).
  */
 export function instanceDiscoveryUrl(origin: string): string {
   return `${normalizeApiOrigin(origin)}${INSTANCE_DISCOVERY_PATH}`;
@@ -96,6 +105,10 @@ export function parseInstanceDiscovery(raw: unknown): APIInstance {
   const endpoints = {} as APIInstanceEndpoints;
   for (const key of ENDPOINT_KEYS) {
     endpoints[key] = requireString(raw.endpoints, key, 'endpoints');
+  }
+  for (const key of OPTIONAL_ENDPOINT_KEYS) {
+    const value = raw.endpoints[key];
+    if (typeof value === 'string' && value.length > 0) endpoints[key] = value;
   }
   endpoints.api = normalizeApiOrigin(endpoints.api);
   endpoints.api_client = normalizeApiOrigin(endpoints.api_client);
@@ -152,6 +165,40 @@ export function parseInstanceDiscovery(raw: unknown): APIInstance {
     },
     push: (raw.push as APIInstance['push']) ?? { public_vapid_key: null },
     app_public: (raw.app_public as APIInstance['app_public']) ?? {},
+    ...(typeof raw.codename === 'string' ? { codename: raw.codename } : {}),
+    age_policy: isRecord(raw.age_policy)
+      ? (raw.age_policy as unknown as APIInstance['age_policy'])
+      : { geos: [] },
+    ...(raw.notice === null || isRecord(raw.notice)
+      ? { notice: raw.notice as APIInstance['notice'] }
+      : {}),
+    ...(isRecord(raw.domain_migration)
+      ? { domain_migration: raw.domain_migration as unknown as APIInstance['domain_migration'] }
+      : {}),
+    ...(Array.isArray(raw.guild_badges)
+      ? { guild_badges: raw.guild_badges as APIInstance['guild_badges'] }
+      : {}),
+    ...(typeof raw.guild_badges_partial === 'boolean'
+      ? { guild_badges_partial: raw.guild_badges_partial }
+      : {}),
+    ...(typeof raw.custom_badges_version === 'string'
+      ? { custom_badges_version: raw.custom_badges_version }
+      : {}),
+    ...(isRecord(raw.built_in_guild_badge_images)
+      ? {
+          built_in_guild_badge_images:
+            raw.built_in_guild_badge_images as unknown as APIInstance['built_in_guild_badge_images'],
+        }
+      : {}),
+    ...(Array.isArray(raw.hidden_built_in_guild_badges)
+      ? {
+          hidden_built_in_guild_badges:
+            raw.hidden_built_in_guild_badges as APIInstance['hidden_built_in_guild_badges'],
+        }
+      : {}),
+    ...(Array.isArray(raw.voice_origins)
+      ? { voice_origins: raw.voice_origins as APIInstance['voice_origins'] }
+      : {}),
   };
 }
 
@@ -184,7 +231,7 @@ export function resolveInstanceEndpoints(
 
   const partial = input as Partial<APIInstanceEndpoints>;
   const merged: APIInstanceEndpoints = { ...DEFAULT_INSTANCE_ENDPOINTS };
-  for (const key of ENDPOINT_KEYS) {
+  for (const key of [...ENDPOINT_KEYS, ...OPTIONAL_ENDPOINT_KEYS]) {
     const value = partial[key];
     if (typeof value === 'string' && value.length > 0) {
       merged[key] = value;

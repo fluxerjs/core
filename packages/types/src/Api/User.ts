@@ -85,7 +85,7 @@ export type APIUser = APIUserPartial;
 
 /**
  * User profile sub-object from GET /users/{id}/profile.
- * @see https://docs.fluxer.app/api-reference
+ * @see https://docs.fluxer.com/
  */
 export interface APIUserProfile {
   /** User pronouns. */

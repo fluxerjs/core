@@ -116,7 +116,7 @@ describe('Client gateway helpers and dispatch', () => {
 
   it('fetchGatewayInfo() fetches gateway metadata from /gateway/bot', async () => {
     const gatewayInfo = {
-      url: 'wss://gateway.fluxer.app',
+      url: 'wss://gateway.fluxer.com',
       shards: 2,
       session_start_limit: {
         total: 1000,

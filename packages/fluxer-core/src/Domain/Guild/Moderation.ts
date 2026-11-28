@@ -15,6 +15,11 @@ export async function ban(guild: Guild, userId: string, options?: GuildBanOption
   });
 }
 
+export async function fetchBan(guild: Guild, userId: string): Promise<GuildBan> {
+  const data = await guild.client.rest.get<APIBan>(Routes.guildBan(guild.id, userId));
+  return new GuildBan(guild.client, { ...data, guild_id: guild.id }, guild.id);
+}
+
 export async function fetchBans(guild: Guild): Promise<GuildBan[]> {
   const data = await guild.client.rest.get<APIBan[]>(Routes.guildBans(guild.id));
   return data.map((b) => new GuildBan(guild.client, { ...b, guild_id: guild.id }, guild.id));

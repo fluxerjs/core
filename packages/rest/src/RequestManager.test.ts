@@ -39,7 +39,7 @@ describe('RequestManager', () => {
 
   it('constructor uses defaults', () => {
     const rm = new RequestManager({});
-    expect(rm.baseUrl).toBe('https://api.fluxer.app/v1');
+    expect(rm.baseUrl).toBe('https://fluxer.com/api/v1');
   });
 
   it('constructor accepts overrides', () => {
@@ -447,9 +447,9 @@ describe('RequestManager', () => {
       }),
     );
 
-    await rm.request('GET', 'https://api.fluxer.app/v1/gateway');
+    await rm.request('GET', 'https://fluxer.com/api/v1/gateway');
     expect(fetchMock).toHaveBeenLastCalledWith(
-      'https://api.fluxer.app/v1/gateway',
+      'https://fluxer.com/api/v1/gateway',
       expect.objectContaining({
         headers: expect.objectContaining({ Authorization: 'Bot bot-token' }),
       }),
@@ -544,7 +544,7 @@ describe('RequestManager', () => {
     const rm = new RequestManager({ retries: 0 });
     fetchMock.mockResolvedValueOnce(jsonResponse({ id: '1' }));
     await rm.request('GET', '/channels/1');
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://api.fluxer.app/v1/channels/1');
+    expect(fetchMock.mock.calls[0]?.[0]).toBe('https://fluxer.com/api/v1/channels/1');
   });
 
   it('sends Accept-Language en-US by default', async () => {

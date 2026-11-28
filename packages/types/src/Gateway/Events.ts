@@ -71,6 +71,8 @@ export const GatewayDispatchEvents = {
   GuildSync: 'GUILD_SYNC',
   /** Member and online counts for one or more guilds. */
   GuildCountsUpdate: 'GUILD_COUNTS_UPDATE',
+  /** A connected guild started or stopped responding slowly. */
+  GuildHealthUpdate: 'GUILD_HEALTH_UPDATE',
   /** Member and online counts for guild channels. */
   ChannelMemberCountsUpdate: 'CHANNEL_MEMBER_COUNTS_UPDATE',
 
@@ -189,6 +191,8 @@ export const GatewayDispatchEvents = {
   VoiceStateAck: 'VOICE_STATE_ACK',
   /** Voice server allocation info (for connecting to voice). */
   VoiceServerUpdate: 'VOICE_SERVER_UPDATE',
+  /** Signalling message from another peer-to-peer voice connection. */
+  VoiceSignal: 'VOICE_SIGNAL',
   /** Entrance sound played when a user joins voice. */
   EntranceSoundPlay: 'ENTRANCE_SOUND_PLAY',
 
@@ -207,6 +211,8 @@ export const GatewayDispatchEvents = {
   FavoriteMemeUpdate: 'FAVORITE_MEME_UPDATE',
   /** Favorite meme/media was removed. */
   FavoriteMemeDelete: 'FAVORITE_MEME_DELETE',
+  /** Current user's Operator Passes or offers changed (hosted fluxer.com only). */
+  OperatorPassUpdate: 'OPERATOR_PASS_UPDATE',
 } as const;
 
 /** Union of all gateway dispatch event names. */

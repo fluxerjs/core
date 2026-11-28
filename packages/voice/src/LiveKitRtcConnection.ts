@@ -31,7 +31,7 @@ import { createFile } from 'mp4box';
 import type { VideoFrame as WebCodecsVideoFrame } from 'node-webcodecs';
 import { OpusDecoder } from 'opus-decoder';
 import { opus } from 'prism-media';
-import { buildLiveKitUrlForRtcSdk } from './Livekit.js';
+import { buildLiveKitUrlForRtcSdk, defaultVoiceScheme, resolveLiveKitToken } from './Livekit.js';
 import { concatUint8Arrays, parseOpusPacketBoundaries } from './OpusUtils.js';
 import type { VoiceConnectionEvents } from './VoiceConnection.js';
 
@@ -480,13 +480,15 @@ export class LiveKitRtcConnection extends EventEmitter {
     _state: GatewayVoiceStateUpdateDispatchData,
   ): Promise<void> {
     const raw = (server.endpoint ?? '').trim();
-    const token = server.token;
+    const token = resolveLiveKitToken(raw, server.token);
     if (!raw || !token) {
       this.emit('error', new Error('Missing voice server endpoint or token'));
       return;
     }
 
-    const url = buildLiveKitUrlForRtcSdk(raw);
+    const url = buildLiveKitUrlForRtcSdk(raw, {
+      defaultScheme: defaultVoiceScheme(this.client.instance.endpoints.api_public),
+    });
     this._disconnectEmitted = false;
 
     try {
