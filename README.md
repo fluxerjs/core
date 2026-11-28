@@ -31,13 +31,21 @@ client.on(Events.MessageCreate, async (m) => {
 await client.login(process.env.FLUXER_BOT_TOKEN);
 ```
 
+## What's new in 3.4
+
+- Hosted defaults use `fluxer.com`: REST at `https://fluxer.com/api`, gateway at `wss://gateway.fluxer.com`. Prefer `Client.fromDiscovery(domain)` so endpoints come from `GET /.well-known/fluxer`, which also keeps self-hosted instances working with just a domain.
+- Cache `resolve` / `fetch` calls validate IDs, dedupe concurrent fetches, and hydrate partial users, channels, and guilds instead of returning stubs.
+- Announcement helpers: `message.crosspost()`, `AnnouncementChannel.follow()`, plus discovery search and `guild.fetchBan(userId)`.
+- Voice works on self-hosted instances without TLS or with path-prefixed LiveKit endpoints (peer-to-peer channels fail fast with a clear error).
+- Upgrading from 3.3? Follow [Upgrading to 3.4](https://fluxer.js.org/guides/upgrading-to-3-4/) and see the [changelog](https://fluxer.js.org/changelog/#3.4.0).
+
 ## Documentation
 
 Full guides, examples, REST reference, and SDK API docs: **[https://fluxer.js.org](https://fluxer.js.org)**
 
 Start with [Installation](https://fluxer.js.org/guides/installation/) → [Basic bot](https://fluxer.js.org/guides/basic-bot/) → [Prefix commands](https://fluxer.js.org/guides/prefix-commands/) → [Errors](https://fluxer.js.org/guides/errors/) → [Caching](https://fluxer.js.org/guides/caching/).
 
-Coming from discord.js? Read [From discord.js](https://fluxer.js.org/guides/from-discordjs/). Upgrading from 2.x? See [Upgrading to 3.0](https://fluxer.js.org/guides/upgrading-to-3/). Coming from 1.x? See [Migrating to 2.0](https://fluxer.js.org/guides/migration/) first.
+Coming from discord.js? Read [From discord.js](https://fluxer.js.org/guides/from-discordjs/). Upgrading from 3.3? See [Upgrading to 3.4](https://fluxer.js.org/guides/upgrading-to-3-4/). Upgrading from 2.x? See [Upgrading to 3.0](https://fluxer.js.org/guides/upgrading-to-3/). Coming from 1.x? See [Migrating to 2.0](https://fluxer.js.org/guides/migration/) first.
 
 **From this repo:**
 
@@ -61,6 +69,7 @@ pnpm run docs:preview
 - Runnable bots: [`examples/`](./examples/) (copy [`examples/.env.example`](./examples/.env.example))
 - [Caching](https://fluxer.js.org/guides/caching/) when you care about memory and identity
 - [Collectors](https://fluxer.js.org/guides/collectors/), [permissions](https://fluxer.js.org/guides/permissions/), [embeds](https://fluxer.js.org/guides/embeds/)
+- [Voice](https://fluxer.js.org/guides/voice/) and [Discovery](https://fluxer.js.org/guides/discovery/) for self-hosted instances
 
 ## Advanced: cluster and sharding
 
