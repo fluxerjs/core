@@ -2,6 +2,9 @@ import type {
   GatewayEntranceSoundPlayDispatchData,
   GatewayGuildHealthUpdateDispatchData,
   GatewayOperatorPassUpdateDispatchData,
+  GatewayStageAudienceListUpdateDispatchData,
+  GatewayStageVoiceStatesSyncDispatchData,
+  GatewayVoiceJoinQueuedDispatchData,
   GatewayVoiceSignalDispatchData,
   GatewayUserConnectionsUpdateDispatchData,
   GatewayVoiceServerUpdateDispatchData,
@@ -18,6 +21,7 @@ import type { GuildMember } from '../Domain/Guild/GuildMember.js';
 import type { PartialGuildMember } from '../Domain/Guild/PartialGuildMember.js';
 import type { Role } from '../Domain/Guild/Role.js';
 import type { Invite } from '../Domain/Invite.js';
+import type { StageInstance } from '../Domain/StageInstance.js';
 import type { Message } from '../Domain/Message/index.js';
 import type { PartialMessage } from '../Domain/Message/PartialMessage.js';
 import type { User } from '../Domain/User.js';
@@ -44,6 +48,7 @@ import type {
   MessageReactionRemoveEmojiPayload,
   PresenceUpdateBulkPayload,
   PresenceUpdatePayload,
+  StageCountsUpdatePayload,
   TypingStartPayload,
   WebhooksUpdatePayload,
 } from './EventPayloads.js';
@@ -97,6 +102,16 @@ export interface ClientEvents {
   [Events.GuildHealthUpdate]: [data: GatewayGuildHealthUpdateDispatchData];
   [Events.OperatorPassUpdate]: [data: GatewayOperatorPassUpdateDispatchData];
   [Events.VoiceStatesSync]: [data: GatewayVoiceStatesSyncData];
+  [Events.VoiceJoinQueued]: [data: GatewayVoiceJoinQueuedDispatchData];
+  [Events.StageInstanceCreate]: [stageInstance: StageInstance];
+  [Events.StageInstanceUpdate]: [
+    oldStageInstance: StageInstance | null,
+    newStageInstance: StageInstance,
+  ];
+  [Events.StageInstanceDelete]: [stageInstance: StageInstance];
+  [Events.StageCountsUpdate]: [payload: StageCountsUpdatePayload];
+  [Events.StageVoiceStatesSync]: [data: GatewayStageVoiceStatesSyncDispatchData];
+  [Events.StageAudienceListUpdate]: [data: GatewayStageAudienceListUpdateDispatchData];
   [Events.MessageDeleteBulk]: [payload: MessageDeleteBulkPayload];
   [Events.GuildBanAdd]: [ban: GuildBan];
   [Events.GuildBanRemove]: [ban: GuildBan];

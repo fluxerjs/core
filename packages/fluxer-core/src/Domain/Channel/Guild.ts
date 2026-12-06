@@ -1,4 +1,13 @@
-import type { APIChannel, APIInvite, APIWebhook } from '@fluxerjs/types';
+import type {
+  APIChannel,
+  APIInvite,
+  APIStageCount,
+  APIStageInstance,
+  APIWebhook,
+  RESTPatchCurrentUserVoiceStateBody,
+  RESTPatchUserVoiceStateBody,
+  RESTPostStageInstanceBody,
+} from '@fluxerjs/types';
 import { Routes } from '@fluxerjs/types';
 import { PermissionFlags } from '@fluxerjs/util';
 import type { Client } from '../../ClientCore/Client.js';
@@ -12,9 +21,11 @@ import {
 } from '../../ClientCore/SdkOptions/index.js';
 import { auditReasonHeaders } from '../../Helpers/AuditReason.js';
 import { Invite } from '../Invite.js';
+import type { StageInstance } from '../StageInstance.js';
 import { Webhook } from '../Webhook.js';
 import { Channel } from './Base.js';
 import { PermissionOverwriteManager } from './PermissionOverwriteManager.js';
+import { cacheStageInstance } from './StageSync.js';
 import { TextCapable } from './TextCapable.js';
 import { threadManagerFor } from './ThreadBind.js';
 import type { ThreadManager } from './ThreadManager.js';
@@ -317,6 +328,131 @@ export class VoiceChannel extends TextCapable(GuildChannel) {
     }
     if ('rtc_region' in data) this.rtcRegion = data.rtc_region ?? null;
     if ('rtc_p2p' in data) this.rtcP2p = data.rtc_p2p ?? false;
+  }
+}
+
+/** Speaker, audience and raised-hand counts of a stage channel (from `STAGE_COUNTS_UPDATE`). */
+export interface StageCounts {
+  listenerCount: number;
+  speakerCount: number;
+  requestCount: number;
+  /** Whether speakers can share video right now (null when not sent). */
+  videoEnabled: boolean | null;
+}
+
+/** Options for {@link StageChannel.createStageInstance}. */
+export interface StageInstanceCreateOptions {
+  /** Stage topic (1-120 characters after trimming). */
+  topic: string;
+  /** Mention everyone who can view the channel in the start message. Needs `MENTION_EVERYONE`. */
+  sendStartNotification?: boolean;
+  reason?: string;
+}
+
+/**
+ * A stage channel (type 13): a voice channel for events where a few speakers talk to an audience.
+ * It has text chat like a voice channel, and a stage is live while it has a {@link StageInstance}.
+ *
+ * Everyone joins in the audience. Bots with `MUTE_MEMBERS` can make themselves speakers with
+ * {@link setSuppressed}`(false)`; `@fluxerjs/voice` can do it on join with `{ speaker: true }`.
+ */
+export class StageChannel extends VoiceChannel {
+  /** Last known stage counts, or null until Fluxer sends them. */
+  counts: StageCounts | null = null;
+
+  /** The cached live stage of this channel, or null when the stage isn't live (or not cached). */
+  get stageInstance(): StageInstance | null {
+    const guild = this.client.guilds.get(this.guildId);
+    if (!guild) return null;
+    for (const instance of guild.stageInstances.values()) {
+      if (instance.channelId === this.id) return instance;
+    }
+    return null;
+  }
+
+  /** Whether the stage is live according to the cache. */
+  get isLive(): boolean {
+    return this.stageInstance !== null;
+  }
+
+  /**
+   * Start a stage in this channel. Needs a stage moderator (`MANAGE_CHANNELS`, `MUTE_MEMBERS` and
+   * `MOVE_MEMBERS`). When the caller is connected to the stage, they become a speaker.
+   */
+  async createStageInstance(options: StageInstanceCreateOptions): Promise<StageInstance> {
+    const body: RESTPostStageInstanceBody = { channel_id: this.id, topic: options.topic };
+    if (options.sendStartNotification !== undefined) {
+      body.send_start_notification = options.sendStartNotification;
+    }
+    const data = await this.client.rest.post<APIStageInstance>(Routes.stageInstances(), {
+      body,
+      auth: true,
+      ...auditReasonHeaders(options.reason),
+    });
+    return cacheStageInstance(this.client, data);
+  }
+
+  /** Fetch the live stage of this channel. Rejects with `UNKNOWN_STAGE_INSTANCE` when not live. */
+  async fetchStageInstance(): Promise<StageInstance> {
+    const data = await this.client.rest.get<APIStageInstance>(Routes.stageInstance(this.id), {
+      auth: true,
+    });
+    return cacheStageInstance(this.client, data);
+  }
+
+  /**
+   * Move a member (or yourself when `user` is omitted) between the audience and the speakers.
+   *
+   * - Yourself, `false`: become a speaker (needs `MUTE_MEMBERS`), or accept an open invite.
+   * - Yourself, `true`: move to the audience, or decline an invite.
+   * - Another member, `false`: invite them to speak (a bot becomes a speaker at once). Needs `MUTE_MEMBERS`.
+   * - Another member, `true`: move them to the audience and clear a raised hand or invite.
+   */
+  async setSuppressed(suppressed: boolean, user?: string | { id: string }): Promise<void> {
+    const userId = user === undefined ? '@me' : typeof user === 'string' ? user : user.id;
+    const body: RESTPatchCurrentUserVoiceStateBody | RESTPatchUserVoiceStateBody = {
+      channel_id: this.id,
+      suppress: suppressed,
+    };
+    await this.client.rest.patch(Routes.guildVoiceState(this.guildId, userId), {
+      body,
+      auth: true,
+    });
+  }
+
+  /** Invite a member to speak (a bot becomes a speaker at once). Needs `MUTE_MEMBERS`. */
+  async inviteToSpeak(user: string | { id: string }): Promise<void> {
+    await this.setSuppressed(false, user);
+  }
+
+  /** Move a speaker (or yourself when `user` is omitted) to the audience. */
+  async moveToAudience(user?: string | { id: string }): Promise<void> {
+    await this.setSuppressed(true, user);
+  }
+
+  /**
+   * Raise (`true`) or lower (`false`) your hand. Raising needs a live stage and
+   * `REQUEST_TO_SPEAK`; lowering also accepts an open invite to speak.
+   */
+  async setRequestToSpeak(raised = true): Promise<void> {
+    const body: RESTPatchCurrentUserVoiceStateBody = {
+      channel_id: this.id,
+      request_to_speak_timestamp: raised ? new Date().toISOString() : null,
+    };
+    await this.client.rest.patch(Routes.guildVoiceState(this.guildId, '@me'), {
+      body,
+      auth: true,
+    });
+  }
+
+  /** @internal Apply a stage count object. */
+  _patchCounts(data: APIStageCount): void {
+    this.counts = {
+      listenerCount: data.listener_count,
+      speakerCount: data.speaker_count,
+      requestCount: data.request_count,
+      videoEnabled: data.video_enabled ?? null,
+    };
   }
 }
 

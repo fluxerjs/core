@@ -42,6 +42,7 @@ import type {
   CategoryChannel,
   GuildChannel,
   LinkChannel,
+  StageChannel,
   TextChannel,
   VoiceChannel,
 } from './Guild.js';
@@ -147,6 +148,7 @@ export abstract class Channel extends Base {
       this.type === ChannelType.GuildText ||
       this.type === ChannelType.GuildAnnouncement ||
       this.type === ChannelType.GuildVoice ||
+      this.type === ChannelType.GuildStageVoice ||
       this.type === ChannelType.DM ||
       this.type === ChannelType.GroupDM ||
       this.type === ChannelType.DMPersonalNotes ||
@@ -161,6 +163,7 @@ export abstract class Channel extends Base {
       this.type === ChannelType.GuildText ||
       this.type === ChannelType.GuildAnnouncement ||
       this.type === ChannelType.GuildVoice ||
+      this.type === ChannelType.GuildStageVoice ||
       this.type === ChannelType.GuildCategory ||
       this.type === ChannelType.GuildLink ||
       this.type === ChannelType.AnnouncementThread ||
@@ -210,9 +213,17 @@ export abstract class Channel extends Base {
   isPersonalNotes(): boolean {
     return this.type === ChannelType.DMPersonalNotes;
   }
-  /** Check if this is a voice channel. */
+  /** Check if this is a voice channel (type 2 only; see {@link isVoiceBased} to include stages). */
   isVoice(): this is VoiceChannel {
     return this.type === ChannelType.GuildVoice;
+  }
+  /** Check if this is a stage channel (type 13). */
+  isStage(): this is StageChannel {
+    return this.type === ChannelType.GuildStageVoice;
+  }
+  /** Check if this is a voice or stage channel, i.e. one `@fluxerjs/voice` can join. */
+  isVoiceBased(): this is VoiceChannel | StageChannel {
+    return this.type === ChannelType.GuildVoice || this.type === ChannelType.GuildStageVoice;
   }
   /** Check if this is a link channel. */
   isLink(): this is LinkChannel {

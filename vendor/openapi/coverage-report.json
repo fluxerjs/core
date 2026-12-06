@@ -1,20 +1,20 @@
 {
   "summary": {
-    "total": 445,
+    "total": 458,
     "byCategory": {
       "public": 85,
-      "bot": 134,
-      "session": 212,
-      "voice": 14
+      "bot": 139,
+      "session": 216,
+      "voice": 18
     },
     "byStatus": {
       "public": 85,
-      "wrapped": 133,
-      "needs_wrapper": 1,
-      "session_only": 212,
-      "voice_excluded": 14
+      "wrapped": 137,
+      "needs_wrapper": 2,
+      "session_only": 216,
+      "voice_excluded": 18
     },
-    "generatedAt": "2026-11-28T02:11:40.014Z"
+    "generatedAt": "2026-12-06T01:16:09.696Z"
   },
   "operations": [
     {
@@ -448,6 +448,14 @@
       "auth": "mixed",
       "category": "bot",
       "status": "wrapped"
+    },
+    {
+      "method": "POST",
+      "path": "/channels/{channel_id}/attachments/abort",
+      "operationId": "abort_multipart_message_attachment_uploads",
+      "auth": "mixed",
+      "category": "bot",
+      "status": "needs_wrapper"
     },
     {
       "method": "POST",
@@ -1491,6 +1499,38 @@
     },
     {
       "method": "GET",
+      "path": "/guilds/{guild_id}/voice-states/@me",
+      "operationId": "get_current_user_voice_state",
+      "auth": "mixed",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "PATCH",
+      "path": "/guilds/{guild_id}/voice-states/@me",
+      "operationId": "update_current_user_voice_state",
+      "auth": "mixed",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "GET",
+      "path": "/guilds/{guild_id}/voice-states/{user_id}",
+      "operationId": "get_user_voice_state",
+      "auth": "mixed",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "PATCH",
+      "path": "/guilds/{guild_id}/voice-states/{user_id}",
+      "operationId": "update_user_voice_state",
+      "auth": "mixed",
+      "category": "voice",
+      "status": "voice_excluded"
+    },
+    {
+      "method": "GET",
       "path": "/guilds/{guild_id}/webhooks",
       "operationId": "list_guild_webhooks",
       "auth": "mixed",
@@ -2202,6 +2242,38 @@
       "status": "public"
     },
     {
+      "method": "POST",
+      "path": "/stage-instances",
+      "operationId": "create_stage_instance",
+      "auth": "mixed",
+      "category": "bot",
+      "status": "wrapped"
+    },
+    {
+      "method": "GET",
+      "path": "/stage-instances/{channel_id}",
+      "operationId": "get_stage_instance",
+      "auth": "mixed",
+      "category": "bot",
+      "status": "wrapped"
+    },
+    {
+      "method": "PATCH",
+      "path": "/stage-instances/{channel_id}",
+      "operationId": "update_stage_instance",
+      "auth": "mixed",
+      "category": "bot",
+      "status": "wrapped"
+    },
+    {
+      "method": "DELETE",
+      "path": "/stage-instances/{channel_id}",
+      "operationId": "delete_stage_instance",
+      "auth": "mixed",
+      "category": "bot",
+      "status": "wrapped"
+    },
+    {
       "method": "GET",
       "path": "/stickers/{sticker_id}/metadata",
       "operationId": "get_sticker_metadata",
@@ -2709,6 +2781,38 @@
       "method": "GET",
       "path": "/users/@me/gifts",
       "operationId": "list_user_gifts",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/gifts/links",
+      "operationId": "create_user_gift_links",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "PATCH",
+      "path": "/users/@me/gifts/{code}",
+      "operationId": "update_user_gift_claim_rules",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "POST",
+      "path": "/users/@me/gifts/{code}/link",
+      "operationId": "create_user_gift_link",
+      "auth": "sessionToken",
+      "category": "session",
+      "status": "session_only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/@me/gifts/{code}/link",
+      "operationId": "delete_user_gift_link",
       "auth": "sessionToken",
       "category": "session",
       "status": "session_only"

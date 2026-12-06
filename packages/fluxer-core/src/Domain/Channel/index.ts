@@ -7,6 +7,9 @@ export {
   CategoryChannel,
   GuildChannel,
   LinkChannel,
+  StageChannel,
+  type StageCounts,
+  type StageInstanceCreateOptions,
   TextChannel,
   VoiceChannel,
 } from './Guild.js';

@@ -1,4 +1,4 @@
-import { LimitedCollection } from '@fluxerjs/collection';
+import { Collection, LimitedCollection } from '@fluxerjs/collection';
 import type {
   AuditLogActionType,
   ContentWarningLevel,
@@ -29,6 +29,7 @@ import {
   type FetchedThreads,
 } from '../Channel/ThreadManager.js';
 import type { Invite } from '../Invite.js';
+import type { StageInstance } from '../StageInstance.js';
 import type { Webhook } from '../Webhook.js';
 import * as admin from './Admin.js';
 import * as channels from './Channels.js';
@@ -139,6 +140,10 @@ export class Guild extends Base {
   emojis: LimitedCollection<string, GuildEmoji>;
   /** Cached stickers in this guild. */
   stickers: LimitedCollection<string, GuildSticker>;
+  /** Live stages in this guild's stage channels, keyed by stage instance ID. */
+  stageInstances: Collection<string, StageInstance>;
+  /** Most participants a stage can have while speakers use video, or null if unknown. */
+  maxStageVideoChannelUsers: number | null;
 
   /**
    * Construct a guild from API data.
@@ -156,6 +161,7 @@ export class Guild extends Base {
     this.roles = new GuildRoleManager(this.id, { maxSize: client.cache.limits.roles });
     this.emojis = new LimitedCollection({ maxSize: client.cache.limits.emojis });
     this.stickers = new LimitedCollection({ maxSize: client.cache.limits.stickers });
+    this.stageInstances = new Collection();
     this.name = data.name ?? '';
     this.icon = data.icon ?? null;
     this.banner = data.banner ?? null;
@@ -185,6 +191,7 @@ export class Guild extends Base {
     this.bannerHeight = data.banner_height ?? null;
     this.splashWidth = data.splash_width ?? null;
     this.splashHeight = data.splash_height ?? null;
+    this.maxStageVideoChannelUsers = data.max_stage_video_channel_users ?? null;
     this.memberCount = resolveGuildMemberCount(data) ?? null;
     this.onlineCount = resolveGuildOnlineCount(data) ?? null;
     for (const r of data.roles ?? []) {
@@ -242,6 +249,9 @@ export class Guild extends Base {
     if (data.banner_height !== undefined) this.bannerHeight = data.banner_height ?? null;
     if (data.splash_width !== undefined) this.splashWidth = data.splash_width ?? null;
     if (data.splash_height !== undefined) this.splashHeight = data.splash_height ?? null;
+    if (data.max_stage_video_channel_users !== undefined) {
+      this.maxStageVideoChannelUsers = data.max_stage_video_channel_users ?? null;
+    }
     const memberCount = resolveGuildMemberCount(data);
     if (memberCount !== undefined) this.memberCount = memberCount;
     const onlineCount = resolveGuildOnlineCount(data);

@@ -25,6 +25,12 @@ export const GatewayErrorCodes = {
   VoiceUnclaimedAccount: 'VOICE_UNCLAIMED_ACCOUNT',
   VoiceUserMismatch: 'VOICE_USER_MISMATCH',
   VoiceUserNotInVoice: 'VOICE_USER_NOT_IN_VOICE',
+  /** The stage is at its `user_limit`, the instance limit, or the guild's audience limit. */
+  StageFull: 'STAGE_FULL',
+  /** The session joined a stage without the `STAGE_CHANNELS` identify flag (bots always have it). */
+  StageClientUnsupported: 'STAGE_CLIENT_UNSUPPORTED',
+  /** Stage channels are off on the instance or for the guild. */
+  StageChannelsUnavailable: 'STAGE_CHANNELS_UNAVAILABLE',
 } as const;
 
 export type GatewayErrorCode = (typeof GatewayErrorCodes)[keyof typeof GatewayErrorCodes];

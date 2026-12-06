@@ -1,13 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { Collection } from '@fluxerjs/collection';
-import { type Client, Events, type VoiceChannel } from '@fluxerjs/core';
+import { type Client, Events, StageChannel, type VoiceChannel } from '@fluxerjs/core';
 import {
   GatewayOpcodes,
+  type GatewayStageVoiceStatesSyncDispatchData,
+  type GatewayVoiceJoinQueuedDispatchData,
   type GatewayVoiceServerUpdateDispatchData,
   type GatewayVoiceStateAckDispatchData,
   type GatewayVoiceStateUpdateData,
   type GatewayVoiceStateUpdateDispatchData,
+  type StageVoiceRole,
+  stageVoiceRole,
 } from '@fluxerjs/types';
 import { type LiveKitReceiveSubscription, LiveKitRtcConnection } from './LiveKitRtcConnection.js';
 import { isLiveKitEndpoint } from './Livekit.js';
@@ -21,10 +25,23 @@ type PendingVoiceJoin = {
   mutationId: string;
   resolve: (connection: VoiceConnection | LiveKitRtcConnection) => void;
   reject: (error: Error) => void;
+  refreshTimeout: () => void;
   server?: GatewayVoiceServerUpdateDispatchData;
   state?: GatewayVoiceStateUpdateDispatchData;
   connection?: VoiceConnection | LiveKitRtcConnection;
+  speaker?: boolean;
+  /**
+   * Stage speaker promotion progress. `requested`: REST call in flight; `awaitingGrant`: promoted,
+   * waiting briefly for the main-room grant; `done`: connect with the grant we have.
+   */
+  promotion?: 'requested' | 'awaitingGrant' | 'done';
+  retryTimer?: ReturnType<typeof setTimeout>;
 };
+
+/** How long to wait for a main-room grant after promoting to speaker before using the current one. */
+const SPEAKER_GRANT_WAIT_MS = 3_000;
+/** Max random delay added to a queued stage join retry (Fluxer docs: up to 250 ms). */
+const STAGE_JOIN_RETRY_JITTER_MS = 250;
 
 function voiceAckRejectionError(data: GatewayVoiceStateAckDispatchData): Error {
   const code = data.error_code;
@@ -46,7 +63,48 @@ export interface VoiceManagerOptions {
   shardId?: number;
 }
 
+/** Options for {@link VoiceManager.join}. */
+export interface VoiceJoinOptions {
+  /**
+   * Stage channels only: become a speaker before connecting, so the connection can publish
+   * audio. Needs `MUTE_MEMBERS` in the stage. Without it the bot joins the audience and can only
+   * listen. Ignored for regular voice channels.
+   */
+  speaker?: boolean;
+}
+
+/** Events emitted by {@link VoiceManager}. */
+export interface VoiceManagerEvents {
+  /**
+   * Fluxer moved a connection to another voice server (region change, or a stage member moving
+   * between the audience and the speakers). The old connection was destroyed; use the new one.
+   */
+  connectionMigrate: [
+    oldConnection: VoiceConnection | LiveKitRtcConnection,
+    newConnection: LiveKitRtcConnection,
+  ];
+  /** A stage join was queued by the gateway; it is resent automatically after `retryAfterMs`. */
+  stageJoinQueued: [data: { guildId: string; channelId: string; retryAfterMs: number }];
+}
+
+export interface VoiceManager {
+  on<E extends keyof VoiceManagerEvents>(
+    event: E,
+    listener: (...args: VoiceManagerEvents[E]) => void,
+  ): this;
+  once<E extends keyof VoiceManagerEvents>(
+    event: E,
+    listener: (...args: VoiceManagerEvents[E]) => void,
+  ): this;
+  off<E extends keyof VoiceManagerEvents>(
+    event: E,
+    listener: (...args: VoiceManagerEvents[E]) => void,
+  ): this;
+  emit<E extends keyof VoiceManagerEvents>(event: E, ...args: VoiceManagerEvents[E]): boolean;
+}
+
 /** Manages voice connections. Use `getVoiceManager(client)` to obtain an instance. */
+// biome-ignore lint/suspicious/noUnsafeDeclarationMerging: typed EventEmitter overloads
 export class VoiceManager extends EventEmitter {
   readonly client: Client;
   /** channel_id -> connection (Fluxer multi-channel: allows multiple connections per guild) */
@@ -57,6 +115,8 @@ export class VoiceManager extends EventEmitter {
   readonly voiceStates: VoiceStateMap = new Map();
   /** channel_id -> pending join */
   private readonly pending = new Map<string, PendingVoiceJoin>();
+  /** channel_id -> the bot's latest voice state in that channel */
+  private readonly selfStates = new Map<string, GatewayVoiceStateUpdateDispatchData>();
   private readonly shardId: number;
 
   constructor(client: Client, options: VoiceManagerOptions = {}) {
@@ -71,6 +131,12 @@ export class VoiceManager extends EventEmitter {
     );
     this.client.on(Events.VoiceStateAck, (data: GatewayVoiceStateAckDispatchData) =>
       this.handleVoiceStateAck(data),
+    );
+    this.client.on(Events.VoiceJoinQueued, (data: GatewayVoiceJoinQueuedDispatchData) =>
+      this.handleVoiceJoinQueued(data),
+    );
+    this.client.on(Events.StageVoiceStatesSync, (data: GatewayStageVoiceStatesSyncDispatchData) =>
+      this.handleStageVoiceStatesSync(data),
     );
     this.client.on(
       Events.VoiceStatesSync,
@@ -93,6 +159,99 @@ export class VoiceManager extends EventEmitter {
     for (const vs of data.voiceStates) {
       guildMap.set(vs.user_id, vs.channel_id);
     }
+  }
+
+  /** Stage: replace every known voice state of the channel except our own. */
+  private handleStageVoiceStatesSync(data: GatewayStageVoiceStatesSyncDispatchData): void {
+    let guildMap = this.voiceStates.get(data.guild_id);
+    if (!guildMap) {
+      guildMap = new Map();
+      this.voiceStates.set(data.guild_id, guildMap);
+    }
+    const selfId = this.client.user?.id;
+    for (const [userId, channelId] of guildMap) {
+      if (channelId === data.channel_id && userId !== selfId) guildMap.delete(userId);
+    }
+    for (const vs of data.voice_states) {
+      if (vs.user_id === selfId) continue;
+      guildMap.set(vs.user_id, vs.channel_id);
+    }
+  }
+
+  /** Stage: the gateway queued our join. Resend the same join after `retry_after_ms` + jitter. */
+  private handleVoiceJoinQueued(data: GatewayVoiceJoinQueuedDispatchData): void {
+    const pending = this.pending.get(data.channel_id);
+    if (!pending) return;
+    const retryAfterMs = Math.max(0, Number(data.retry_after_ms) || 0);
+    this.client.emit?.(
+      'debug',
+      `[VoiceManager] Stage join queued guild=${data.guild_id} channel=${data.channel_id} retry_after_ms=${retryAfterMs}`,
+    );
+    this.emit('stageJoinQueued', {
+      guildId: data.guild_id,
+      channelId: data.channel_id,
+      retryAfterMs,
+    });
+    if (pending.retryTimer) clearTimeout(pending.retryTimer);
+    pending.refreshTimeout();
+    const delay = retryAfterMs + Math.floor(Math.random() * STAGE_JOIN_RETRY_JITTER_MS);
+    pending.retryTimer = setTimeout(() => {
+      pending.retryTimer = undefined;
+      if (this.pending.get(data.channel_id) !== pending) return;
+      pending.refreshTimeout();
+      this.sendJoin(pending);
+    }, delay);
+  }
+
+  private sendJoin(pending: PendingVoiceJoin): void {
+    this.sendVoiceStateUpdate({
+      guild_id: pending.channel.guildId,
+      channel_id: pending.channel.id,
+      self_mute: false,
+      self_deaf: false,
+      mutation_id: pending.mutationId,
+    });
+  }
+
+  /**
+   * The bot's latest voice state in a channel, or undefined when it isn't connected there.
+   * @param channelId - Voice or stage channel ID
+   */
+  getSelfVoiceState(channelId: string): GatewayVoiceStateUpdateDispatchData | undefined {
+    return this.selfStates.get(channelId);
+  }
+
+  /**
+   * The bot's role in a stage channel (`audience`, `raisedHand`, `invited` or `speaker`),
+   * or null when it has no voice state there.
+   */
+  getStageRole(channelId: string): StageVoiceRole | null {
+    const state = this.selfStates.get(channelId);
+    return state ? stageVoiceRole(state) : null;
+  }
+
+  /**
+   * Move the bot between the audience and the speakers of a stage it is connected to.
+   * Becoming a speaker needs `MUTE_MEMBERS`. When the connection is in an audience room,
+   * Fluxer sends a grant for the main room and the connection migrates (see `connectionMigrate`).
+   */
+  async setStageSpeaker(channelId: string, speaker: boolean): Promise<void> {
+    const channel = this.resolveStageChannel(channelId);
+    await channel.setSuppressed(!speaker);
+  }
+
+  /** Raise (`true`) or lower (`false`) the bot's hand in a stage it is connected to. */
+  async setStageRequestToSpeak(channelId: string, raised = true): Promise<void> {
+    const channel = this.resolveStageChannel(channelId);
+    await channel.setRequestToSpeak(raised);
+  }
+
+  private resolveStageChannel(channelId: string): StageChannel {
+    const channel = this.connections.get(channelId)?.channel ?? this.client.channels.get(channelId);
+    if (!(channel instanceof StageChannel)) {
+      throw new Error(`Channel ${channelId} is not a cached stage channel`);
+    }
+    return channel;
   }
 
   /**
@@ -158,6 +317,26 @@ export class VoiceManager extends EventEmitter {
     if (isBot && data.connection_id) {
       this.storeConnectionId(channelKey, data.connection_id);
     }
+    if (isBot) {
+      if (data.channel_id) {
+        // One connection per channel: drop stale entries for channels we left via a move.
+        for (const [cid, state] of this.selfStates) {
+          if (
+            cid !== data.channel_id &&
+            state.guild_id === data.guild_id &&
+            state.connection_id &&
+            state.connection_id === data.connection_id
+          ) {
+            this.selfStates.delete(cid);
+          }
+        }
+        this.selfStates.set(data.channel_id, data);
+      } else if (data.connection_id) {
+        for (const [cid, state] of this.selfStates) {
+          if (state.connection_id === data.connection_id) this.selfStates.delete(cid);
+        }
+      }
+    }
     if (pending && isBot) {
       this.client.emit?.(
         'debug',
@@ -191,6 +370,7 @@ export class VoiceManager extends EventEmitter {
         `[VoiceManager] VoiceServerUpdate guild=${guildId ?? 'none'} channel=${channelKey} endpoint=${data.endpoint ?? 'null'} token=${hasToken ? 'yes' : 'NO'}`,
       );
       pending.server = data;
+      if (pending.promotion === 'awaitingGrant') pending.promotion = 'done';
       this.tryCompletePending(channelKey, pending);
       return;
     }
@@ -245,6 +425,7 @@ export class VoiceManager extends EventEmitter {
     const ConnClass = LiveKitRtcConnection;
     const newConn = new ConnClass(this.client, channel, userId);
     this.registerConnection(channel.id, newConn);
+    this.emit('connectionMigrate', conn, newConn);
 
     const state: GatewayVoiceStateUpdateDispatchData = {
       guild_id: guildId,
@@ -287,6 +468,7 @@ export class VoiceManager extends EventEmitter {
     if (!rejected) return;
 
     this.pending.delete(pendingKey);
+    if (pending.retryTimer) clearTimeout(pending.retryTimer);
     if (pending.connection && this.connections.get(pending.channel.id) === pending.connection) {
       this.connections.delete(pending.channel.id);
       this.connectionIds.delete(pending.channel.id);
@@ -342,6 +524,11 @@ export class VoiceManager extends EventEmitter {
             'Use a LiveKit-backed voice channel (disable P2P for the channel or instance).',
         ),
       );
+      return;
+    }
+
+    if (pending.speaker && pending.promotion !== 'done') {
+      this.promoteBeforeConnect(channelId, pending);
       return;
     }
 
@@ -412,12 +599,77 @@ export class VoiceManager extends EventEmitter {
   }
 
   /**
+   * Stage speaker join: promote to speaker before connecting. Fluxer then sends a grant for the
+   * main room (an unconnected or audience-room connection always gets a new one); we wait briefly
+   * for it and otherwise connect with the grant we already have.
+   */
+  private promoteBeforeConnect(channelId: string, pending: PendingVoiceJoin): void {
+    if (pending.promotion) return;
+    const channel = pending.channel;
+    if (!(channel instanceof StageChannel)) {
+      pending.promotion = 'done';
+      this.tryCompletePending(channelId, pending);
+      return;
+    }
+    pending.promotion = 'requested';
+    this.client.emit?.('debug', `[VoiceManager] Promoting to stage speaker in ${channel.id}`);
+    const grantBefore = pending.server;
+    channel.setSuppressed(false).then(
+      () => {
+        if (this.pending.get(channelId) !== pending) return;
+        if (pending.server !== grantBefore) {
+          // The main-room grant already arrived while the request was in flight.
+          pending.promotion = 'done';
+          this.tryCompletePending(channelId, pending);
+          return;
+        }
+        pending.promotion = 'awaitingGrant';
+        setTimeout(() => {
+          if (this.pending.get(channelId) !== pending || pending.promotion !== 'awaitingGrant') {
+            return;
+          }
+          pending.promotion = 'done';
+          this.tryCompletePending(channelId, pending);
+        }, SPEAKER_GRANT_WAIT_MS);
+      },
+      (err: unknown) => {
+        if (this.pending.get(channelId) !== pending) return;
+        this.pending.delete(channelId);
+        const reason = err instanceof Error ? err.message : String(err);
+        // Leave the stage we were placed in so we don't linger in the audience.
+        const connectionId = pending.server?.connection_id ?? undefined;
+        if (connectionId) {
+          this.sendVoiceStateUpdate({
+            guild_id: channel.guildId,
+            channel_id: null,
+            connection_id: connectionId,
+            self_mute: false,
+            self_deaf: false,
+          });
+        }
+        pending.reject(
+          new Error(
+            `Could not become a stage speaker (needs Mute Members in the stage): ${reason}`,
+          ),
+        );
+      },
+    );
+  }
+
+  /**
    * Join a voice channel. Resolves when the connection is ready.
    * Supports multiple connections per guild (Fluxer multi-channel).
-   * @param channel - The voice channel to join
+   *
+   * Stage channels: the bot joins the audience (listen only) unless `options.speaker` is set.
+   * Queued stage joins (`VOICE_JOIN_QUEUED`) are resent automatically.
+   * @param channel - The voice or stage channel to join
+   * @param options - Join options (stage speaker)
    * @returns The voice connection (LiveKitRtcConnection when Fluxer uses LiveKit)
    */
-  async join(channel: VoiceChannel): Promise<VoiceConnection | LiveKitRtcConnection> {
+  async join(
+    channel: VoiceChannel,
+    options: VoiceJoinOptions = {},
+  ): Promise<VoiceConnection | LiveKitRtcConnection> {
     if (this.client.instance.discovery?.features.voice_enabled === false) {
       throw new Error(
         'Voice is disabled on this Fluxer instance (features.voice_enabled is false). ' +
@@ -432,7 +684,12 @@ export class VoiceManager extends EventEmitter {
     const existing = this.connections.get(channelId);
     if (existing) {
       const isReusable = existing instanceof LiveKitRtcConnection ? existing.isConnected() : true;
-      if (isReusable) return existing;
+      if (isReusable) {
+        if (options.speaker && channel instanceof StageChannel) {
+          await this.setStageSpeaker(channelId, true);
+        }
+        return existing;
+      }
       existing.destroy();
       this.connections.delete(channelId);
     }
@@ -443,19 +700,7 @@ export class VoiceManager extends EventEmitter {
       );
       let timeout: ReturnType<typeof setTimeout>;
       const mutationId = randomUUID();
-      const pending: PendingVoiceJoin = {
-        channel,
-        mutationId,
-        resolve: (connection: VoiceConnection | LiveKitRtcConnection) => {
-          clearTimeout(timeout);
-          resolve(connection);
-        },
-        reject: (error: Error) => {
-          clearTimeout(timeout);
-          reject(error);
-        },
-      };
-      timeout = setTimeout(() => {
+      const onTimeout = () => {
         if (this.pending.get(channelId) === pending) {
           this.pending.delete(channelId);
           if (pending.connection && this.connections.get(channelId) === pending.connection) {
@@ -464,21 +709,36 @@ export class VoiceManager extends EventEmitter {
             pending.connection.destroy();
           }
         }
+        if (pending.retryTimer) clearTimeout(pending.retryTimer);
         pending.reject(
           new Error(
             'Voice connection timeout. Ensure the server has voice enabled and the bot has Connect permissions. ' +
               'The gateway must send VoiceServerUpdate and VoiceStateUpdate in response.',
           ),
         );
-      }, 20_000);
+      };
+      const pending: PendingVoiceJoin = {
+        channel,
+        mutationId,
+        speaker: options.speaker === true && channel instanceof StageChannel,
+        resolve: (connection: VoiceConnection | LiveKitRtcConnection) => {
+          clearTimeout(timeout);
+          if (pending.retryTimer) clearTimeout(pending.retryTimer);
+          resolve(connection);
+        },
+        reject: (error: Error) => {
+          clearTimeout(timeout);
+          if (pending.retryTimer) clearTimeout(pending.retryTimer);
+          reject(error);
+        },
+        refreshTimeout: () => {
+          clearTimeout(timeout);
+          timeout = setTimeout(onTimeout, 20_000);
+        },
+      };
+      timeout = setTimeout(onTimeout, 20_000);
       this.pending.set(channelId, pending);
-      this.sendVoiceStateUpdate({
-        guild_id: guildId,
-        channel_id: channel.id,
-        self_mute: false,
-        self_deaf: false,
-        mutation_id: mutationId,
-      });
+      this.sendJoin(pending);
     });
   }
 
@@ -502,6 +762,7 @@ export class VoiceManager extends EventEmitter {
       conn.destroy();
       this.connections.delete(channelId);
       this.connectionIds.delete(channelId);
+      this.selfStates.delete(channelId);
     }
     for (const { connectionId } of toLeave) {
       if (!connectionId) continue;
@@ -527,6 +788,7 @@ export class VoiceManager extends EventEmitter {
     conn.destroy();
     this.connections.delete(channelId);
     this.connectionIds.delete(channelId);
+    this.selfStates.delete(channelId);
     if (!guildId || !connectionId) return;
 
     this.sendVoiceStateUpdate({

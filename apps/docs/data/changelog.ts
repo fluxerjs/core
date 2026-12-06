@@ -24,6 +24,54 @@ export interface ChangelogEntry {
 /** Hand-authored release notes for the docs site. */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    version: '3.5.0',
+    date: '2026-12-06',
+    github: 'https://github.com/fluxerjs/core/compare/v3.4.0...main',
+    summary:
+      'Stage channels: start and end stages, manage speakers and raised hands, and join stages as audience or speaker with @fluxerjs/voice.',
+    sections: [
+      {
+        title: 'Features',
+        items: [
+          {
+            summary: 'StageChannel and StageInstance',
+            detail:
+              'Channel type 13 builds a StageChannel (a VoiceChannel subclass) with createStageInstance, fetchStageInstance, setSuppressed, inviteToSpeak, moveToAudience, setRequestToSpeak, and cached stage counts. StageInstance supports edit, setTopic, and delete (with disconnectAll). Guild.stageInstances is filled from guild snapshots and stage events.',
+          },
+          {
+            summary: 'Stage voice in @fluxerjs/voice',
+            detail:
+              'join(stage, { speaker: true }) becomes a speaker before connecting (needs Mute Members). Queued stage joins are sent again automatically, and the manager emits connectionMigrate when a connection moves to another voice server. New helpers: setStageSpeaker, setStageRequestToSpeak, getStageRole, and parseParticipantUserId.',
+          },
+          'Gateway events: stageInstanceCreate, stageInstanceUpdate, stageInstanceDelete, stageCountsUpdate, stageVoiceStatesSync, stageAudienceListUpdate, voiceJoinQueued',
+          'Channel.isStage and Channel.isVoiceBased type guards',
+          'Types: stage routes and request bodies, RequestToSpeak permission (bit 32), stage message types 27-31, StageEndedAutomatically message flag, stage audit log actions 83-85, stage API and gateway error codes, GatewayIdentifyFlags.StageChannels, and request_to_speak_timestamp on voice states',
+        ],
+      },
+      {
+        title: 'Fixes',
+        items: [
+          'Stage channels used to load as plain GuildChannel objects. They are now StageChannel objects, so isTextBased() and isGuild() return true for them. isVoice() still matches type 2 only.',
+        ],
+      },
+      {
+        title: 'Packages',
+        items: [
+          '`@fluxerjs/core` 3.5.0',
+          '`@fluxerjs/types` 3.5.0',
+          '`@fluxerjs/rest` 3.5.0',
+          '`@fluxerjs/ws` 3.5.0',
+          '`@fluxerjs/util` 3.5.0',
+          '`@fluxerjs/collection` 3.5.0',
+          '`@fluxerjs/builders` 3.5.0',
+          '`@fluxerjs/voice` 3.5.0',
+          '`@fluxerjs/sharding` 3.5.0',
+          '`@fluxerjs/sharding-redis` 3.5.0',
+        ],
+      },
+    ],
+  },
+  {
     version: '3.4.0',
     date: '2026-11-28',
     github: 'https://github.com/fluxerjs/core/compare/v3.3.0...main',

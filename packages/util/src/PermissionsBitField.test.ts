@@ -69,6 +69,11 @@ describe('PermissionsBitField', () => {
     expect(bf.missing([PermissionFlags.BanMembers, PermissionFlags.PinMessages])).toEqual([]);
   });
 
+  it('RequestToSpeak matches Fluxer bit 32', () => {
+    expect(PermissionFlags.RequestToSpeak).toBe(1n << 32n);
+    expect((ALL_PERMISSIONS_BIGINT & PermissionFlags.RequestToSpeak) !== 0n).toBe(true);
+  });
+
   it('ALL_PERMISSIONS_BIGINT includes high bits', () => {
     expect((ALL_PERMISSIONS_BIGINT & PermissionFlags.PinMessages) !== 0n).toBe(true);
     expect((ALL_PERMISSIONS_BIGINT & PermissionFlags.UpdateRtcRegion) !== 0n).toBe(true);

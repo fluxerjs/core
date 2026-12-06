@@ -8,6 +8,8 @@ import type {
   APIInvite,
   APIMessage,
   APIRole,
+  APIStageCount,
+  APIStageInstance,
   APISticker,
   APIUser,
   APIUserConnectionsUpdate,
@@ -25,6 +27,12 @@ import type { GatewayOpcodes } from './Opcodes.js';
 /** Identify flags (Fluxer `GatewayIdentifyFlags`). Sent as `flags` on IDENTIFY. */
 export const GatewayIdentifyFlags = {
   DebounceMessageReactions: 1 << 1,
+  /** The client can parse thread, forum and media channels. */
+  ChannelThreads: 1 << 2,
+  /** The session receives the guilds the account is visiting. */
+  GuildVisits: 1 << 3,
+  /** The client supports stage channels (type 13). Bots always have stage support. */
+  StageChannels: 1 << 4,
 } as const;
 
 /** Identify payload (opcode 2) — initial handshake. */
@@ -246,6 +254,10 @@ export type GatewayGuildSnapshot =
       joined_at?: string;
       /** Active threads this session can see. Absent when the session cannot view threads. */
       threads?: APIChannel[];
+      /** Live stages in channels this session can view (stage-capable sessions and bots). */
+      stage_instances?: APIStageInstance[];
+      /** Counts of stage channels with a live stage or an audience. */
+      stage_counts?: APIStageCount[];
     })
   | {
       id: Snowflake;
@@ -262,6 +274,10 @@ export type GatewayGuildSnapshot =
       joined_at?: string;
       /** Active threads this session can see. Absent when the session cannot view threads. */
       threads?: APIChannel[];
+      /** Live stages in channels this session can view (stage-capable sessions and bots). */
+      stage_instances?: APIStageInstance[];
+      /** Counts of stage channels with a live stage or an audience. */
+      stage_counts?: APIStageCount[];
     };
 
 /** READY dispatch (op 0, t = READY) — initial connection established. */
@@ -672,6 +688,66 @@ export interface GatewayVoiceServerUpdateDispatchData {
   connection_id?: string | null;
   /** End-to-end encryption key when the channel is E2EE. */
   e2ee_key?: string | null;
+  /** LiveKit room the grant is for (guild voice and stage channels). */
+  room?: string;
+  /** Audience room number in a stage, null for the main room. */
+  shard?: number | null;
+}
+
+/** VOICE_JOIN_QUEUED — a stage join must be sent again after `retry_after_ms`. */
+export interface GatewayVoiceJoinQueuedDispatchData {
+  guild_id: Snowflake;
+  channel_id: Snowflake;
+  /** Milliseconds to wait before sending the same join again (add up to 250 ms of jitter). */
+  retry_after_ms: number;
+}
+
+/** STAGE_INSTANCE_CREATE / STAGE_INSTANCE_UPDATE / STAGE_INSTANCE_DELETE. */
+export type GatewayStageInstanceDispatchData = APIStageInstance;
+
+/** STAGE_COUNTS_UPDATE — a stage count object with `guild_id`. */
+export interface GatewayStageCountsUpdateDispatchData extends APIStageCount {
+  guild_id: Snowflake;
+}
+
+/** STAGE_VOICE_STATES_SYNC — replace every voice state of the stage (except your own). */
+export interface GatewayStageVoiceStatesSyncDispatchData {
+  guild_id: Snowflake;
+  channel_id: Snowflake;
+  voice_states: APIVoiceState[];
+}
+
+/** Item of a STAGE_AUDIENCE_LIST_UPDATE range. */
+export interface GatewayStageAudienceListItem {
+  user_id: Snowflake;
+  connection_id: string;
+  /** `false` while the member has an open invite to speak. */
+  suppress: boolean;
+  request_to_speak_timestamp?: string;
+  /** `true` for a stage moderator. */
+  moderator?: boolean;
+  /** Partial user; falsy fields are left out, and it is empty when the member isn't cached. */
+  user: Partial<
+    Pick<
+      APIUser,
+      'username' | 'discriminator' | 'global_name' | 'avatar' | 'avatar_color' | 'bot' | 'flags'
+    >
+  >;
+  nick?: string;
+  avatar?: string;
+}
+
+/** STAGE_AUDIENCE_LIST_UPDATE — subscribed audience list window changed. */
+export interface GatewayStageAudienceListUpdateDispatchData {
+  guild_id: Snowflake;
+  channel_id: Snowflake;
+  count: number;
+  ops: Array<{
+    op: 'SYNC';
+    /** Inclusive `[start, end]` range the items replace. */
+    range: [number, number];
+    items: GatewayStageAudienceListItem[];
+  }>;
 }
 
 /** VOICE_STATE_ACK — acknowledgement for a voice state mutation. */

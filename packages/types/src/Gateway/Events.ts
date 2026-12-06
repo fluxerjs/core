@@ -195,6 +195,22 @@ export const GatewayDispatchEvents = {
   VoiceSignal: 'VOICE_SIGNAL',
   /** Entrance sound played when a user joins voice. */
   EntranceSoundPlay: 'ENTRANCE_SOUND_PLAY',
+  /** A stage join was queued; send the same join again after `retry_after_ms`. */
+  VoiceJoinQueued: 'VOICE_JOIN_QUEUED',
+
+  // ─── Stages ─────────────────────────────────────────────────────────────────
+  /** A stage went live. */
+  StageInstanceCreate: 'STAGE_INSTANCE_CREATE',
+  /** A live stage changed. */
+  StageInstanceUpdate: 'STAGE_INSTANCE_UPDATE',
+  /** A stage ended. */
+  StageInstanceDelete: 'STAGE_INSTANCE_DELETE',
+  /** Speaker, audience or raised-hand counts of a stage changed. */
+  StageCountsUpdate: 'STAGE_COUNTS_UPDATE',
+  /** Replace the voice states of a stage (large guilds, watched stages). */
+  StageVoiceStatesSync: 'STAGE_VOICE_STATES_SYNC',
+  /** A subscribed stage audience list window changed. */
+  StageAudienceListUpdate: 'STAGE_AUDIENCE_LIST_UPDATE',
 
   // ─── Calls ──────────────────────────────────────────────────────────────────
   /** Call was created. */

@@ -5,6 +5,7 @@ import { inviteHandlers } from './Invites.js';
 import { memberHandlers } from './Members.js';
 import { messageHandlers } from './Messages.js';
 import { passthroughHandlers } from './Passthrough.js';
+import { stageHandlers } from './Stages.js';
 import { threadHandlers } from './Threads.js';
 import { buildRegistry, type DispatchHandler } from './Types.js';
 
@@ -20,4 +21,5 @@ export const eventHandlers = buildRegistry(
   guildResourceHandlers,
   passthroughHandlers,
   threadHandlers,
+  stageHandlers,
 );

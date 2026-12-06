@@ -25,6 +25,7 @@ import type { APIUser } from './User.js';
  * - `AnnouncementThread` — public thread inside an announcement channel (type 10)
  * - `PublicThread` — public thread inside a text, forum, or media channel (type 11)
  * - `PrivateThread` — private thread inside a text channel (type 12)
+ * - `GuildStageVoice` — stage channel: voice for events with speakers and an audience (type 13)
  * - `GuildForum` — channel that only contains threads (type 15)
  * - `GuildMedia` — gallery channel that only contains threads (type 16)
  * - `GuildLink` — Fluxer link channel (OpenAPI GUILD_LINK, type 998)
@@ -40,6 +41,7 @@ export enum ChannelType {
   AnnouncementThread = 10,
   PublicThread = 11,
   PrivateThread = 12,
+  GuildStageVoice = 13,
   GuildForum = 15,
   GuildMedia = 16,
   GuildLink = 998,
@@ -246,6 +248,15 @@ export interface GuildVoiceChannelCreateRequest extends ChannelCreateShared {
   type: ChannelType.GuildVoice;
 }
 
+/**
+ * POST /guilds/{id}/channels — stage channel (type 13).
+ * Needs the `STAGE_CHANNELS` guild feature. `bitrate` is 8000-64000 and `user_limit` 0-10000
+ * (0 means the instance limit); `rtc_p2p` and `voice_connection_limit` are ignored.
+ */
+export interface GuildStageVoiceChannelCreateRequest extends ChannelCreateShared {
+  type: ChannelType.GuildStageVoice;
+}
+
 /** POST /guilds/{id}/channels — category (type 4). */
 export interface GuildCategoryChannelCreateRequest extends ChannelCreateShared {
   type: ChannelType.GuildCategory;
@@ -296,6 +307,7 @@ export interface GuildMediaChannelCreateRequest
 export type ChannelCreateRequest =
   | GuildTextChannelCreateRequest
   | GuildVoiceChannelCreateRequest
+  | GuildStageVoiceChannelCreateRequest
   | GuildCategoryChannelCreateRequest
   | GuildAnnouncementChannelCreateRequest
   | GuildForumChannelCreateRequest

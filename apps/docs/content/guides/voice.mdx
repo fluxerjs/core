@@ -85,6 +85,42 @@ connection.on?.('serverLeave', async () => {
 });
 ```
 
+## Stage channels
+
+A stage channel (`ChannelType.GuildStageVoice`, a `StageChannel` in `@fluxerjs/core`) is a voice channel for events: a few speakers talk to an audience that listens. `StageChannel` extends `VoiceChannel`, so `voiceManager.join(stage)` works. Everyone joins the audience, which can only listen. Pass `speaker: true` to become a speaker before connecting. That needs `MUTE_MEMBERS` in the stage.
+
+```javascript
+import { Events } from '@fluxerjs/core';
+import { getVoiceManager } from '@fluxerjs/voice';
+
+const stage = client.channels.get(stageChannelId);
+if (stage?.isStage()) {
+  // Start the stage (needs MANAGE_CHANNELS, MUTE_MEMBERS and MOVE_MEMBERS in the channel)
+  if (!stage.isLive) await stage.createStageInstance({ topic: 'Live radio' });
+
+  const voiceManager = getVoiceManager(client);
+  const connection = await voiceManager.join(stage, { speaker: true });
+  await connection.play(streamUrl);
+
+  // Stage controls
+  await stage.inviteToSpeak(userId);       // a bot becomes a speaker at once
+  await stage.moveToAudience(userId);
+  await voiceManager.setStageSpeaker(stage.id, false); // move the bot to the audience
+  voiceManager.getStageRole(stage.id);     // 'audience' | 'raisedHand' | 'invited' | 'speaker'
+
+  await stage.stageInstance?.setTopic('New topic');
+  await stage.stageInstance?.delete({ disconnectAll: false });
+}
+
+client.on(Events.StageInstanceCreate, (instance) => console.log('live:', instance.topic));
+client.on(Events.StageCountsUpdate, (c) => console.log(c.channelId, c.listenerCount));
+```
+
+- When many people join at once, Fluxer can queue a stage join (`VOICE_JOIN_QUEUED`). The manager sends the join again after the wait and emits `stageJoinQueued`.
+- Moving between the audience and the speakers can move the connection to another voice server. The manager replaces the connection and emits `connectionMigrate(oldConnection, newConnection)`, so update any reference you keep.
+- In audience rooms, speakers appear with the participant identity `m:{userId}`. Use `parseParticipantUserId(participantId)` to get the user ID from `audioFrame` and `speakerStart`.
+- A stage is never peer-to-peer and never uses E2EE. Its bitrate is 8000 to 64000.
+
 ## Full example
 
 The [voice-bot](/examples/voice-bot/) example implements `!play`, `!playvideo`, and `!stop`. Same rework warning applies there. Set `VOICE_DEBUG=1` for voice event logs.

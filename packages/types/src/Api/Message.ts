@@ -16,6 +16,11 @@ import type { APIGuildMember, APIUser } from './User.js';
  * - `ThreadCreated` — a thread was started from a message
  * - `Reply` — reply to another message
  * - `ThreadStarterMessage` — the message that started a thread, shown inside the thread
+ * - `StageStart` — a stage went live (type 27)
+ * - `StageEnd` — a stage ended (type 28; see {@link MessageFlags.StageEndedAutomatically})
+ * - `StageSpeaker` — a member became a stage speaker (type 29)
+ * - `StageRaiseHand` — a member raised a hand in a stage (type 30)
+ * - `StageTopic` — a live stage's topic changed (type 31)
  */
 export enum MessageType {
   Default = 0,
@@ -29,6 +34,11 @@ export enum MessageType {
   ThreadCreated = 18,
   Reply = 19,
   ThreadStarterMessage = 21,
+  StageStart = 27,
+  StageEnd = 28,
+  StageSpeaker = 29,
+  StageRaiseHand = 30,
+  StageTopic = 31,
   /** Client-only system message (Fluxer `CLIENT_SYSTEM`). */
   ClientSystem = 99,
 }
@@ -52,6 +62,8 @@ export const MessageFlags = {
   SuppressEmbeds: 4,
   SuppressNotifications: 4096,
   VoiceMessage: 8192,
+  /** On a `StageEnd` message: the stage ended on its own (read-only). */
+  StageEndedAutomatically: 1 << 24,
 } as const;
 
 /** Union of all valid {@link MessageFlags} values. */

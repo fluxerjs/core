@@ -331,6 +331,15 @@ const ROUTE_OPENAPI: {
     openapi: '/users/@me/channels/messages/preload',
     call: () => Routes.preloadMessagesAlt(),
   },
+  stageInstances: { openapi: '/stage-instances', call: () => Routes.stageInstances() },
+  stageInstance: {
+    openapi: '/stage-instances/{channel_id}',
+    call: () => Routes.stageInstance(C),
+  },
+  guildVoiceState: {
+    openapi: '/guilds/{guild_id}/voice-states/{user_id}',
+    call: () => Routes.guildVoiceState(G, U),
+  },
   streamPreview: {
     openapi: '/streams/{stream_key}/preview',
     call: () => Routes.streamPreview('key'),

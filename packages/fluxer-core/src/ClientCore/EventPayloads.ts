@@ -227,6 +227,17 @@ export interface ChannelMemberCountsUpdatePayload {
   }>;
 }
 
+/** Counts of a stage channel changed (`STAGE_COUNTS_UPDATE`). */
+export interface StageCountsUpdatePayload {
+  guildId: string;
+  channelId: string;
+  listenerCount: number;
+  speakerCount: number;
+  requestCount: number;
+  /** Whether speakers can share video right now (null when not sent). */
+  videoEnabled: boolean | null;
+}
+
 /** Role update with optional previous snapshot. */
 export interface GuildRoleUpdatePayload {
   /** Role after the update (cached instance). */

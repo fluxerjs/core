@@ -150,6 +150,12 @@ export enum AuditLogActionType {
   MessagePin = 74,
   /** Message unpinned */
   MessageUnpin = 75,
+  /** Stage started */
+  StageInstanceCreate = 83,
+  /** Live stage changed */
+  StageInstanceUpdate = 84,
+  /** Stage ended */
+  StageInstanceDelete = 85,
   /** Custom sticker created */
   StickerCreate = 90,
   /** Custom sticker updated */
@@ -227,6 +233,7 @@ export type GuildFeature =
   | 'VERIFIED'
   | 'VIP_VOICE'
   | 'VOICE_E2EE'
+  | 'STAGE_CHANNELS'
   | 'UNAVAILABLE_FOR_EVERYONE'
   | 'UNAVAILABLE_FOR_EVERYONE_BUT_STAFF'
   | 'UNAVAILABLE_HIDDEN'
@@ -305,6 +312,8 @@ export interface APIGuild {
   content_warning_text?: string | null;
   /** ISO-8601 timestamp before which message history is not available. */
   message_history_cutoff?: string | null;
+  /** Most participants a stage channel can have while speakers use video (default 300). */
+  max_stage_video_channel_users?: number;
   /** Permissions for the current user in this guild (bitfield string). */
   permissions?: string;
   /** Roles when included in a gateway/REST guild payload. */

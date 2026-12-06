@@ -3,8 +3,8 @@
   "openapi": "3.1.0",
   "apiVersion": "1.0.0",
   "title": "Fluxer API",
-  "fetchedAt": "2026-11-28T01:28:13.146Z",
-  "sha256": "8452e2b4be34c734b5d661950d08b7a61550401e0f70d37d37aca0f9c312af08",
-  "pathCount": 363,
-  "schemaCount": 754
+  "fetchedAt": "2026-12-06T01:06:04.490Z",
+  "sha256": "0681e15f317a92dfc1e8f04cc5fc496671d77422650c1adf645618d328c481d8",
+  "pathCount": 371,
+  "schemaCount": 772
 }

@@ -8,6 +8,7 @@ import {
   CategoryChannel,
   GuildChannel,
   LinkChannel,
+  StageChannel,
   TextChannel,
   VoiceChannel,
 } from './Guild.js';
@@ -20,6 +21,7 @@ const GUILD_FACTORIES: Partial<Record<ChannelType, GuildFactory>> = {
   [ChannelType.GuildAnnouncement]: (c, d) => new AnnouncementChannel(c, d),
   [ChannelType.GuildCategory]: (c, d) => new CategoryChannel(c, d),
   [ChannelType.GuildVoice]: (c, d) => new VoiceChannel(c, d),
+  [ChannelType.GuildStageVoice]: (c, d) => new StageChannel(c, d),
   [ChannelType.GuildLink]: (c, d) => new LinkChannel(c, d),
   [ChannelType.AnnouncementThread]: (c, d) => new ThreadChannel(c, d),
   [ChannelType.PublicThread]: (c, d) => new ThreadChannel(c, d),

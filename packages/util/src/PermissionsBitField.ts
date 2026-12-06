@@ -36,6 +36,8 @@ export const PermissionFlags = {
   ManageWebhooks: 1n << 29n,
   /** Manage emojis & stickers (expressions). */
   ManageExpressions: 1n << 30n,
+  /** Raise a hand in stage channels. */
+  RequestToSpeak: 1n << 32n,
   UseExternalStickers: 1n << 37n,
   ModerateMembers: 1n << 40n,
   CreateExpressions: 1n << 43n,

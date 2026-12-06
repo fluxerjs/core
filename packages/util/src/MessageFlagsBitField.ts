@@ -9,6 +9,7 @@ export const MessageFlagsBits = {
   SuppressEmbeds: BigInt(MessageFlags.SuppressEmbeds),
   SuppressNotifications: BigInt(MessageFlags.SuppressNotifications),
   VoiceMessage: BigInt(MessageFlags.VoiceMessage),
+  StageEndedAutomatically: BigInt(MessageFlags.StageEndedAutomatically),
 } as const;
 
 export type MessageFlagsString = keyof typeof MessageFlagsBits;

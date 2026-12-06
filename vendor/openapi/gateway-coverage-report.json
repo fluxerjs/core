@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-28T02:11:37.822Z",
-  "typedCount": 83,
-  "handledCount": 61,
+  "generatedAt": "2026-12-06T01:16:10.048Z",
+  "typedCount": 90,
+  "handledCount": 68,
   "unhandledCount": 22,
   "unhandled": [
     "AUTH_SESSION_CHANGE",
@@ -29,5 +29,5 @@
   ],
   "missingRequired": [],
   "extraHandlers": [],
-  "coveragePct": 73.5
+  "coveragePct": 75.6
 }

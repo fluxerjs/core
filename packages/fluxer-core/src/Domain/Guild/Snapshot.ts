@@ -3,11 +3,14 @@ import type {
   APIEmoji,
   APIGuildMember,
   APIRole,
+  APIStageCount,
+  APIStageInstance,
   APISticker,
   GatewayVoiceStateUpdateDispatchData,
 } from '@fluxerjs/types';
 import type { Client } from '../../ClientCore/Client.js';
 import { Events } from '../../Helpers/Events.js';
+import { applyStageCounts, syncStageInstances } from '../Channel/StageSync.js';
 import {
   mergeMembers,
   syncChannels,
@@ -29,6 +32,10 @@ export interface GuildSnapshotResources {
   stickers?: APISticker[];
   /** Active threads. An empty array replaces the guild's cached threads. */
   threads?: APIChannel[];
+  /** Live stages. An array replaces the guild's cached stage instances. */
+  stageInstances?: APIStageInstance[];
+  /** Stage channel counts. */
+  stageCounts?: APIStageCount[];
 }
 
 export type GatewayGuildSnapshotPayload = GatewayGuildPayload & {
@@ -40,6 +47,8 @@ export type GatewayGuildSnapshotPayload = GatewayGuildPayload & {
   emojis?: APIEmoji[];
   stickers?: APISticker[];
   threads?: APIChannel[];
+  stage_instances?: APIStageInstance[];
+  stage_counts?: APIStageCount[];
 };
 
 export interface UpsertGuildResult {
@@ -90,6 +99,8 @@ export function upsertGuildFromSnapshot(
   if (resources.members !== undefined) mergeMembers(guild, resources.members);
   if (resources.emojis !== undefined) syncEmojis(guild, resources.emojis);
   if (resources.stickers !== undefined) syncStickers(guild, resources.stickers);
+  if (resources.stageInstances !== undefined) syncStageInstances(guild, resources.stageInstances);
+  if (resources.stageCounts !== undefined) applyStageCounts(guild, resources.stageCounts);
   if (resources.channels !== undefined) guild.partial = false;
 
   return { guild, created, recovered };
@@ -115,6 +126,8 @@ export function applyGuildSnapshotFromGateway(
     stickers: g.stickers,
     // A channel list without `threads` means this session has no viewable threads.
     threads: g.channels !== undefined ? (g.threads ?? []) : g.threads,
+    stageInstances: g.stage_instances,
+    stageCounts: g.stage_counts,
   });
 
   if (g.voice_states?.length) {

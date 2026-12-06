@@ -1,6 +1,6 @@
 # @fluxerjs/voice
 
-Voice for Fluxer bots. Join channels and play WebM/Opus audio.
+Voice for Fluxer bots. Join voice and stage channels and play WebM/Opus audio.
 
 ## Install
 
@@ -40,3 +40,18 @@ voiceManager.leave(guildId);
 ```
 
 Use yt-dlp to get stream URLs from YouTube. For LiveKit, listen for `serverLeave` to reconnect.
+
+## Stage channels
+
+`join()` accepts a `StageChannel`. The bot joins the audience (listen only) unless `speaker: true` is set, which needs `MUTE_MEMBERS` in the stage:
+
+```javascript
+const connection = await voiceManager.join(stageChannel, { speaker: true });
+await connection.play(streamUrl);
+
+voiceManager.on('connectionMigrate', (oldConn, newConn) => { /* swap your reference */ });
+await voiceManager.setStageSpeaker(stageChannel.id, false); // back to the audience
+voiceManager.getStageRole(stageChannel.id); // 'audience' | 'raisedHand' | 'invited' | 'speaker'
+```
+
+Queued stage joins (`VOICE_JOIN_QUEUED`) are sent again automatically. `parseParticipantUserId()` reads both `user_{id}_{conn}` and stage-relay `m:{id}` participant identities.

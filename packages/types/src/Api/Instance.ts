@@ -231,6 +231,8 @@ export interface APIInstance {
   app_public: APIInstanceAppPublic;
   /** Protocol generation spoken by this instance. */
   codename?: string;
+  /** Release version of the server, such as `2026.1201.31153`, or `dev` for a local build. */
+  version?: string;
   /** Regional age policy. */
   age_policy: APIInstanceAgePolicy;
   /** Instance-wide notice, or null when none is active. */

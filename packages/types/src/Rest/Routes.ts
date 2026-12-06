@@ -184,6 +184,15 @@ export const Routes = {
   preloadMessagesAlt: () => '/users/@me/channels/messages/preload' as const,
   searchMessages: () => '/search/messages' as const,
 
+  // Stages
+  /** POST — start a stage. */
+  stageInstances: () => '/stage-instances' as const,
+  /** GET / PATCH / DELETE — the live stage of a stage channel. */
+  stageInstance: (channelId: Snowflake) => `/stage-instances/${channelId}` as const,
+  /** GET / PATCH — a member's voice state; pass `'@me'` for the current user. */
+  guildVoiceState: (guildId: Snowflake, userId: Snowflake | '@me') =>
+    `/guilds/${guildId}/voice-states/${userId}` as const,
+
   // Streams (voice channel screen share preview)
   streamPreview: (streamKey: string) =>
     `/streams/${encodeURIComponent(streamKey)}/preview` as const,

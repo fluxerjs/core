@@ -123,6 +123,7 @@ export type {
   PresenceActivity,
   PresenceUpdateBulkPayload,
   PresenceUpdatePayload,
+  StageCountsUpdatePayload,
   ReactionEmojiPayload,
   ForumUnreadEntry,
   ForumUnreadsPayload,
@@ -210,6 +211,9 @@ export {
   type PermissionOverwriteEditOptions,
   PermissionOverwriteManager,
   type PinnedMessagesPage,
+  StageChannel,
+  type StageCounts,
+  type StageInstanceCreateOptions,
   type TextBasedChannel,
   TextChannel,
   ThreadChannel,
@@ -233,6 +237,11 @@ export { GuildSticker } from './Domain/Guild/GuildSticker.js';
 export { PartialGuildMember } from './Domain/Guild/PartialGuildMember.js';
 export { Role } from './Domain/Guild/Role.js';
 export type { RoleCreateOptions, RoleEditOptions } from './Domain/Guild/RoleOptions.js';
+export {
+  StageInstance,
+  type StageInstanceDeleteOptions,
+  type StageInstanceEditOptions,
+} from './Domain/StageInstance.js';
 export {
   Invite,
   type InviteChannelSnapshot,
